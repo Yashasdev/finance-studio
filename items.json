@@ -84,8 +84,8 @@
     ]
    },
    {
-    "say": "Red flag three: the tiny amount. Six ninety-nine feels safe to pay. What they want is your card number.",
-    "cap": "Red flag 3: *the tiny amount.* They want your card number.",
+    "say": "Red flag three: the tiny amount. Six ninety-nine feels safe to pay. What they want is your card number and your personal info.",
+    "cap": "Red flag 3: *the tiny amount.* They want your card and your info.",
     "scene": "a",
     "add": [
      {
@@ -135,7 +135,12 @@
     "claim": "FTC advice: don't click links in or respond to unexpected texts; check by contacting the tolling agency using a phone number or website you know is real; report and delete unwanted texts.",
     "source": "https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "cheat-01",
@@ -149,7 +154,7 @@
   "caption": [
    "Rule of 72: divide 72 by the yearly rate to estimate the years it takes to double.",
    "6% → ~12 years · 8% → ~9 · 12% → ~6",
-   "Card debt at 24% → ~3 years",
+   "Unpaid card debt at 24% → ~3 years",
    "3% inflation halves what money buys in ~24 years",
    "",
    "It's an estimate (8% really takes 9.0 years; 12% takes 6.1). Example rates, not promises: real returns go up and down."
@@ -164,7 +169,7 @@
      "6% a year → **about 12 years**",
      "8% a year → **about 9 years**",
      "12% a year → **about 6 years**",
-     "Card debt at 24% → **doubles in ~3**",
+     "Unpaid card debt at 24% → **doubles in ~3**",
      "3% inflation → **half the buying power in ~24**"
     ]
    }
@@ -221,8 +226,8 @@
     ]
    },
    {
-    "say": "It works against you too. Credit card debt at twenty-four percent doubles in about three years.",
-    "cap": "It works against you too: card debt at *24%* doubles in about *3 years.*",
+    "say": "It works against you too. Credit card debt you don't pay, at twenty-four percent, doubles in about three years.",
+    "cap": "It works against you too: unpaid card debt at *24%* doubles in about *3 years.*",
     "scene": "a",
     "add": [
      {
@@ -286,24 +291,29 @@
     "claim": "Credit card debt at 24% APR (charged monthly) doubles in about 2.9 years if nothing is paid; the rule's 3 years is about right.",
     "source": "math: ln 2 / (12 ln 1.02) = 2.92"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "sendto-01",
   "format": "sendto",
   "series": "SEND THIS TO… #1",
   "for": "anyone with a first credit card",
-  "title": "The minimum payment math",
+  "title": "The $50 vs $100 math",
   "hook": "$2,000 on a card at 24%: pay $50 a month, or $100?",
   "send": "Send this to the friend who just got their first credit card.",
   "ask": "Did anyone explain this to you before your first card? 👇",
   "caption": [
    "$2,000 at 24% APR (2% a month), no new charges:",
-   "$50 a month → 82 months, $2,027.58 in interest",
-   "$100 a month → 26 months, $559.50 in interest",
-   "Same card. $50 more a month saves $1,468.08.",
+   "$50 a month → 82 months, $2,063.79 in interest",
+   "$100 a month → 26 months, $579.75 in interest",
+   "Same card. $50 more a month saves $1,484.04.",
    "",
-   "Example numbers to show the math. Your card's rate and minimum are on your statement."
+   "Example numbers to show the math (interest charged monthly, simplified). Your card's rate and minimum are on your statement."
   ],
   "scenes": {
    "a": {
@@ -374,15 +384,15 @@
      {
       "left": [
        "Interest",
-       "$2,027.58"
+       "$2,063.79"
       ],
       "on": "interest"
      }
     ]
    },
    {
-    "say": "Paying a hundred a month: twenty-six months, and about five hundred sixty dollars in interest.",
-    "cap": "Paying *$100 a month:* 26 months, about *$560* in interest.",
+    "say": "Paying a hundred a month: twenty-six months, and about five hundred eighty dollars in interest.",
+    "cap": "Paying *$100 a month:* 26 months, about *$580* in interest.",
     "scene": "b",
     "add": [
      {
@@ -395,9 +405,9 @@
      {
       "right": [
        "Interest",
-       "$559.50"
+       "$579.75"
       ],
-      "on": "$560"
+      "on": "$580"
      },
      {
       "win": "right",
@@ -413,7 +423,7 @@
     "scene": "c",
     "add": [
      {
-      "to": 1468.08,
+      "to": 1484.04,
       "at": 0.05
      }
     ]
@@ -427,10 +437,10 @@
   ],
   "cover_beat": 4,
   "checks": [
-   "card_months(2000, 0.24, 50) == (82, 2027.58)",
-   "card_months(2000, 0.24, 100) == (26, 559.5)",
-   "round(2027.58 - 559.5, 2) == 1468.08",
-   "2027.58 > 2000",
+   "card_months(2000, 0.24, 50) == (82, 2063.79)",
+   "card_months(2000, 0.24, 100) == (26, 579.75)",
+   "round(2063.79 - 579.75, 2) == 1484.04",
+   "2063.79 > 2000",
    "82 / 12 > 6.8"
   ],
   "facts": [
@@ -442,7 +452,12 @@
     "claim": "US card statements must show how long it takes to pay off the balance making only the minimum payment (minimum payment warning).",
     "source": "https://www.consumerfinance.gov/rules-policy/regulations/1026/7/"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "scam-02",
@@ -458,7 +473,7 @@
    "🚩 Money, fast, before you can think",
    "🚩 Pay a stranger or use gift cards",
    "",
-   "The fix: call your kid's OLD number, or ask something only they'd know. Families can agree on a code word."
+   "The fix: call your kid's OLD number or another family member, or ask something only they'd know. The FBI suggests families agree on a secret word."
   ],
   "scenes": {
    "a": {
@@ -486,8 +501,8 @@
   },
   "beats": [
    {
-    "say": "This text is sent to thousands of parents. It's a scam, and it works because it sounds like you.",
-    "cap": "This text goes to thousands of parents. *It's a scam.*",
+    "say": "Texts like this go out to parents everywhere. It's a scam, and it works because it sounds like you.",
+    "cap": "Texts like this go out to parents everywhere. *It's a scam.*",
     "scene": "a",
     "add": [
      {
@@ -541,8 +556,8 @@
     ]
    },
    {
-    "say": "Red flag three: pay someone else. Your own kid would ask you to pay them.",
-    "cap": "Red flag 3: *pay someone else.*",
+    "say": "Red flag three: pay someone else's account. That's a classic sign.",
+    "cap": "Red flag 3: *pay someone else.* A classic sign.",
     "scene": "a",
     "add": [
      {
@@ -554,12 +569,12 @@
     ]
    },
    {
-    "say": "Before sending anything, call their old number, or ask something only they would know. Some families pick a code word.",
-    "cap": "Call their *old number*, or ask something only they'd know.",
+    "say": "Before sending anything, call their old number, or another family member. Or ask something only they would know. Some families pick a code word.",
+    "cap": "Call their *old number* or family. Ask something only they'd know.",
     "scene": "b",
     "add": [
      {
-      "step": "Call their old number",
+      "step": "Call their old number, or family",
       "on": "old"
      },
      {
@@ -585,14 +600,19 @@
   ],
   "facts": [
    {
-    "claim": "Scammers impersonate family members (including by text from a 'new number') to ask for money urgently; the FTC calls these family emergency scams.",
-    "source": "https://consumer.ftc.gov/articles/family-emergency-scams"
+    "claim": "Family/grandkid impersonation scams ask for money urgently; check by calling the person at a number you know or another family member; be wary of gift card, wire, crypto or payment-app requests.",
+    "source": "https://consumer.ftc.gov/features/pass-it-on/impersonator-scams/grandkid-scams"
    },
    {
-    "claim": "FTC advice: check the story by calling the person at a number you know is theirs (not the new one), and be wary of requests to pay by wire, gift card, crypto or payment app. A family code word is a commonly recommended safeguard.",
-    "source": "https://consumer.ftc.gov/articles/family-emergency-scams"
+    "claim": "The FBI recommends families create a secret word or phrase to verify identity.",
+    "source": "https://www.ic3.gov/PSA/2024/PSA241203"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "scam-03",
@@ -608,7 +628,7 @@
    "🚩 Keep some, send the rest to someone else",
    "🚩 Hired with no real interview",
    "",
-   "A check can look like it cleared and still bounce days later. Then the money you sent is yours to repay."
+   "A check can look like it cleared and still bounce days or weeks later. Then the money you sent is yours to repay. No honest employer sends you a check and asks you to send part of it on (FTC)."
   ],
   "scenes": {
    "a": {
@@ -638,8 +658,8 @@
   },
   "beats": [
    {
-    "say": "If a job sends you a check before you've done any work, it's a scam. Here's how it gets you.",
-    "cap": "A job that pays you *before any work?* It's a scam.",
+    "say": "If a job sends you a check and tells you to send part of it on, it's a scam. Here's how it gets you.",
+    "cap": "A job sends a check and says *send part of it on?* It's a scam.",
     "scene": "a",
     "add": [
      {
@@ -730,8 +750,8 @@
     ]
    },
    {
-    "say": "Days later the check bounces. The bank takes the twenty-four fifty back, and you're short the money you sent.",
-    "cap": "Days later *the check bounces.* You owe what you sent.",
+    "say": "Days or even weeks later, the check bounces. The bank takes the twenty-four fifty back, and you're short the money you sent.",
+    "cap": "Days or weeks later *the check bounces.* You owe what you sent.",
     "scene": "b",
     "add": [
      {
@@ -773,7 +793,12 @@
     "claim": "Job scams often involve being 'hired' without an interview and being sent a check to buy equipment from a 'vendor'.",
     "source": "https://consumer.ftc.gov/articles/job-scams"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "scam-04",
@@ -782,10 +807,10 @@
   "for": "anyone with a bank account",
   "title": "The 'move your money to keep it safe' call",
   "hook": "\"Your account is compromised. Move your money to a safe account.\"",
-  "send": "Send this to your grandparents. They're the ones these calls target most.",
+  "send": "Send this to your grandparents. Older people lose the most to these calls.",
   "ask": "Has anyone in your family gotten this call? 👇",
   "caption": [
-   "🚩 A fraud text that wants you to reply",
+   "🚩 A 'fraud alert' text that wants a reply: check in your bank's app instead",
    "🚩 A call right after, from 'the fraud team'",
    "🚩 Move your money to a 'safe account' or read them a code",
    "",
@@ -795,7 +820,7 @@
    "a": {
     "type": "phone",
     "app": "messages",
-    "contact": "72166",
+    "contact": "+1 (555) 013-8806",
     "initials": "#",
     "meta": "Text Message · Today 2:17 PM",
     "time": "2:19"
@@ -811,7 +836,7 @@
    },
    "d": {
     "type": "send",
-    "text": "These calls go after older people most.",
+    "text": "Older people lose the most to these calls.",
     "who": [
      "Grandma",
      "Grandpa",
@@ -822,8 +847,8 @@
   },
   "beats": [
    {
-    "say": "This text looks like your bank's fraud alert. It's how one of the most expensive scams starts.",
-    "cap": "It looks like your bank's *fraud alert.* It's a scam.",
+    "say": "This text looks like your bank's fraud alert. Here's how one of the most expensive scams starts.",
+    "cap": "It looks like your bank's *fraud alert.* Here's how the scam starts.",
     "scene": "a",
     "add": [
      {
@@ -886,26 +911,26 @@
     ]
    },
    {
-    "say": "So hang up, and call the number on the back of your card yourself. Never share a code someone asks you to read back.",
-    "cap": "Hang up. Call the number *on the back of your card.* Never read back a code.",
+    "say": "Don't reply. Check in your bank's own app. If someone calls, hang up and call the number on the back of your card yourself. Never read back a code.",
+    "cap": "Don't reply. Hang up. Call the number *on the back of your card.*",
     "scene": "c",
     "add": [
      {
-      "step": "Hang up",
+      "step": "Don't reply: check in your bank's own app",
+      "on": "reply."
+     },
+     {
+      "step": "Hang up, call the number on your card",
       "on": "hang"
      },
      {
-      "step": "Call the number on your card",
-      "on": "number"
-     },
-     {
       "step": "Never read a code back",
-      "on": "code"
+      "at": 0.9
      }
     ]
    },
    {
-    "say": "Send this to your grandparents. These calls go after them most.",
+    "say": "Send this to your grandparents. Older people lose the most to these calls.",
     "cap": "*Send this to your grandparents.*",
     "scene": "d",
     "add": []
@@ -928,7 +953,12 @@
     "claim": "Older adults report losing more money to impersonation scams than younger adults (FTC data).",
     "source": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "sendto-02",
@@ -1068,7 +1098,12 @@
     "claim": "Banks must disclose the annual percentage yield (APY) on deposit accounts.",
     "source": "https://www.consumerfinance.gov/rules-policy/regulations/1030/"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "sendto-03",
@@ -1193,7 +1228,12 @@
     "claim": "Employer matching contributions are money added by the employer on top of salary when the employee contributes; not contributing means not receiving the match (vesting rules may apply).",
     "source": "https://www.irs.gov/retirement-plans/plan-participant-employee/401k-resource-guide-plan-participants-401k-plan-overview"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "cheat-02",
@@ -1230,7 +1270,7 @@
   },
   "beats": [
    {
-    "say": "Why your first paycheck is smaller than you think. Here's every line, in one page.",
+    "say": "Why your first paycheck is smaller than you think. Here are the main lines, in one page.",
     "cap": "Why your first paycheck is *smaller than you think.*",
     "scene": "a",
     "add": []
@@ -1343,7 +1383,12 @@
     "claim": "Several US states have no state income tax on wages (for example Florida, Texas, Washington, Nevada).",
     "source": "https://www.irs.gov/newsroom/states-without-a-state-income-tax"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  },
  {
   "id": "cheat-03",
@@ -1382,7 +1427,7 @@
   },
   "beats": [
    {
-    "say": "Your credit score, in one page. Nobody explains this at eighteen, and it decides your rent, your car, your card.",
+    "say": "Your credit score, in one page. Nobody explains this at eighteen, and it can affect renting, a car loan, and your card.",
     "cap": "Your credit score, in one page. *Nobody explains this at 18.*",
     "scene": "a",
     "add": []
@@ -1485,6 +1530,11 @@
     "claim": "Credit utilization (how much of your available credit you use) is part of 'amounts owed'; lower utilization generally helps; several new applications in a short time can lower a score.",
     "source": "https://www.myfico.com/credit-education/credit-scores/amount-of-debt"
    }
-  ]
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
+  }
  }
 ]

@@ -114,6 +114,8 @@
   .sheet .ln .pen { position: absolute; right: -10px; top: 50%; font-family: Hand; font-weight: 700; font-size: 46px; color: var(--red);
                     transform: translateY(-50%) rotate(-4deg); opacity: 0; white-space: nowrap; }
   .sheet .ln.dim .tx { opacity: .45; }
+  .sheet .note { position: absolute; right: 70px; bottom: 54px; font-family: Hand; font-weight: 700; font-size: 74px; color: var(--red);
+                 transform: rotate(-5deg); opacity: 0; white-space: nowrap; }
 
   /* receipt */
   .receipt { position: absolute; left: 190px; top: 0; width: 460px; background: #fffefb; box-shadow: 0 30px 60px rgba(40,30,20,.25);
@@ -179,8 +181,7 @@
   #cap span { display: inline-block; margin: 0 10px; padding: 0 6px; border-radius: 10px; }
   #cap span.acc { background: var(--lime); }
   #cap span { transition: none; }
-  #cap span.now:not(.acc) { color: #000; text-decoration: underline 6px var(--lime); text-underline-offset: 10px; }
-  #cap { color: #2a2c31; }
+    #cap { color: #2a2c31; }
   #cap span.later { opacity: 0; }
 </style>
 </head>
@@ -279,8 +280,10 @@ B.sheet = (c, els) => {
   if (c.reveal) lines.forEach((d) => d.classList.add('dim'));
   for (const e of els) {
     if (e.hl !== undefined) { const d = lines[e.hl]; e.draw = (p) => { d.querySelector('.hl').style.width = p > 0 ? `calc(${ease(p * 1.6) * 100}% + 16px)` : '0'; if (p > 0) d.classList.remove('dim'); }; }
-    if (e.pen) { const d = lines[e.pen[0]]; const pen = d.querySelector('.pen'); pen.textContent = e.pen[1];
-      e.draw = (p) => { pen.style.opacity = p > 0 ? 1 : 0; pen.style.clipPath = `inset(0 ${100 - ease(p * 2) * 100}% 0 0)`; }; }
+    if (e.pen) { const pen = $(`<div class="note"></div>`); pen.textContent = e.pen[1]; sh.appendChild(pen);
+      const later = els.filter((x) => x.pen && x.t > e.t).map((x) => x.t);
+      e.draw = (p, t) => { const gone = later.some((x) => t >= x); pen.style.opacity = p > 0 && !gone ? 1 : 0;
+        pen.style.clipPath = `inset(-20px ${100 - ease(p * 2) * 100}% -20px -20px)`; }; }
   }
   el.reset = () => lines.forEach((d) => c.reveal && d.classList.add('dim'));
   return el;

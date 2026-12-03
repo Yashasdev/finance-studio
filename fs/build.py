@@ -57,7 +57,9 @@ def post_info(it: dict, result: dict) -> dict:
 
 
 def publish_index(items: list[dict], index: dict[str, dict]) -> None:
-    listing = [index[i["id"]] for i in items if i["id"] in index]
+    # a hit's sequels ("priority": true) go first, so the poster (oldest unposted of a format) takes them next
+    ordered = [i for i in items if i.get("priority")] + [i for i in items if not i.get("priority")]
+    listing = [index[i["id"]] for i in ordered if i["id"] in index]
     OUT.mkdir(exist_ok=True)
     (OUT / "index.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False))
     gh("release", "upload", RELEASE, "-R", REPO, "--clobber", str(OUT / "index.json"))

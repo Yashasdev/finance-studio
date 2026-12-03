@@ -55,7 +55,7 @@ def card_months(balance: float, apr: float, pay: float) -> tuple[int, float]:
         m += 1
         if m > 1200:
             raise ValueError("never paid off")
-    return m, round(interest + min(balance, 0), 2)
+    return m, round(interest, 2)
 
 
 ENV = {"math": math, "fv": fv, "payment": payment, "card_months": card_months, "round": round, "abs": abs}
