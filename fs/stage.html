@@ -175,6 +175,19 @@
   .send .arrow { margin-top: 36px; display: inline-flex; align-items: center; gap: 16px; background: var(--ink); color: #fff; padding: 18px 34px;
                  border-radius: 50px; font-size: 34px; font-weight: 800; }
 
+
+  /* story: our own character (Max) beside one prop and a big label; light color backdrops that change per scene */
+  .story { position: absolute; left: -60px; top: -440px; width: 1080px; height: 1920px; }
+  .story .bg { position: absolute; inset: 0; }
+  .story .max { position: absolute; left: 40px; top: 640px; width: 500px; height: 738px; transform-origin: 50% 100%; }
+  .story .prop { position: absolute; left: 500px; top: 660px; width: 400px; height: 400px; transform-origin: 50% 80%; }
+  .story .lbl { position: absolute; left: 90px; right: 90px; top: 470px; text-align: center; font-family: Serif; font-size: 84px; line-height: 1.08; }
+  .story .lbl em { font-style: normal; background: linear-gradient(transparent 55%, var(--lime) 55%); }
+  .story .num { position: absolute; left: 480px; width: 420px; top: 1110px; text-align: center; font-family: Mono; font-weight: 800; font-size: 76px; white-space: normal; font-size: 60px; line-height: 1.1; }
+  .story .num.red { color: var(--red); }
+  .story .bubble { position: absolute; left: 360px; top: 600px; background: #fff; border-radius: 30px; padding: 14px 24px; font-weight: 800; font-size: 40px;
+                   box-shadow: 0 10px 24px rgba(0,0,0,.12); white-space: nowrap; opacity: 0; }
+
   /* captions */
   #cap { position: absolute; left: 60px; width: 840px; top: 1420px; height: 172px; display: flex; align-items: center; justify-content: center;
          flex-wrap: wrap; align-content: center; text-align: center; font-weight: 850; font-size: 64px; line-height: 1.16; color: var(--ink); }
@@ -353,6 +366,56 @@ B.send = (c) => {
   return $(`<div class="scene"><div class="send" data-safe="box"><div class="q">${rich(c.text)}</div><div class="people">${ppl}</div><div class="arrow">➤ ${esc(c.button || 'Send')}</div></div></div>`);
 };
 
+
+const PROPS = {
+  cash: `<svg viewBox="0 0 200 200"><g transform="translate(20,60)">${[0,1,2,3].map(i=>`<rect x="${i*4}" y="${80-i*22}" width="150" height="64" rx="8" fill="#7cc25a" stroke="#2f6b1f" stroke-width="5"/><circle cx="${75+i*4}" cy="${112-i*22}" r="18" fill="none" stroke="#2f6b1f" stroke-width="5"/>`).join('')}</g></svg>`,
+  stock: `<svg viewBox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="18" fill="#fff" stroke="#15171c" stroke-width="6"/><polyline points="40,150 75,120 100,130 135,80 165,50" fill="none" stroke="#3aa655" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polygon points="165,40 172,62 150,58" fill="#3aa655"/></svg>`,
+  bank: `<svg viewBox="0 0 200 200"><polygon points="100,20 185,65 15,65" fill="#d9d4ca" stroke="#15171c" stroke-width="6"/>${[0,1,2,3].map(i=>`<rect x="${35+i*36}" y="75" width="20" height="80" fill="#efebe3" stroke="#15171c" stroke-width="5"/>`).join('')}<rect x="15" y="160" width="170" height="22" fill="#d9d4ca" stroke="#15171c" stroke-width="6"/><text x="100" y="58" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20">BANK</text></svg>`,
+  card: `<svg viewBox="0 0 200 200"><rect x="15" y="50" width="170" height="108" rx="14" fill="#2c3646" stroke="#15171c" stroke-width="6"/><rect x="35" y="78" width="34" height="26" rx="5" fill="#e9c46a"/><rect x="35" y="124" width="120" height="10" rx="5" fill="#8a96ab"/></svg>`,
+  house: `<svg viewBox="0 0 200 200"><polygon points="100,25 180,95 20,95" fill="#e76f51" stroke="#15171c" stroke-width="6"/><rect x="40" y="95" width="120" height="85" fill="#f4e3c8" stroke="#15171c" stroke-width="6"/><rect x="86" y="125" width="30" height="55" fill="#8b5a3c" stroke="#15171c" stroke-width="5"/></svg>`,
+  store: `<svg viewBox="0 0 200 200"><rect x="25" y="70" width="150" height="110" fill="#fff" stroke="#15171c" stroke-width="6"/><path d="M20 70 L35 30 H165 L180 70 Z" fill="#e63946" stroke="#15171c" stroke-width="6"/><rect x="50" y="105" width="45" height="75" fill="#a8dadc" stroke="#15171c" stroke-width="5"/><rect x="110" y="100" width="45" height="35" fill="#a8dadc" stroke="#15171c" stroke-width="5"/></svg>`,
+  coffee: `<svg viewBox="0 0 200 200"><path d="M50 60 H150 L138 180 H62 Z" fill="#fff" stroke="#15171c" stroke-width="6"/><rect x="42" y="45" width="116" height="20" rx="6" fill="#6b4226" stroke="#15171c" stroke-width="6"/><rect x="58" y="100" width="84" height="40" fill="#c9a27e"/></svg>`,
+  tax: `<svg viewBox="0 0 200 200"><rect x="40" y="20" width="120" height="160" rx="8" fill="#fff" stroke="#15171c" stroke-width="6"/><text x="100" y="75" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40">TAX</text>${[0,1,2].map(i=>`<rect x="60" y="${100+i*22}" width="80" height="9" rx="4" fill="#c9c4bc"/>`).join('')}</svg>`,
+  gift: `<svg viewBox="0 0 200 200"><rect x="30" y="80" width="140" height="100" fill="#e63946" stroke="#15171c" stroke-width="6"/><rect x="22" y="60" width="156" height="28" fill="#f28482" stroke="#15171c" stroke-width="6"/><rect x="92" y="60" width="16" height="120" fill="#ffd166"/><path d="M100 60 C70 20 50 50 100 60 C150 50 130 20 100 60" fill="none" stroke="#15171c" stroke-width="6"/></svg>`,
+  lock: `<svg viewBox="0 0 200 200"><path d="M65 90 V65 a35 35 0 0 1 70 0 V90" fill="none" stroke="#15171c" stroke-width="14"/><rect x="45" y="88" width="110" height="90" rx="14" fill="#e9c46a" stroke="#15171c" stroke-width="6"/></svg>`,
+  clock: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="#fff" stroke="#15171c" stroke-width="7"/><path d="M100 100 V48 M100 100 L138 120" stroke="#15171c" stroke-width="9" stroke-linecap="round"/></svg>`,
+  heirs: `<svg viewBox="0 0 200 200">${[[60,0],[140,10]].map(([x,d])=>`<circle cx="${x}" cy="${70+d}" r="26" fill="#f2c9a0" stroke="#15171c" stroke-width="5"/><path d="M${x-36} ${180} q36 -${84-d} 72 0" fill="#4d7cc7" stroke="#15171c" stroke-width="5"/>`).join('')}</svg>`,
+};
+function maxSvg(pose) {  // our own character, Max: round head, glasses, lime hoodie. pose: talk | point | shrug | think | cheer
+  const arms = { talk: ['M150 330 L95 430', 'M270 330 L325 430'], point: ['M150 330 L95 430', 'M270 330 L390 270'],
+    shrug: ['M150 330 L80 300', 'M270 330 L340 300'], think: ['M150 330 L95 430', 'M270 330 L240 230'], cheer: ['M150 330 L90 210', 'M270 330 L330 210'] }[pose || 'talk'];
+  return `<svg viewBox="0 0 420 620"><ellipse cx="210" cy="600" rx="120" ry="14" fill="rgba(40,30,20,.18)"/>
+    <path d="M165 470 L150 590 M255 470 L270 590" stroke="#2c3646" stroke-width="34" stroke-linecap="round"/>
+    <path d="${arms[0]}" stroke="#a6e22e" stroke-width="34" stroke-linecap="round"/><path d="${arms[1]}" stroke="#a6e22e" stroke-width="34" stroke-linecap="round"/>
+    <rect x="135" y="300" width="150" height="190" rx="60" fill="#a6e22e" stroke="#15171c" stroke-width="6"/>
+    <circle cx="210" cy="200" r="105" fill="#f2c9a0" stroke="#15171c" stroke-width="6"/>
+    <path d="M112 175 C120 90 300 80 308 170 C280 130 160 120 112 175 Z" fill="#3b2a20"/>
+    <circle cx="172" cy="205" r="26" fill="#fff" stroke="#15171c" stroke-width="6"/><circle cx="248" cy="205" r="26" fill="#fff" stroke="#15171c" stroke-width="6"/>
+    <path d="M198 205 H222" stroke="#15171c" stroke-width="6"/><circle cx="176" cy="208" r="8" fill="#15171c"/><circle cx="252" cy="208" r="8" fill="#15171c"/>
+    <path class="mouth" d="M185 255 Q210 ${pose === 'shrug' ? 250 : 275} 235 255" fill="none" stroke="#15171c" stroke-width="7" stroke-linecap="round"/></svg>`;
+}
+B.story = (c, els) => {
+  const el = $(`<div class="scene"><div class="story"><div class="bg" style="background:${c.bg || '#f3efe6'}"></div>
+    <div class="lbl" data-safe="text">${rich(c.label || '')}</div><div class="max">${maxSvg(c.pose)}</div>
+    <div class="prop">${PROPS[c.prop] || ''}</div><div class="num ${c.red ? 'red' : ''}" data-safe="text">${esc(c.num || '')}</div>
+    <div class="bubble">${esc(c.say || '')}</div></div></div>`);
+  const mx = el.querySelector('.max'), pr = el.querySelector('.prop'), num = el.querySelector('.num'), lbl = el.querySelector('.lbl'), bub = el.querySelector('.bubble');
+  for (const e of els) {
+    if (e.prop || e.num !== undefined || e.label || e.pose || e.bubble) {
+      e.draw = (p) => { if (p <= 0) return;
+        if (e.prop) { pr.innerHTML = PROPS[e.prop]; pr.style.transform = `scale(${back(p * 2.2)})`; }
+        if (e.num !== undefined) { num.textContent = e.num; num.classList.toggle('red', !!e.red); num.style.transform = `scale(${back(p * 2.5)})`; }
+        if (e.label) lbl.innerHTML = rich(e.label);
+        if (e.pose) mx.innerHTML = maxSvg(e.pose);
+        if (e.bubble) { bub.textContent = e.bubble; bub.style.opacity = 1; bub.style.transform = `scale(${back(p * 2.5)})`; } };
+    }
+  }
+  el.reset = () => { pr.innerHTML = PROPS[c.prop] || ''; pr.style.transform = 'none'; num.textContent = c.num || ''; num.classList.toggle('red', !!c.red);
+    lbl.innerHTML = rich(c.label || ''); mx.innerHTML = maxSvg(c.pose); bub.textContent = c.say || ''; bub.style.opacity = c.say ? 1 : 0; num.style.transform = 'none'; bub.style.transform = 'none'; };
+  el.tick = (t) => { mx.style.transform = `translateY(${Math.sin(t * 5) * 5}px) rotate(${Math.sin(t * 2.3) * 1.2}deg)`; };
+  return el;
+};
+
 /* ---------- timeline ---------- */
 function setup(tl) {
   TL = tl;
@@ -370,6 +433,7 @@ function render(t) {
     const drift = 1 + 0.02 * clamp((t - s.start) / Math.max(1, s.end - s.start));  // a slow push-in
     s.el.style.transform = on ? `translateY(${40 * (1 - ease(fin))}px) scale(${drift})` : 'none';
     if (s.el.reset) s.el.reset();
+    if (s.el.tick) s.el.tick(t);
     for (const e of s.els) if (e.draw) e.draw(t >= e.t ? (t - e.t) / (e.dur || 0.6) : 0, t);
     // a camera push onto the red flag being talked about (Spot the Scam)
     const fl = on && s.els.find((e) => e.flag !== undefined && t >= e.t && t < e.bend + 0.15);

@@ -1536,5 +1536,506 @@
    "date": "2026-12-03",
    "notes": "Independent check of every claim and number against FTC, CFPB, IRS, FDIC, myFICO, FBI IC3; all fixes applied (card_months bug, Chase short code replaced, 'unpaid' card debt, 'days or weeks')."
   }
+ },
+ {
+  "id": "move-01",
+  "format": "move",
+  "series": "THE MONEY MOVE #1",
+  "for": "anyone who wonders how the rich do it",
+  "title": "Why rich people borrow instead of selling",
+  "hook": "Why don't rich people sell their stock when they need cash?",
+  "send": "Send this to the friend who'd never believe this is legal.",
+  "ask": "Did you know about this one? 👇",
+  "caption": [
+   "Example: $1,000,000 of stock bought for $100,000. Max needs $100,000.",
+   "Sell it: 90% of it is gain → $90,000 × an example 15% capital gains rate (stock held over a year) = $13,500 in federal tax.",
+   "Borrow against it at an example 6%: $6,000 a year in interest, and a loan isn't income, so no tax on it.",
+   "At death, heirs get a 'stepped-up basis': the gain up to that day is never taxed as capital gains (estate tax can apply to very large estates).",
+   "The catch: the interest adds up every year, and if the stock falls, the lender can demand money back or sell the stock. Nicknamed 'buy, borrow, die'. This is how it works, not something to try."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "stock",
+    "label": "Why don't the rich *sell?*",
+    "num": "$1,000,000",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "cash",
+    "label": "Max needs *$100,000*",
+    "num": "$100,000",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "tax",
+    "label": "Selling = *a tax bill*",
+    "num": "−$13,500",
+    "pose": "talk",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "bank",
+    "label": "So he *borrows* instead",
+    "num": "6% a year",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "stock",
+    "label": "If the stock *keeps growing*",
+    "num": "",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "heirs",
+    "label": "Then his *heirs*…",
+    "num": "",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "g": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "clock",
+    "label": "The catch",
+    "num": "",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "h": {
+    "type": "send",
+    "text": "Wait, that's legal?",
+    "who": [
+     "That friend",
+     "Group chat",
+     "Econ class"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "Why don't rich people sell their stock when they need cash? Meet Max.",
+    "cap": "Why don't rich people *sell their stock?*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Max owns a million dollars of stock that he bought for a hundred thousand. He needs a hundred thousand dollars.",
+    "cap": "Max's stock is worth *$1 million.* He needs *$100,000.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "If he sells, most of that is profit, so he owes tax. At an example fifteen percent, that's thirteen thousand five hundred.",
+    "cap": "Sell, and he owes tax: about *$13,500.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "So he borrows the money against his stock instead, at an example six percent. A loan isn't income, so there's no tax on it.",
+    "cap": "So he *borrows* against it. A loan isn't income: *no tax.*",
+    "scene": "d",
+    "add": [
+     {
+      "num": "$6,000 a year",
+      "on": "income"
+     }
+    ]
+   },
+   {
+    "say": "If the stock keeps growing, he never has to sell.",
+    "cap": "If it keeps growing, *he never has to sell.*",
+    "scene": "e",
+    "add": [
+     {
+      "num": "never sold",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "When he dies, his heirs get the stock at its value that day. The old profit is never taxed as capital gains.",
+    "cap": "His heirs get it at that day's value. *That gain is never taxed as capital gains.*",
+    "scene": "f",
+    "add": [
+     {
+      "num": "$0 capital gains tax",
+      "on": "never"
+     }
+    ]
+   },
+   {
+    "say": "The catch: the interest adds up every year, and if the stock crashes, the lender can sell it. It's nicknamed buy, borrow, die.",
+    "cap": "The catch: interest adds up, and if stocks crash, *the lender can sell.*",
+    "scene": "g",
+    "add": [
+     {
+      "prop": "bank",
+      "on": "lender"
+     },
+     {
+      "label": "*Buy, borrow, die.*",
+      "at": 0.85
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who'd never believe this is legal.",
+    "cap": "*Send this* to the friend who won't believe it's legal.",
+    "scene": "h",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1000000 - 100000 == 900000",
+   "100000 * 0.9 == 90000",
+   "round(90000 * 0.15) == 13500",
+   "round(100000 * 0.06) == 6000"
+  ],
+  "facts": [
+   {
+    "claim": "Long-term capital gains are taxed at 0%, 15% or 20% federally depending on income; 15% is a common bracket.",
+    "source": "https://www.irs.gov/taxtopics/tc409"
+   },
+   {
+    "claim": "Loan proceeds are not taxable income.",
+    "source": "https://www.irs.gov/publications/p525"
+   },
+   {
+    "claim": "Inherited property generally gets a basis equal to its fair market value at the date of death (stepped-up basis, IRC 1014), so gains before death aren't taxed as capital gains to the heirs.",
+    "source": "https://www.irs.gov/faqs/interest-dividends-other-types-of-income/gifts-inheritances/gifts-inheritances"
+   },
+   {
+    "claim": "Securities-based loans can require repayment or more collateral if the pledged securities fall in value.",
+    "source": "https://www.finra.org/investors/insights/securities-backed-lines-credit"
+   },
+   {
+    "claim": "Federal estate tax applies only above the exemption ($15 million per person in 2026).",
+    "source": "https://www.irs.gov/businesses/small-businesses-self-employed/whats-new-estate-and-gift-tax"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Checked against IRS, FINRA, Fed G.19, FDIC, Boston Fed; all fixes applied (capital gains wording, interest cost and lender risk, swipe fees mostly to the card's bank, 'some banks', FDIC wording)."
+  }
+ },
+ {
+  "id": "move-02",
+  "format": "move",
+  "series": "THE MONEY MOVE #2",
+  "for": "anyone with a credit card they pay in full",
+  "title": "How card companies make money from people who never pay interest",
+  "hook": "If you pay your card in full, how does the card company make money?",
+  "send": "Send this to the friend who says they 'beat' the credit card company.",
+  "ask": "Did you know the store pays? 👇",
+  "caption": [
+   "Every time you swipe, the store pays a fee: often around 2% (it varies, roughly 1.5% to 3.5% on credit cards).",
+   "Example: $1,000 a month on a card × 2% = $20 a month, $240 a year in swipe fees, mostly to the card's bank (rewards give some back).",
+   "Plus annual fees, and interest from people who carry a balance.",
+   "Stores often build those fees into their prices, so everyone pays a bit, card or cash."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "card",
+    "label": "Pay in full = *no interest*",
+    "num": "$0 interest",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "coffee",
+    "label": "So who *pays?*",
+    "num": "$5.00",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "store",
+    "label": "*The store* does",
+    "num": "10¢",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "card",
+    "label": "One customer, one year",
+    "num": "$240",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "store",
+    "label": "And then…",
+    "num": "",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "text": "The store was paying all along.",
+    "who": [
+     "Card friend",
+     "Roommate",
+     "Little sibling"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "If you pay your credit card in full every month, you pay zero interest. So how does the card company make money?",
+    "cap": "You pay in full. *Zero interest.* So how do they make money?",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Max buys a five dollar coffee with his card.",
+    "cap": "Max buys a *$5 coffee* with his card.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "The coffee shop pays a fee on that swipe. Often around two percent. That's ten cents, and Max never sees it.",
+    "cap": "*The store pays* a fee, often about *2%.* Ten cents.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "If Max puts a thousand dollars a month on his card, that's about twenty dollars a month, two hundred forty a year in swipe fees. Most of it goes to the bank behind his card.",
+    "cap": "$1,000 a month × 2% = *$240 a year in swipe fees.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "And stores often build those fees into their prices, so everyone pays a little, even people paying cash.",
+    "cap": "Stores build it into prices. *Even cash payers chip in.*",
+    "scene": "e",
+    "add": [
+     {
+      "prop": "cash",
+      "on": "cash"
+     },
+     {
+      "label": "Everyone pays *a little*",
+      "on": "even"
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who says they beat the credit card company.",
+    "cap": "*Send this* to the friend who thinks they beat the card company.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "round(5 * 0.02, 2) == 0.10",
+   "round(1000 * 0.02) == 20",
+   "20 * 12 == 240"
+  ],
+  "facts": [
+   {
+    "claim": "Merchants usually pay about 1.5% to 3.5% to accept credit cards; the issuing bank gets the largest share (interchange).",
+    "source": "https://www.nerdwallet.com/article/small-business/credit-card-processing-fees"
+   },
+   {
+    "claim": "Card issuers earn from interchange fees, annual fees and interest on carried balances.",
+    "source": "https://www.consumerfinance.gov/data-research/research-reports/the-consumer-credit-card-market/"
+   },
+   {
+    "claim": "Card acceptance costs are passed on in retail prices, so cash payers also pay (Boston Fed, Schuh, Shy and Stavins 2010).",
+    "source": "https://www.bostonfed.org/publications/public-policy-discussion-paper/2010/who-gains-and-who-loses-from-credit-card-payments-theory-and-calibrations.aspx"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Checked against IRS, FINRA, Fed G.19, FDIC, Boston Fed; all fixes applied (capital gains wording, interest cost and lender risk, swipe fees mostly to the card's bank, 'some banks', FDIC wording)."
+  }
+ },
+ {
+  "id": "move-03",
+  "format": "move",
+  "series": "THE MONEY MOVE #3",
+  "for": "anyone with money sitting in a bank",
+  "title": "Why some banks pay 0.01% and charge 24%",
+  "hook": "Some banks pay you 0.01%. Then charge 24% on credit cards.",
+  "send": "Send this to the friend whose savings earn 0.01%.",
+  "ask": "What's your savings rate? 👇",
+  "caption": [
+   "Example: $5,000 in savings at 0.01% earns $0.50 a year.",
+   "Lent out as card debt at an example 24%, $5,000 earns $1,200 a year.",
+   "Banks don't lend every dollar, most loans charge far less than 24%, and some aren't repaid, but the gap between what they earn on loans and pay on deposits (net interest income) is most of what they make.",
+   "Deposits at an FDIC-insured bank are insured up to $250,000 per depositor, per bank, per ownership category. Check your rate (APY) in your app."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "bank",
+    "label": "Some savings: *0.01%*",
+    "num": "$0.50 a year",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "card",
+    "label": "Lent out at *24%*",
+    "num": "$1,200 a year",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "bank",
+    "label": "The gap is *the business*",
+    "num": "",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "lock",
+    "label": "Your money is *safe*",
+    "num": "",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "send",
+    "text": "Ask them their rate.",
+    "who": [
+     "Savings friend",
+     "Older sibling",
+     "Mom"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "Some banks pay you point zero one percent. Then they charge twenty-four percent on credit cards.",
+    "cap": "Some banks pay *0.01%.* Then charge *24%* on cards.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Max keeps five thousand dollars in savings at point zero one percent. In a year, the bank pays him fifty cents.",
+    "cap": "$5,000 at 0.01%: Max earns *50 cents* a year.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "The bank lends money like that to someone carrying a credit card balance at an example twenty-four percent. On five thousand, that's twelve hundred dollars a year.",
+    "cap": "Lent out at 24%: *$1,200 a year.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Most loans pay far less than twenty-four percent, and some people don't pay back. But that gap is how banks make most of their money.",
+    "cap": "That gap is *how banks make most of their money.*",
+    "scene": "c",
+    "add": [
+     {
+      "num": "the gap = the business",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "Your money is still safe: F D I C insurance covers up to two hundred fifty thousand dollars per depositor, per bank. But some accounts pay more. Check your rate.",
+    "cap": "Your money is safe. But some accounts pay more. *Check your rate.*",
+    "scene": "d",
+    "add": [
+     {
+      "num": "FDIC-insured to $250,000",
+      "on": "safe."
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend whose savings earn point zero one percent.",
+    "cap": "*Send this* to the friend earning 0.01%.",
+    "scene": "e",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "round(5000 * 0.0001, 2) == 0.5",
+   "round(5000 * 0.24) == 1200"
+  ],
+  "facts": [
+   {
+    "claim": "Some standard savings accounts at large US banks pay 0.01% APY.",
+    "source": "https://www.fdic.gov/national-rates-and-rate-caps"
+   },
+   {
+    "claim": "Average credit card APRs on accounts assessed interest are above 20% (Federal Reserve G.19).",
+    "source": "https://www.federalreserve.gov/releases/g19/current/"
+   },
+   {
+    "claim": "Net interest income (the spread between interest earned on loans and paid on deposits) is the largest source of revenue for most US banks.",
+    "source": "https://www.fdic.gov/analysis/quarterly-banking-profile"
+   },
+   {
+    "claim": "FDIC insurance covers up to $250,000 per depositor, per insured bank, per ownership category.",
+    "source": "https://www.fdic.gov/resources/deposit-insurance"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Checked against IRS, FINRA, Fed G.19, FDIC, Boston Fed; all fixes applied (capital gains wording, interest cost and lender risk, swipe fees mostly to the card's bank, 'some banks', FDIC wording)."
+  }
  }
 ]
