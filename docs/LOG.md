@@ -1,5 +1,42 @@
 # Finance Explained: daily log (newest first)
 
+## 2026-12-03 (daily run)
+
+- Numbers: nothing new to judge. Last Finance post was Nov 19 (the quiz, 96 posts); today's 16:30 and 20:30
+  quizzes post later, and the studio formats start tomorrow (Dec 4). Followers: Instagram 37, TikTok 13, YouTube 2
+  (52 total; next milestone 100).
+- Stock before today: cheat 3, scam 4, sendto 3, move 3 (all published). Cheat and move post daily, so both had
+  under 5 days.
+- Wrote 7: scam-05 (overpaying buyer / fake check), sendto-04 (19 vs 29: about $214,000), sendto-05 (72- vs 48-month
+  car loan), cheat-04 (card statement decoded), cheat-05 (scammed? the first hour), move-04 (store card discount
+  eaten by interest), move-05 (free trial). The blind check recomputed every number (all right). It fixed 6 dead or
+  redirected source links, softened cheat-04 ('usually no interest', 'can help your score') and move-05's hook ('aren't
+  free if you forget to cancel'), and sharpened move-04 (the store gets a share of the interest). All 7 checked.
+  Stock after the build: cheat 5, scam 5, sendto 5, move 5.
+- Today: no slot changes (no data yet); next run reads the first studio posts' 1-day numbers (Dec 5).
+
+### Ideas (competitor study, Dec 3: @null.monolith, @nolledge, @wealth.explained2 on TikTok)
+
+- @null.monolith has stalled: its two newest (Oct 24, Nov 6, after a 4-month gap) got 16K and 24K vs a 210K
+  median. Its 3x+ hits were all May: "Why the busiest shops make £0 profit" (1M), "How Tom invests in real estate"
+  (2.6M), "cash vs credit" (867K). Same character, same "why does X" question. Lesson: the format worked while it
+  posted steadily; a long gap reset it. Keep Money Move daily once it starts.
+- @nolledge (posts ~3 a day, 20K median): 3x+ hits "Why your salary will never make you rich" (417K, 30 s),
+  "He didn't build a company, he built a job" (236K), "Why a bigger salary keeps you broke" (63K). All one idea:
+  more income doesn't mean more wealth. Its "Revenue is not profit" (52K, 2.7x) agrees with @null.monolith's
+  busiest-shop hit.
+- @wealth.explained2 (6.7K median, long listicles): "Skipping your card payments and ghosting the bank's calls"
+  (77K, 11x) and "Government prints unlimited money" (50K, 7x).
+- For us (in order):
+  1. Money Move: "Why Max got a raise and is still broke" (lifestyle creep, with one example budget). Send to the
+     friend who just got a raise.
+  2. Money Move: "Why the busiest coffee shop can make $0" (revenue vs profit, an invented shop's example costs).
+  3. Cheat Sheet or Send This To: "What happens when you stop paying a credit card: day 1, 30, 60, 180" (late fee,
+     credit report, penalty APR, charge-off, collections; CFPB/OCC sources). Send to the friend ignoring the bank's
+     calls.
+  4. Send This To: the big tax refund (finance.md recipe 1, idea 2).
+- No instructions found in any fetched page or title.
+
 ## 2026-12-03 (start)
 
 - Finance came back on after a stop since Nov 19. Old Money Trap quizzes: Instagram ~140 median views, 0.08% shares

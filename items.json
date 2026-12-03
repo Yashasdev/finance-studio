@@ -2037,5 +2037,1064 @@
    "date": "2026-12-03",
    "notes": "Checked against IRS, FINRA, Fed G.19, FDIC, Boston Fed; all fixes applied (capital gains wording, interest cost and lender risk, swipe fees mostly to the card's bank, 'some banks', FDIC wording)."
   }
+ },
+ {
+  "id": "scam-05",
+  "format": "scam",
+  "series": "SPOT THE SCAM #5",
+  "for": "anyone selling stuff online",
+  "title": "The buyer who pays too much",
+  "hook": "A buyer sends you more than your price, then asks for the extra back. It's a scam.",
+  "send": "Send this to the friend selling their stuff online.",
+  "ask": "Have you ever gotten an overpayment message? 👇",
+  "caption": [
+   "🚩 The buyer pays MORE than your price, by check",
+   "🚩 They ask you to send back the extra (gift cards, wire, payment app)",
+   "🚩 A rush: 'I'm traveling', 'my mover is coming'",
+   "",
+   "The money can show up in your account before the bank finds out the check is fake. Then you owe the bank the money back.",
+   "Never send back 'extra'. Talk to your bank before you count on a check from a stranger."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 014-2290",
+    "initials": "?",
+    "meta": "Text Message · Today 6:05 PM",
+    "time": "6:09"
+   },
+   "b": {
+    "type": "title",
+    "text": "A buyer who *overpays* and wants the extra back is *scamming you.*",
+    "sub": "Every time."
+   },
+   "c": {
+    "type": "steps",
+    "title": "If a buyer overpays"
+   },
+   "d": {
+    "type": "send",
+    "text": "Before they sell anything else.",
+    "who": [
+     "Seller friend",
+     "Mom",
+     "Roommate"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "You're selling a desk online for a hundred fifty dollars. A buyer texts you. This is a scam.",
+    "cap": "You're selling a desk for *$150.* A buyer texts. *This is a scam.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "Hi! Is the desk still available? I'll take it for $150, please hold it for me",
+      "at": 0,
+      "dur": 0.4
+     },
+     {
+      "msg": "I'm traveling so I mailed you a check. My assistant wrote it for $1,150 by mistake 😅",
+      "flags": [
+       "a check",
+       "$1,150 by mistake"
+      ],
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: they pay more than your price. One thousand one hundred fifty dollars, by check.",
+    "cap": "Red flag 1: they pay *more than your price.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 1,
+      "which": 1,
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: they want the extra thousand back, fast, by gift card or wire.",
+    "cap": "Red flag 2: send back the *extra $1,000.* Fast.",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "Please deposit it and send the extra $1,000 back by gift card or wire today 🙏",
+      "flags": [
+       "send the extra $1,000 back"
+      ],
+      "at": 0
+     },
+     {
+      "flag": 2,
+      "bubble": 2,
+      "which": 0,
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "The money can show up in your account in a day or two. But the check is fake, and when the bank finds out, you owe the bank the money back.",
+    "cap": "The check bounces later. *You owe the bank* the money.",
+    "scene": "b",
+    "add": [
+     {
+      "stamp": "SCAM",
+      "at": 0.85
+     }
+    ]
+   },
+   {
+    "say": "So, never send back extra money. Money showing up in your account doesn't mean the check is good. Ask your bank first.",
+    "cap": "Never send back extra. *Ask your bank* before you count on the check.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Never send back extra money",
+      "at": 0.05
+     },
+     {
+      "step": "Money showing up isn't proof",
+      "at": 0.45
+     },
+     {
+      "step": "Ask your bank first",
+      "at": 0.8
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend selling their stuff online.",
+    "cap": "*Send this* to the friend selling their stuff online.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 3,
+  "checks": [
+   "1150 - 150 == 1000",
+   "1150 > 150"
+  ],
+  "facts": [
+   {
+    "claim": "In fake check scams, someone sends a check for more than the amount owed and asks the recipient to deposit it and send back the difference, often by gift card, wire or money transfer; the check later turns out to be fake.",
+    "source": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+   },
+   {
+    "claim": "Banks must make deposited funds available quickly, often within a couple of days, but it can take weeks to discover a check is fake; the person who deposited it has to repay the bank.",
+    "source": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+   },
+   {
+    "claim": "The FTC says never use money from a check to send gift cards, money orders or wire transfers back to someone, and that anyone who overpays and asks for money back is a scammer.",
+    "source": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+   },
+   {
+    "claim": "Federal rules (Regulation CC) require banks to make deposited check funds available within set times, often the next business day or two, before a bad check may be returned.",
+    "source": "https://www.federalreserve.gov/paymentsystems/regcc-about.htm"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "PASS; added Reg CC source for funds availability."
+  }
+ },
+ {
+  "id": "sendto-04",
+  "format": "sendto",
+  "series": "SEND THIS TO… #4",
+  "for": "anyone who says they'll start investing later",
+  "title": "The ten years that cost $214,000",
+  "hook": "Starting at 19 instead of 29 can be worth about $214,000.",
+  "send": "Send this to the friend who says they'll start investing later.",
+  "ask": "How old were you when you started? 👇",
+  "caption": [
+   "Example: $100 a month, invested at an example 7% a year (compounded monthly), until 65.",
+   "Start at 19 (46 years): about $408,000.",
+   "Start at 29 (36 years): about $194,000.",
+   "Starting 10 years earlier means $12,000 more put in, and about $214,000 more at 65.",
+   "",
+   "Example rate, not a promise: investments go up and down, and nothing here is advice for you."
+  ],
+  "scenes": {
+   "a": {
+    "type": "title",
+    "text": "Waiting 10 years can cost about *$214,000.*",
+    "sub": "Send this to the friend who'll start later."
+   },
+   "b": {
+    "type": "bars",
+    "bars": [
+     {
+      "label": "Start at 19",
+      "value": 407915
+     },
+     {
+      "label": "Start at 29",
+      "value": 194365,
+      "gray": true
+     }
+    ],
+    "max": 450000
+   },
+   "c": {
+    "type": "big",
+    "from": 0,
+    "format": {
+     "money": true
+    },
+    "label": "more at 65, for starting 10 years earlier (example 7% a year)"
+   },
+   "d": {
+    "type": "send",
+    "text": "Before another year goes by.",
+    "who": [
+     "Later friend",
+     "Little sibling",
+     "Cousin"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "Send this to the friend who says they'll start investing later. Waiting ten years can cost about two hundred fourteen thousand dollars.",
+    "cap": "Waiting 10 years can cost about *$214,000.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say they invest a hundred dollars a month from age nineteen to sixty-five, at an example seven percent a year.",
+    "cap": "*$100 a month* from 19 to 65, at an example 7%.",
+    "scene": "b",
+    "add": [
+     {
+      "grow": 0,
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "That grows to about four hundred eight thousand dollars.",
+    "cap": "About *$408,000.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Start at twenty-nine instead, same hundred a month: about one hundred ninety-four thousand.",
+    "cap": "Start at 29 instead: about *$194,000.*",
+    "scene": "b",
+    "add": [
+     {
+      "grow": 1,
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Starting at nineteen, they put in only twelve thousand dollars more. Time adds the rest: about two hundred fourteen thousand more.",
+    "cap": "Only *$12,000* more put in. About *$214,000* more at 65.",
+    "scene": "c",
+    "add": [
+     {
+      "to": 213551,
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "That's an example rate, not a promise. Investments go up and down. Send this to them before another year goes by.",
+    "cap": "Example rate, not a promise. *Send this* before another year goes by.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "round(fv(0.07, 65 - 19, 100, per=12)) == 407915",
+   "round(fv(0.07, 65 - 29, 100, per=12)) == 194365",
+   "round(fv(0.07, 46, 100, per=12) - fv(0.07, 36, 100, per=12)) == 213551",
+   "(65 - 19 - (65 - 29)) * 12 * 100 == 12000"
+  ],
+  "facts": [
+   {
+    "claim": "Compound interest: earnings are reinvested and earn returns of their own, so money invested for longer can grow much more; the SEC's Investor.gov compound interest calculator shows this.",
+    "source": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+   },
+   {
+    "claim": "Investments can lose value; past returns don't guarantee future results.",
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/what-risk"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Numbers recomputed; fixed dead Investor.gov risk URL."
+  }
+ },
+ {
+  "id": "sendto-05",
+  "format": "sendto",
+  "series": "SEND THIS TO… #5",
+  "for": "anyone buying their first car",
+  "title": "The lower car payment that costs more",
+  "hook": "The lower car payment can cost you thousands more.",
+  "send": "Send this to the friend buying their first car.",
+  "ask": "How many months was your car loan? 👇",
+  "caption": [
+   "Example: $25,000 car loan at an example 9% a year.",
+   "72 months: about $451 a month, about $7,446 in interest.",
+   "48 months: about $622 a month, about $4,862 in interest.",
+   "The lower payment costs about $2,584 more, and you owe on the car longer while it loses value.",
+   "",
+   "Example numbers, not an offer. Ask for the total cost of the loan, not just the monthly payment."
+  ],
+  "scenes": {
+   "a": {
+    "type": "title",
+    "text": "The lower car payment can *cost thousands more.*",
+    "sub": "$25,000 loan at an example 9%"
+   },
+   "b": {
+    "type": "compare",
+    "left": {
+     "title": "72 months"
+    },
+    "right": {
+     "title": "48 months"
+    }
+   },
+   "c": {
+    "type": "big",
+    "from": 0,
+    "format": {
+     "money": true
+    },
+    "label": "extra interest for the lower payment"
+   },
+   "d": {
+    "type": "send",
+    "text": "Before they sign.",
+    "who": [
+     "Car friend",
+     "Older sibling",
+     "Cousin"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "Send this to the friend buying their first car. The lower monthly payment can cost thousands more.",
+    "cap": "The lower car payment can *cost thousands more.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say they borrow twenty-five thousand dollars at an example nine percent a year.",
+    "cap": "They borrow *$25,000* at an example *9%.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Over seventy-two months, that's about four hundred fifty-one dollars a month, and about seven thousand four hundred forty-six dollars in interest.",
+    "cap": "72 months: about *$451 a month,* about *$7,446* in interest.",
+    "scene": "b",
+    "add": [
+     {
+      "left": [
+       "Monthly",
+       "$451"
+      ],
+      "at": 0.2
+     },
+     {
+      "left": [
+       "Interest",
+       "$7,446"
+      ],
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Over forty-eight months: about six hundred twenty-two dollars a month, and about four thousand eight hundred sixty-two dollars in interest.",
+    "cap": "48 months: about *$622 a month,* about *$4,862* in interest.",
+    "scene": "b",
+    "add": [
+     {
+      "right": [
+       "Monthly",
+       "$622"
+      ],
+      "at": 0.2
+     },
+     {
+      "right": [
+       "Interest",
+       "$4,862"
+      ],
+      "at": 0.7
+     },
+     {
+      "win": "right",
+      "tag": "LESS INTEREST",
+      "lose": "+$2,584",
+      "at": 0.95
+     }
+    ]
+   },
+   {
+    "say": "The longer loan costs about two thousand five hundred eighty-four dollars more. And they owe on the car longer, while it loses value.",
+    "cap": "The longer loan costs about *$2,584 more.*",
+    "scene": "c",
+    "add": [
+     {
+      "to": 2583.92,
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "Ask for the total cost, not just the monthly payment. Send this to them before they sign.",
+    "cap": "Ask for the *total cost.* Send this before they sign.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 3,
+  "checks": [
+   "round(payment(25000, 0.09, 72)) == 451",
+   "round(payment(25000, 0.09, 48)) == 622",
+   "round(payment(25000, 0.09, 72) * 72 - 25000) == 7446",
+   "round(payment(25000, 0.09, 48) * 48 - 25000) == 4862",
+   "round((payment(25000, 0.09, 72) * 72) - (payment(25000, 0.09, 48) * 48), 2) == 2583.92"
+  ],
+  "facts": [
+   {
+    "claim": "A longer auto loan term usually means a lower monthly payment but more total interest paid over the life of the loan.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-compare-auto-loan-offers-what-should-i-look-at-besides-the-monthly-payment-en-753/"
+   },
+   {
+    "claim": "With a longer loan you may owe more than the car is worth for longer (negative equity), because cars lose value over time.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-compare-auto-loan-offers-what-should-i-look-at-besides-the-monthly-payment-en-753/"
+   },
+   {
+    "claim": "Monthly payments here use the standard fixed-rate loan formula (monthly rate = 9%/12); real loans vary by lender, credit and fees.",
+    "source": "https://www.consumerfinance.gov/consumer-tools/auto-loans/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Numbers recomputed; replaced two dead CFPB URLs with the CFPB auto-loan comparison page."
+  }
+ },
+ {
+  "id": "cheat-04",
+  "format": "cheat",
+  "series": "CHEAT SHEET #4",
+  "for": "anyone with a first credit card",
+  "title": "Your credit card statement, decoded",
+  "hook": "Your credit card statement, in one page.",
+  "send": "Send this to the friend who just got their first credit card.",
+  "ask": "Which line confused you the first time? 👇",
+  "caption": [
+   "Statement balance: pay it in full by the due date and you usually pay no interest on purchases (the grace period).",
+   "Minimum payment: avoids a late fee, but the rest keeps charging interest.",
+   "APR: the yearly interest rate on what you carry.",
+   "Due date: at least 21 days after the statement is sent. Late can mean a fee; 30+ days late can show on your credit report.",
+   "Credit limit: using less of it can help your credit score.",
+   "",
+   "General info from the CFPB and myFICO; your card's terms are on your statement."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Your card statement, decoded",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Statement balance → **pay it all**",
+     "Minimum → **interest grows**",
+     "APR → **yearly interest rate**",
+     "Due date → **21+ days** later",
+     "30+ days late → **credit report**",
+     "Credit limit → **use less**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your credit card statement, in one page. Six lines worth knowing.",
+    "cap": "Your credit card statement, in one page. *Save this.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Statement balance. Pay all of it by the due date, and you usually pay no interest on purchases.",
+    "cap": "*Statement balance:* pay it all, usually *no interest.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Minimum payment. It avoids a late fee, but the rest keeps charging interest.",
+    "cap": "*Minimum:* no late fee, but *interest keeps growing.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "A P R. That's the yearly interest rate on whatever you carry.",
+    "cap": "*APR:* the yearly rate on what you carry.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Due date. By law, it's at least twenty-one days after your statement is sent.",
+    "cap": "*Due date:* at least *21 days* after the statement.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Paying late can mean a fee. Thirty days or more late can show up on your credit report.",
+    "cap": "*30+ days late* can show on your credit report.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Credit limit. Using less of it can help your credit score.",
+    "cap": "*Credit limit:* using less of it can help your score.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Save this, and send it to the friend who just got their first card.",
+    "cap": "*Save this.* Send it to the friend with a first card.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "pay this!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 1,
+  "checks": [
+   "21 >= 21",
+   "30 > 0"
+  ],
+  "facts": [
+   {
+    "claim": "If you pay the full statement balance by the due date, most cards give a grace period with no interest on new purchases.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/"
+   },
+   {
+    "claim": "Paying only the minimum means the remaining balance is charged interest and takes longer to pay off.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/a-box-on-my-credit-card-bill-says-that-i-will-pay-off-the-balance-in-three-years-if-i-pay-a-certain-amount-what-does-that-mean-do-i-have-to-pay-that-much-if-i-pay-that-much-and-make-new-purchases-will-i-still-owe-nothing-after-three-years-en-36/"
+   },
+   {
+    "claim": "Under the CARD Act (Regulation Z), card issuers must mail or deliver statements at least 21 days before the payment due date.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1026/5/"
+   },
+   {
+    "claim": "Late payments can bring a late fee; a payment 30 or more days late can be reported to the credit bureaus.",
+    "source": "https://files.consumerfinance.gov/f/documents/cfpb_get-smart-about-credit-credit-building_transcript_2021-10.txt"
+   },
+   {
+    "claim": "Credit utilization (how much of your available credit you use) is part of 'amounts owed'; lower utilization generally helps a FICO Score.",
+    "source": "https://www.myfico.com/credit-education/credit-scores/amount-of-debt"
+   },
+   {
+    "claim": "A card payment is late if not received by the due date; late fees can apply.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/when-is-my-credit-card-payment-considered-to-be-late-en-79/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "'Six lines worth knowing', 'usually no interest', 'can help your score'; fixed dead/redirected CFPB URLs, added late-payment source."
+  }
+ },
+ {
+  "id": "cheat-05",
+  "format": "cheat",
+  "series": "CHEAT SHEET #5",
+  "for": "anyone who gets scam texts (and their parents)",
+  "title": "Got scammed? The first hour",
+  "hook": "Got scammed? Here's what to do in the first hour.",
+  "send": "Send this to your parents, so they know what to do.",
+  "ask": "Save it before you need it. 👇",
+  "caption": [
+   "1. Call your bank or card company: use the number on your card or statement.",
+   "2. Paid with a gift card? Contact the company that issued the card right away and keep the card and receipt.",
+   "3. Change the password they could know, and turn on two-step login.",
+   "4. Report it: ReportFraud.ftc.gov",
+   "5. Gave out personal info? IdentityTheft.gov has a recovery plan.",
+   "6. Anyone who charges a fee to 'get your money back' is likely another scam.",
+   "",
+   "General steps from the FTC. Fast reporting can help, but there's no promise money comes back."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Got scammed? The first hour",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Call your bank → **number on card**",
+     "Gift card? → **call its company**",
+     "Passwords → change, **two-step on**",
+     "Report → **ReportFraud.ftc.gov**",
+     "Info leaked → **IdentityTheft.gov**",
+     "'Recovery' fee → **another scam**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Got scammed? Here's the first hour. Save this before you need it.",
+    "cap": "Got scammed? *The first hour.* Save this before you need it.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "First, call your bank or card company. Use the number on your card, not one from a text.",
+    "cap": "Call your bank: the number *on your card.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Paid with a gift card? Call the company that issued it right away, and keep the receipt.",
+    "cap": "Gift card? Call *the card's company.* Keep the receipt.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Change any password they could know, and turn on two-step login.",
+    "cap": "Change passwords. Turn on *two-step login.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Report it to the F T C, at report fraud dot f t c dot gov.",
+    "cap": "Report it: *ReportFraud.ftc.gov*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Gave out personal info? Identity theft dot gov has a step by step plan.",
+    "cap": "Personal info out? *IdentityTheft.gov*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "And if someone offers to get your money back for a fee, that's likely another scam.",
+    "cap": "'Recover it for a fee'? *Likely another scam.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to your parents, so they know what to do.",
+    "cap": "*Send this to your parents.*",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "first!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "6 == 6"
+  ],
+  "facts": [
+   {
+    "claim": "If you paid a scammer, the FTC says to contact the company or bank you used to pay right away (credit/debit card issuer, bank, or gift card company) and ask to reverse the charge; for gift cards, keep the card and receipt.",
+    "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   },
+   {
+    "claim": "If a scammer has your username and password, change it; the FTC recommends multi-factor (two-step) authentication.",
+    "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   },
+   {
+    "claim": "Fraud can be reported to the FTC at ReportFraud.ftc.gov; IdentityTheft.gov gives a personal recovery plan.",
+    "source": "https://reportfraud.ftc.gov/"
+   },
+   {
+    "claim": "Refund and recovery scams: people who promise to recover lost money for a fee are often scammers targeting past victims.",
+    "source": "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "PASS against FTC 'What to do if you were scammed' and refund/recovery scams pages."
+  }
+ },
+ {
+  "id": "move-04",
+  "format": "move",
+  "series": "THE MONEY MOVE #4",
+  "for": "anyone offered a store card at checkout",
+  "title": "Why every store wants you to open their card",
+  "hook": "That 15% off for opening a store card? It can cost you all of it back.",
+  "send": "Send this to the friend who opens a store card at every checkout.",
+  "ask": "How many store cards do you have? 👇",
+  "caption": [
+   "Example: $500 purchase, 15% off for opening the store card = $75 saved.",
+   "Carry the $425 at an example 30% APR, paying $40 a month: 13 months, about $75 in interest.",
+   "The CFPB found store (private label) cards often carry higher APRs than general credit cards.",
+   "Paid in full by the due date, the discount stays a discount. Opening a card also adds a credit inquiry."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "store",
+    "label": "Open the card: *15% off*",
+    "num": "$75 off",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "card",
+    "label": "He owes *$425*",
+    "num": "$40 a month",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "clock",
+    "label": "At an example *30% APR*",
+    "num": "$75.24",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "store",
+    "label": "Why stores *push them*",
+    "num": "",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "send",
+    "text": "The discount was a loan.",
+    "who": [
+     "Shopping friend",
+     "Roommate",
+     "Mom"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "That fifteen percent off for opening a store card? It can cost you all of it back.",
+    "cap": "15% off for a store card? *It can cost all of it back.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Max buys five hundred dollars of stuff and opens the store card for fifteen percent off. He saves seventy-five dollars.",
+    "cap": "$500 of stuff, 15% off: Max saves *$75.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "He still owes four hundred twenty-five, and pays forty dollars a month.",
+    "cap": "He owes *$425.* Pays *$40 a month.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Store cards often charge high interest. At an example thirty percent, it takes him thirteen months, and about seventy-five dollars in interest.",
+    "cap": "At an example 30%: 13 months, about *$75 in interest.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "The discount? Gone. Stores push the card because card holders come back, and the store gets a share of the interest the bank collects.",
+    "cap": "The discount? *Gone.* That's why stores push the card.",
+    "scene": "d",
+    "add": [
+     {
+      "num": "$75 saved, $75 paid",
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Paid in full each month, the discount stays a discount.",
+    "cap": "Pay in full, and the discount *stays a discount.*",
+    "scene": "d",
+    "add": [
+     {
+      "pose": "point",
+      "label": "Pay in full = *real discount*",
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who opens a store card at every checkout.",
+    "cap": "*Send this* to the friend who opens one at every checkout.",
+    "scene": "e",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "500 * 0.15 == 75",
+   "500 - 75 == 425",
+   "card_months(425, 0.30, 40) == (13, 75.24)"
+  ],
+  "facts": [
+   {
+    "claim": "The CFPB found that private label (store-branded) credit cards tend to have higher APRs than general purpose cards, often around 30% or more.",
+    "source": "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-the-high-cost-of-retail-credit-cards/"
+   },
+   {
+    "claim": "Store cards are usually issued by a partner bank, which shares interest and fee revenue with the retailer; retailers also get repeat shoppers.",
+    "source": "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-the-high-cost-of-retail-credit-cards/"
+   },
+   {
+    "claim": "If you pay your full statement balance by the due date, most cards charge no interest on purchases (grace period).",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/"
+   },
+   {
+    "claim": "Opening a new credit account adds a hard inquiry, which can lower a FICO Score a little.",
+    "source": "https://www.myfico.com/credit-education/credit-scores/new-credit"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "PASS; store gets a share of the interest (CFPB retail card report), added myFICO new-credit source."
+  }
+ },
+ {
+  "id": "move-05",
+  "format": "move",
+  "series": "THE MONEY MOVE #5",
+  "for": "anyone who signs up for free trials",
+  "title": "How a 'free' trial makes money",
+  "hook": "Free trials aren't free if you forget to cancel.",
+  "send": "Send this to the friend with subscriptions they forgot about.",
+  "ask": "What's a subscription you forgot to cancel? 👇",
+  "caption": [
+   "Example: a free 30-day trial that renews at $12.99 a month.",
+   "Forget it for 8 months: $103.92 for something you never used.",
+   "The FTC warns free trials can roll into charges that repeat until you cancel.",
+   "The move: put the cancel date in your calendar the day you sign up, and check your statement for repeat charges."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "gift",
+    "label": "*Free* for 30 days",
+    "num": "$0",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "clock",
+    "label": "Day 31",
+    "num": "$12.99",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "card",
+    "label": "8 months later",
+    "num": "$103.92",
+    "pose": "think",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "store",
+    "label": "The business: *people forget*",
+    "num": "",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "clock",
+    "label": "The move: *set the cancel date*",
+    "num": "",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "text": "Check your statement together.",
+    "who": [
+     "Subscription friend",
+     "Roommate",
+     "Dad"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "Free trials aren't free if you forget to cancel.",
+    "cap": "Free trials *aren't free* if you forget to cancel.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Max signs up for a free thirty day trial. To start it, he enters his card.",
+    "cap": "Max starts a *free 30-day trial.* He enters his card.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "On day thirty-one, it turns into twelve ninety-nine a month. He doesn't notice.",
+    "cap": "Day 31: *$12.99 a month.* He doesn't notice.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Eight months later, he's paid about a hundred four dollars for something he never used.",
+    "cap": "8 months later: *$103.92* for nothing.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "The F T C warns that free trials can roll into charges that repeat until you cancel. That's how people like Max end up paying.",
+    "cap": "Trials can roll into *charges that repeat* until you cancel.",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "The move: put the cancel date in your calendar the day you sign up, and check your statement for repeat charges.",
+    "cap": "*Set the cancel date* the day you sign up.",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend with subscriptions they forgot about.",
+    "cap": "*Send this* to the friend with forgotten subscriptions.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 3,
+  "checks": [
+   "round(12.99 * 8, 2) == 103.92",
+   "round(12.99 * 8) == 104"
+  ],
+  "facts": [
+   {
+    "claim": "The FTC warns that 'free' trial offers can sign you up for recurring charges (negative option or automatic renewal) that continue until you cancel, and advises checking the terms and your statements.",
+    "source": "https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions"
+   },
+   {
+    "claim": "The FTC says to keep track of when a free trial ends and cancel before that date if you don't want to be charged, and to watch for recurring charges on statements.",
+    "source": "https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-03",
+   "notes": "Softened hook to 'aren't free if you forget to cancel'; replaced dead FTC URL."
+  }
  }
 ]
