@@ -12,6 +12,10 @@ Repos (absolute paths; `git pull --rebase` both first):
 - Python: `~/.venvs/finstudio/bin/python` (kokoro-onnx, playwright, faster-whisper). For act-reels tests use its
   `.venv` if present, else `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 
+Local dry run of what a day will post (renders only, posts nothing):
+`cd /Users/yashasdev/act-reels-finance && SSL_CERT_FILE=$(.venv/bin/python -m certifi) .venv/bin/python -m reels.daily --brand money --date YYYY-MM-DD`
+(the certifi bundle is needed on this Mac's python.org Python).
+
 ## 1. Read the numbers (5 min)
 
 - act-reels `brands/money/metrics.json` (the Tracker refreshes it daily at 11:41 UTC from Buffer) and
