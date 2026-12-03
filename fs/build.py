@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 RELEASE = "videos"
 REPO = "Yashasdev/finance-studio"
-BUILD = 1  # raise to rebuild every published video
+BUILD = 2  # raise to rebuild every published video
 CAPTION_ONLY = ("send", "ask", "caption", "hook", "title", "checked", "facts")
 
 

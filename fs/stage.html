@@ -73,7 +73,7 @@
   .bub.link { color: #2a62c9; text-decoration: underline; }
   .fl { position: relative; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 3px; }
   .fl.on { box-shadow: 0 0 0 4px var(--red); background: rgba(224,50,43,.12); }
-  .fl .n { position: absolute; left: -20px; top: -36px; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff;
+  .fl .n { position: absolute; left: -24px; top: -40px; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff;
            font-size: 23px; font-weight: 800; display: flex; align-items: center; justify-content: center; opacity: 0; z-index: 3; }
   .compose { position: absolute; z-index: 2; background: #fff; left: 22px; right: 22px; bottom: 22px; height: 58px; border-radius: 29px; border: 2px solid #ddd; color: #aaa;
              font-size: 24px; display: flex; align-items: center; padding-left: 24px; }
@@ -379,8 +379,8 @@ function render(t) {
       if (sp && chat) {
         chat.style.transform = 'none';
         const r = sp.getBoundingClientRect(), o = chat.getBoundingClientRect();
-        const k = 1 + 0.24 * ease((t - fl.t) / 0.45) * ease((fl.bend + 0.15 - t) / 0.35);
-        chat.style.transformOrigin = `${r.left + r.width / 2 - o.left}px ${r.top + r.height / 2 - o.top}px`;
+        const k = 1 + 0.14 * ease((t - fl.t) / 0.45) * ease((fl.bend + 0.15 - t) / 0.35);
+        chat.style.transformOrigin = `50% ${r.top + r.height / 2 - o.top}px`;  // zoom toward the flag's line, never off the sides
         chat.style.transform = `scale(${k})`;
       }
     } else { const chat = s.el.querySelector('.chat'); if (chat) chat.style.transform = 'none'; }
