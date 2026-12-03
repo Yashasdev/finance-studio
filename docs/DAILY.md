@@ -15,7 +15,7 @@ Repos (absolute paths; `git pull --rebase` both first):
 ## 1. Read the numbers (5 min)
 
 - act-reels `brands/money/metrics.json` (the Tracker refreshes it daily at 11:41 UTC from Buffer) and
-  `brands/money/history.json`. A post's subject is its format: `scam`, `cheat`, `sendto` (and any newer ones);
+  `brands/money/history.json`. A post's subject is its format: `scam`, `cheat`, `sendto`, `move` (and any newer ones);
   `money` is the old quiz fallback (the baseline). Compare at the 1-day snapshot (`snapshots["1d"]`): views, reach,
   shares, saves, averageTimeWatched / video_seconds. Instagram and TikTok first; YouTube views only.
 - `followers.json` in act-reels (brand `money`): followers per platform per day.
@@ -43,8 +43,8 @@ Repos (absolute paths; `git pull --rebase` both first):
 ## 3. Keep stock: 5+ days per active format
 
 - Stock = published videos (release `videos`, `gh release download videos -R Yashasdev/finance-studio -p index.json -O -`)
-  of that format whose `breakdown:id=<id>` fingerprint isn't in act-reels history. Each active format posts about
-  once a day (see the money slots), so keep at least 5 ready, and write up to 10.
+  of that format whose `breakdown:id=<id>` fingerprint isn't in act-reels history. Slots (Dec 5): 12:30 cheat, 16:30/20:30 scam and sendto alternating (each about every other day), 18:30 move;
+  each active format posts up to once a day (see the money slots), so keep at least 5 ready, and write up to 10.
 - Write new items in `items.json` (append only; ids `<format>-NN` numbered in order; copy the shape of the
   existing ones). Rules for every item:
   - who it's for (`for`), who they'd send it to (`send`, starts "Send this to", names a specific person), and why
