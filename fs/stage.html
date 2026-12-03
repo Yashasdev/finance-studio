@@ -1,0 +1,410 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  The Finance Explained studio. One page draws every format: a soft gray studio sweep, one real-looking object at a
+  time (a phone, a printed sheet, a receipt, a bank app, two price tags...), the audience banner ("FOR: ...") from the
+  first frame, and captions timed to the narrator. Python (fs/make.py) calls setup(tl) once, then render(t) for every
+  frame, and screenshots each one. render(t) is idempotent: every element's look is a pure function of t.
+
+  Phone safe area (1080x1920, measured on a posted reel, Nov 9, 2026): nothing important above y 245, below y 1600,
+  and below y 1100 nothing right of x 900 (the like/comment/share column). So the header starts at 250, scenes live
+  in x 60-900 / y 430-1340, captions in y 1380-1590.
+-->
+<style>
+  @font-face { font-family: Serif; src: url("../assets/fonts/lmroman10-regular.otf"); }
+  @font-face { font-family: Serif; font-style: italic; src: url("../assets/fonts/lmroman10-italic.otf"); }
+  @font-face { font-family: Inter; src: url("../assets/fonts/InterVariable.ttf"); font-weight: 100 900; }
+  @font-face { font-family: Hand; src: url("../assets/fonts/Caveat-Variable.ttf"); font-weight: 400 700; }
+  @font-face { font-family: Mono; src: url("../assets/fonts/JetBrainsMono[wght].ttf"); font-weight: 100 800; }
+  :root { --ink: #15171c; --lime: #a6e22e; --lime-d: #6f9e12; --red: #e0322b; --paper: #fbfaf6; --muted: #6d6a64; }
+  html, body { margin: 0; background: #ccc; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Inter; color: var(--ink);
+           background: radial-gradient(120% 75% at 48% 36%, #f6f4f0 0%, #e4e0da 48%, #c9c4bc 100%); }
+  #floor { position: absolute; left: -100px; right: -100px; top: 1180px; height: 760px;
+           background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(60,50,40,.06) 40%, rgba(60,50,40,.12) 100%); }
+  #grain { position: absolute; inset: -40px; opacity: .10; mix-blend-mode: multiply; pointer-events: none; }
+  #vig { position: absolute; inset: 0; pointer-events: none;
+         background: radial-gradient(130% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(40,30,20,.22) 100%); }
+
+  /* header: wordmark, series label, audience banner */
+  #mark { position: absolute; left: 60px; right: 60px; top: 252px; text-align: center; font-family: Serif; font-size: 40px; color: #3b3a36; }
+  #mark i { color: var(--lime-d); }
+  #series { position: absolute; left: 60px; right: 60px; top: 304px; text-align: center; font-family: Mono; font-weight: 700; font-size: 25px;
+            letter-spacing: 5px; color: #8a867e; }
+  #for { position: absolute; left: 50%; top: 352px; transform: translateX(-50%); display: flex; align-items: center; gap: 0;
+         background: var(--ink); color: #fff; border-radius: 16px; overflow: hidden; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  #for b { background: var(--lime); color: var(--ink); font-weight: 900; font-size: 30px; padding: 12px 18px; letter-spacing: 2px; }
+  #for span { font-weight: 700; font-size: 32px; padding: 12px 24px; }
+
+  /* scenes */
+  .scene { position: absolute; left: 60px; top: 440px; width: 840px; height: 960px; opacity: 0; transform-origin: 50% 40%; }
+  .shadow { position: absolute; left: 50%; bottom: -24px; width: 80%; height: 60px; transform: translateX(-50%);
+            background: radial-gradient(50% 50% at 50% 50%, rgba(40,30,20,.35), rgba(40,30,20,0)); filter: blur(6px); }
+
+  /* title card */
+  .t-card { position: absolute; left: 30px; right: 30px; top: 230px; padding: 70px 56px; background: var(--paper); border-radius: 26px;
+            box-shadow: 0 30px 60px rgba(40,30,20,.22), 0 2px 0 rgba(255,255,255,.8) inset; text-align: center; }
+  .t-text { font-family: Serif; font-size: 82px; line-height: 1.08; }
+  .t-text em { background: linear-gradient(transparent 55%, var(--lime) 55%); font-style: normal; }
+  .t-sub { margin-top: 28px; font-weight: 600; font-size: 36px; color: var(--muted); }
+  .stamp { position: absolute; left: 50%; top: 50%; font-family: Inter; font-weight: 900; font-size: 92px; color: var(--red);
+           border: 12px solid var(--red); border-radius: 18px; padding: 4px 34px; letter-spacing: 6px; white-space: nowrap; opacity: 0;
+           background: rgba(255,255,255,.55); }
+
+  /* phone */
+  .phone { position: absolute; left: 110px; top: 0; width: 620px; height: 960px; transform: perspective(2400px) rotateY(-7deg) rotateX(3deg); border-radius: 76px; background: #111317;
+           box-shadow: 0 40px 80px rgba(30,20,10,.35), inset 0 0 0 3px #3a3d44, inset 0 0 0 9px #0b0c0f; }
+  .screen { position: absolute; left: 18px; top: 18px; right: 18px; bottom: 18px; border-radius: 60px; overflow: hidden; background: #fff; }
+  .island { position: absolute; left: 50%; top: 18px; width: 150px; height: 42px; margin-left: -75px; border-radius: 22px; background: #000; z-index: 5; }
+  .status { position: absolute; left: 0; right: 0; top: 22px; height: 40px; display: flex; justify-content: space-between; padding: 0 46px;
+            font-weight: 700; font-size: 26px; z-index: 4; }
+  .chat-head { position: absolute; z-index: 2; left: 0; right: 0; top: 70px; height: 140px; text-align: center; border-bottom: 2px solid #eee; background: #fafafa; }
+  .avatar { width: 74px; height: 74px; border-radius: 50%; margin: 8px auto 6px; background: linear-gradient(#b7bcc6, #8e94a0); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 32px; }
+  .who { font-size: 24px; font-weight: 600; color: #333; }
+  .chat { position: absolute; left: 0; right: 0; top: 212px; bottom: 90px; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end;
+          padding: 0 22px 10px; gap: 14px; overflow: hidden; }
+  .chat .meta { text-align: center; font-size: 20px; color: #999; font-weight: 600; }
+  .bub { max-width: 84%; padding: 22px 28px; border-radius: 34px; font-size: 34px; line-height: 1.55; font-weight: 500; transform-origin: 0 100%; }
+  .bub.them { align-self: flex-start; background: #e9e9eb; color: #111; border-bottom-left-radius: 8px; }
+  .bub.me { align-self: flex-end; background: #2f7cf6; color: #fff; border-bottom-right-radius: 8px; transform-origin: 100% 100%; }
+  .bub.link { color: #2a62c9; text-decoration: underline; }
+  .fl { position: relative; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 3px; }
+  .fl.on { box-shadow: 0 0 0 4px var(--red); background: rgba(224,50,43,.12); }
+  .fl .n { position: absolute; left: -20px; top: -36px; width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff;
+           font-size: 23px; font-weight: 800; display: flex; align-items: center; justify-content: center; opacity: 0; z-index: 3; }
+  .compose { position: absolute; z-index: 2; background: #fff; left: 22px; right: 22px; bottom: 22px; height: 58px; border-radius: 29px; border: 2px solid #ddd; color: #aaa;
+             font-size: 24px; display: flex; align-items: center; padding-left: 24px; }
+  /* bank app */
+  .bank { position: absolute; inset: 0; background: #f3f4f6; }
+  .bank .top { position: absolute; left: 0; right: 0; top: 0; height: 360px; background: linear-gradient(160deg, #1d2430, #2c3646); color: #fff; }
+  .bank .acct { position: absolute; left: 40px; top: 100px; font-size: 26px; color: #b9c2d0; font-weight: 600; }
+  .bank .bal { position: absolute; left: 40px; top: 140px; font-size: 84px; font-weight: 800; letter-spacing: -1px; }
+  .bank .bal.neg { color: #ff8a80; }
+  .bank .note { position: absolute; left: 40px; top: 250px; font-size: 24px; color: #b9c2d0; }
+  .bank .list { position: absolute; left: 22px; right: 22px; top: 386px; display: flex; flex-direction: column; gap: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 20px; padding: 20px 24px;
+         font-size: 26px; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,.05); position: relative; }
+  .row .sub { display: block; font-size: 20px; color: #8a8f98; font-weight: 500; margin-top: 4px; }
+  .row .amt { font-weight: 800; white-space: nowrap; }
+  .row .amt.neg { color: #c62828; }
+  .row .amt.pos { color: #2e7d32; }
+  .row.hot { box-shadow: 0 0 0 5px var(--red); }
+  /* lock screen */
+  .lock { position: absolute; inset: 0; background: linear-gradient(170deg, #5a6b80, #2b3442 60%, #1b2029); color: #fff; }
+  .lock .clock { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-size: 150px; font-weight: 300; letter-spacing: -4px; }
+  .lock .date { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 30px; font-weight: 600; }
+  .lock .notes { position: absolute; left: 20px; right: 20px; top: 330px; display: flex; flex-direction: column; gap: 14px; }
+  .noteC { background: rgba(245,245,247,.86); color: #111; border-radius: 30px; padding: 20px 24px; font-size: 25px; line-height: 1.3; }
+  .noteC .app { font-size: 20px; color: #666; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .noteC b { display: block; font-size: 26px; }
+
+  /* printed sheet (cheat sheet) */
+  .sheet { position: absolute; left: 20px; top: 0; width: 800px; height: 960px; background: var(--paper); border-radius: 6px;
+           box-shadow: 0 30px 60px rgba(40,30,20,.25), 0 0 0 1px rgba(0,0,0,.04); padding: 54px 56px; box-sizing: border-box; transform: rotate(-1.2deg); }
+  .sheet h1 { margin: 10px 0 10px; font-family: Serif; font-weight: normal; font-size: 76px; line-height: 1.05; }
+  .sheet .by { font-family: Mono; font-size: 20px; letter-spacing: 3px; color: #9a958c; margin-bottom: 26px; }
+  .sheet .ln { position: relative; font-size: 41px; line-height: 1.3; padding: 22px 6px; border-top: 2px solid #ece8df; }
+  .sheet .ln b { font-weight: 800; }
+  .sheet .ln .hl { position: absolute; left: -8px; top: -2px; bottom: -2px; background: var(--lime); opacity: .75; mix-blend-mode: multiply;
+                   border-radius: 4px 10px 6px 12px; width: 0; }
+  .sheet .ln .tx { position: relative; display: inline-block; }
+  .sheet .ln .pen { position: absolute; right: -10px; top: 50%; font-family: Hand; font-weight: 700; font-size: 46px; color: var(--red);
+                    transform: translateY(-50%) rotate(-4deg); opacity: 0; white-space: nowrap; }
+  .sheet .ln.dim .tx { opacity: .45; }
+
+  /* receipt */
+  .receipt { position: absolute; left: 190px; top: 0; width: 460px; background: #fffefb; box-shadow: 0 30px 60px rgba(40,30,20,.25);
+             padding: 44px 36px 60px; box-sizing: border-box; font-family: Mono; font-size: 26px; transform-origin: 50% 0;
+             -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 18px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/36px 18px repeat-x; }
+  .receipt .store { text-align: center; font-weight: 800; font-size: 32px; letter-spacing: 3px; }
+  .receipt .small { text-align: center; color: #888; font-size: 20px; margin: 6px 0 18px; }
+  .receipt .r { display: flex; justify-content: space-between; padding: 7px 0; }
+  .receipt .r.tot { border-top: 3px dashed #bbb; margin-top: 12px; padding-top: 16px; font-weight: 800; font-size: 32px; }
+  .receipt .r.hot span:last-child { background: var(--lime); }
+
+  /* big number on a calculator-like card */
+  .big { position: absolute; left: 30px; right: 30px; top: 260px; background: #20242b; border-radius: 40px; padding: 60px 40px 50px;
+         box-shadow: 0 30px 60px rgba(30,20,10,.3), inset 0 2px 0 rgba(255,255,255,.08); text-align: center; color: #fff; }
+  .big .v { font-family: Mono; font-weight: 800; font-size: 170px; line-height: 1; color: var(--lime); letter-spacing: -4px; white-space: nowrap; }
+  .big .l { margin-top: 26px; font-size: 38px; font-weight: 600; color: #c9ced6; line-height: 1.25; }
+  .big .was { font-family: Mono; font-size: 52px; color: #8a919c; text-decoration: line-through; text-decoration-color: var(--red); margin-bottom: 16px; min-height: 0; }
+
+  /* bars */
+  .bars { position: absolute; left: 0; right: 0; top: 0; height: 900px; }
+  .bar { position: absolute; bottom: 150px; width: 230px; }
+  .bar .col { position: absolute; bottom: 0; left: 0; right: 0; border-radius: 18px 18px 6px 6px; height: 0;
+              background: linear-gradient(90deg, #8cc824, var(--lime) 40%, #c3f063 60%, #8cc824); box-shadow: 0 20px 40px rgba(60,90,0,.25); }
+  .bar.gray .col { background: linear-gradient(90deg, #9a968f, #c4c0b8 40%, #d7d3cb 60%, #9a968f); box-shadow: 0 20px 40px rgba(0,0,0,.15); }
+  .bar .val { position: absolute; left: -60px; right: -60px; text-align: center; font-family: Mono; font-weight: 800; font-size: 56px; white-space: nowrap; }
+  .bar .lab { position: absolute; left: -40px; right: -40px; bottom: -120px; text-align: center; font-weight: 700; font-size: 32px; line-height: 1.2; }
+
+  /* steps / checklist */
+  .steps { position: absolute; left: 20px; right: 20px; top: 150px; }
+  .steps h2 { margin: 0 0 30px; font-family: Serif; font-weight: normal; font-size: 64px; text-align: center; }
+  .step { display: flex; align-items: center; gap: 30px; background: var(--paper); border-radius: 26px; padding: 36px 34px; margin-bottom: 26px;
+          box-shadow: 0 16px 34px rgba(40,30,20,.16); font-size: 44px; font-weight: 700; line-height: 1.2; }
+  .step .k { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--ink); color: var(--lime); font-weight: 900; font-size: 38px;
+             display: flex; align-items: center; justify-content: center; }
+  .step.red .k { background: var(--red); color: #fff; }
+
+  /* compare: two cards */
+  .cmp { position: absolute; top: 200px; width: 400px; min-height: 420px; background: var(--paper); border-radius: 30px; padding: 34px 28px; box-sizing: border-box;
+         box-shadow: 0 24px 50px rgba(40,30,20,.2); }
+  .cmp h3 { margin: 6px 0 22px; font-family: Serif; font-weight: normal; font-size: 60px; text-align: center; line-height: 1.05; }
+  .cmp .cr { display: flex; justify-content: space-between; gap: 10px; padding: 22px 0; border-top: 2px solid #ece8df; font-size: 34px; font-weight: 600; }
+  .cmp .cr span:last-child { font-family: Mono; font-weight: 800; white-space: nowrap; }
+  .cmp.win { box-shadow: 0 0 0 8px var(--lime), 0 24px 50px rgba(40,30,20,.2); }
+  .cmp.lose { box-shadow: 0 0 0 8px var(--red), 0 24px 50px rgba(40,30,20,.2); }
+  .cmp .tag { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); padding: 8px 22px; border-radius: 30px; font-weight: 900;
+              font-size: 28px; letter-spacing: 2px; white-space: nowrap; opacity: 0; }
+
+  /* send card (the ending) */
+  .send { position: absolute; left: 30px; right: 30px; top: 200px; background: var(--paper); border-radius: 34px; padding: 50px 46px;
+          box-shadow: 0 30px 60px rgba(40,30,20,.22); text-align: center; }
+  .send .q { font-family: Serif; font-size: 64px; line-height: 1.1; }
+  .send .people { display: flex; justify-content: center; gap: 26px; margin-top: 40px; }
+  .send .p { width: 190px; }
+  .send .p .c { width: 130px; height: 130px; margin: 0 auto 12px; border-radius: 50%; background: linear-gradient(#cfd4dc, #9aa1ad); display: flex;
+               align-items: center; justify-content: center; font-weight: 800; font-size: 48px; color: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 10px var(--lime); }
+  .send .p .nm { font-size: 28px; font-weight: 700; line-height: 1.15; }
+  .send .arrow { margin-top: 36px; display: inline-flex; align-items: center; gap: 16px; background: var(--ink); color: #fff; padding: 18px 34px;
+                 border-radius: 50px; font-size: 34px; font-weight: 800; }
+
+  /* captions */
+  #cap { position: absolute; left: 60px; width: 840px; top: 1420px; height: 172px; display: flex; align-items: center; justify-content: center;
+         flex-wrap: wrap; align-content: center; text-align: center; font-weight: 850; font-size: 64px; line-height: 1.16; color: var(--ink); }
+  #cap span { display: inline-block; margin: 0 10px; padding: 0 6px; border-radius: 10px; }
+  #cap span.acc { background: var(--lime); }
+  #cap span { transition: none; }
+  #cap span.now:not(.acc) { color: #000; text-decoration: underline 6px var(--lime); text-underline-offset: 10px; }
+  #cap { color: #2a2c31; }
+  #cap span.later { opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="floor"></div>
+  <div id="world"></div>
+  <svg id="grain" width="1160" height="2000"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+  <div id="vig"></div>
+  <div id="mark" data-safe="head">Finance, <i>Explained</i></div>
+  <div id="series" data-safe="head"></div>
+  <div id="for" data-safe="head"><b>FOR</b><span id="forT"></span></div>
+  <div id="cap" data-safe="text"></div>
+</div>
+<script>
+let TL = null, SC = [];
+const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rich = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+function money(v, d) {
+  const neg = v < 0; v = Math.abs(v);
+  const s = v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  return (neg ? '−$' : '$') + s;
+}
+function fmt(v, f) {  // f: {prefix, suffix, decimals, money}
+  f = f || {};
+  if (f.money) return money(v, f.decimals || 0) + (f.suffix || '');
+  return (f.prefix || '') + v.toLocaleString('en-US', { minimumFractionDigits: f.decimals || 0, maximumFractionDigits: f.decimals || 0 }) + (f.suffix || '');
+}
+
+/* ---------- scene builders: build(cfg) -> {el, parts}; each element gets a draw(p, t) ---------- */
+const B = {};
+B.title = (c, els) => {
+  const el = $(`<div class="scene"><div class="t-card"><div class="t-text">${rich(c.text)}</div>${c.sub ? `<div class="t-sub">${rich(c.sub)}</div>` : ''}</div></div>`);
+  for (const e of els) {
+    if (e.stamp) { const s = $(`<div class="stamp">${esc(e.stamp)}</div>`); el.appendChild(s);
+      e.draw = (p) => { s.style.opacity = p > 0 ? 1 : 0; const k = 1 + 1.2 * (1 - back(p * 1.6)); s.style.transform = `translate(-50%,-50%) rotate(-9deg) scale(${k})`; }; }
+  }
+  return el;
+};
+B.phone = (c, els) => {
+  const el = $(`<div class="scene"><div class="phone" data-safe="box"><div class="island"></div><div class="screen"></div></div></div>`);
+  const scr = el.querySelector('.screen');
+  const status = $(`<div class="status"><span>${esc(c.time || '9:41')}</span><span>●●● ▮</span></div>`);
+  if (c.app === 'bank') {
+    scr.appendChild($(`<div class="bank"><div class="top"><div class="acct">${esc(c.account || 'Checking ••4821')}</div><div class="bal"></div><div class="note">${esc(c.note || 'Available balance')}</div></div><div class="list"></div></div>`));
+    status.style.color = '#fff';
+    const bal = scr.querySelector('.bal'), list = scr.querySelector('.list');
+    let cur = c.balance || 0; const f = { money: true, decimals: c.decimals ?? 2 };
+    const steps = [];
+    bal.textContent = fmt(cur, f);
+    for (const e of els) {
+      if (e.row) { const r = $(`<div class="row"><span>${esc(e.row[0])}${e.row[2] ? `<span class="sub">${esc(e.row[2])}</span>` : ''}</span><span class="amt ${e.row[1] < 0 ? 'neg' : 'pos'}">${e.row[1] < 0 ? '' : '+'}${fmt(e.row[1], f)}</span></div>`);
+        list.prepend(r); e.draw = (p) => { r.style.display = p > 0 ? 'flex' : 'none'; r.style.opacity = ease(p * 3); r.style.transform = `translateY(${-30 * (1 - ease(p * 3))}px)`; if (e.hot) r.classList.toggle('hot', p > 0.25); }; }
+      if (e.balance !== undefined) { const from = cur; cur = e.balance; const to = cur; steps.push([e, from, to]);
+        e.draw = (p) => { if (p > 0) { bal.textContent = fmt(from + (to - from) * ease(p * 1.4), f); bal.classList.toggle('neg', to < 0 && p > .5); } }; }
+    }
+    el.reset = () => { bal.textContent = fmt(c.balance || 0, f); bal.classList.remove('neg'); };
+  } else if (c.app === 'lock') {
+    scr.appendChild($(`<div class="lock"><div class="date">${esc(c.date || 'Tuesday, March 4')}</div><div class="clock">${esc(c.time || '9:41')}</div><div class="notes"></div></div>`));
+    status.style.color = '#fff';
+    const notes = scr.querySelector('.notes');
+    for (const e of els) if (e.note) {
+      const n = $(`<div class="noteC"><div class="app"><span>${esc(e.note.app || 'MESSAGES')}</span><span>now</span></div><b>${esc(e.note.title || '')}</b>${rich(e.note.text)}</div>`);
+      notes.prepend(n); e.draw = (p) => { n.style.display = p > 0 ? 'block' : 'none'; n.style.transform = `translateY(${-60 * (1 - ease(p * 3))}px)`; n.style.opacity = ease(p * 3); };
+    }
+  } else {  // messages
+    const who = c.contact || 'Unknown';
+    scr.appendChild($(`<div class="chat-head"><div class="avatar">${esc(c.initials || '#')}</div><div class="who">${esc(who)}</div></div>`));
+    const chat = $(`<div class="chat">${c.meta ? `<div class="meta">${esc(c.meta)}</div>` : ''}</div>`); scr.appendChild(chat);
+    scr.appendChild($(`<div class="compose">Text Message</div>`));
+    const bubs = [];
+    for (const e of els) if (e.msg !== undefined) {
+      let h = esc(e.msg);
+      (e.flags || []).forEach((f, k) => { h = h.replace(esc(f), `<span class="fl" data-f="${k}"><span class="n"></span>${esc(f)}</span>`); });
+      h = h.replace(/(https?:\/\/\S+|\b[a-z0-9-]+\.(?:co|info|top|xyz|net|com)\/\S*)/g, '<span class="link">$1</span>');
+      const b = $(`<div class="bub ${e.from === 'me' ? 'me' : 'them'}">${h}</div>`); chat.appendChild(b); bubs.push(b);
+      e.draw = (p) => { b.style.display = p > 0 ? 'block' : 'none'; const k = back(p * 2.5); b.style.transform = `scale(${0.6 + 0.4 * k})`; b.style.opacity = clamp(p * 4); };
+    }
+    for (const e of els) if (e.flag !== undefined) {  // {flag: n, bubble: i, which: k} rings the k-th marked phrase of bubble i
+      e.draw = (p) => { const sp = bubs[e.bubble || 0]?.querySelector(`.fl[data-f="${e.which || 0}"]`); if (!sp) return;
+        const n = sp.querySelector('.n'); n.textContent = e.flag; sp.classList.toggle('on', p > 0);
+        n.style.opacity = p > 0 ? 1 : 0; n.style.transform = `scale(${back(p * 2.5)})`; };
+    }
+  }
+  scr.appendChild(status);
+  return el;
+};
+B.sheet = (c, els) => {
+  const el = $(`<div class="scene"><div class="sheet" data-safe="box"><h1>${rich(c.title)}</h1><div class="by">${esc(c.by || 'FINANCE, EXPLAINED · CHEAT SHEET')}</div></div></div>`);
+  const sh = el.querySelector('.sheet'); const lines = [];
+  for (const l of c.lines) { const d = $(`<div class="ln"><span class="tx"><span class="hl"></span>${rich(l)}</span><span class="pen"></span></div>`); sh.appendChild(d); lines.push(d); }
+  if (c.reveal) lines.forEach((d) => d.classList.add('dim'));
+  for (const e of els) {
+    if (e.hl !== undefined) { const d = lines[e.hl]; e.draw = (p) => { d.querySelector('.hl').style.width = p > 0 ? `calc(${ease(p * 1.6) * 100}% + 16px)` : '0'; if (p > 0) d.classList.remove('dim'); }; }
+    if (e.pen) { const d = lines[e.pen[0]]; const pen = d.querySelector('.pen'); pen.textContent = e.pen[1];
+      e.draw = (p) => { pen.style.opacity = p > 0 ? 1 : 0; pen.style.clipPath = `inset(0 ${100 - ease(p * 2) * 100}% 0 0)`; }; }
+  }
+  el.reset = () => lines.forEach((d) => c.reveal && d.classList.add('dim'));
+  return el;
+};
+B.receipt = (c, els) => {
+  const el = $(`<div class="scene"><div class="receipt" data-safe="box"><div class="store">${esc(c.store || 'RECEIPT')}</div><div class="small">${esc(c.small || '')}</div></div><div class="shadow"></div></div>`);
+  const rc = el.querySelector('.receipt');
+  for (const e of els) {
+    if (e.item || e.total) { const it = e.item || e.total;
+      const r = $(`<div class="r ${e.total ? 'tot' : ''}"><span>${esc(it[0])}</span><span>${esc(it[1])}</span></div>`); rc.appendChild(r);
+      e.draw = (p) => { r.style.display = p > 0 ? 'flex' : 'none'; r.style.opacity = ease(p * 4); r.classList.toggle('hot', !!e.hot && p > .3); }; }
+    if (e.stamp) { const s = $(`<div class="stamp" style="font-size:72px">${esc(e.stamp)}</div>`); el.appendChild(s);
+      e.draw = (p) => { s.style.opacity = p > 0 ? 1 : 0; s.style.transform = `translate(-50%,-50%) rotate(-12deg) scale(${1 + (1 - back(p * 1.6))})`; }; }
+  }
+  return el;
+};
+B.big = (c, els) => {
+  const el = $(`<div class="scene"><div class="big" data-safe="box"><div class="was"></div><div class="v"></div><div class="l"></div></div></div>`);
+  const v = el.querySelector('.v'), l = el.querySelector('.l'), was = el.querySelector('.was');
+  let cur = c.from ?? 0; const f = c.format || {};
+  v.textContent = fmt(cur, f); l.innerHTML = rich(c.label || '');
+  for (const e of els) if (e.to !== undefined) { const from = cur, to = e.to; cur = to;
+    e.draw = (p) => { if (p <= 0) return; v.textContent = fmt(from + (to - from) * ease(p * (e.fast ? 3 : 1.2)), f);
+      if (e.label) l.innerHTML = rich(e.label); was.textContent = e.was || ''; was.style.display = e.was ? 'block' : 'none'; }; }
+  el.reset = () => { v.textContent = fmt(c.from ?? 0, f); l.innerHTML = rich(c.label || ''); was.style.display = 'none'; };
+  return el;
+};
+B.bars = (c, els) => {
+  const el = $(`<div class="scene"><div class="bars" data-safe="box"></div></div>`);
+  const wrap = el.querySelector('.bars'); const n = c.bars.length; const gap = 840 / n;
+  const max = c.max || Math.max(...c.bars.map((b) => b.value));
+  const H = 560;
+  const cols = c.bars.map((b, i) => { const d = $(`<div class="bar ${b.gray ? 'gray' : ''}" style="left:${gap * i + gap / 2 - 115}px"><div class="col"></div><div class="val"></div><div class="lab">${rich(b.label)}</div></div>`); wrap.appendChild(d); return d; });
+  cols.forEach((d) => { d.querySelector('.val').style.opacity = 0; });
+  for (const e of els) if (e.grow !== undefined) { const d = cols[e.grow], b = c.bars[e.grow];
+    e.draw = (p) => { const k = ease(p * 1.1), h = Math.max(8, H * b.value / max * k);
+      d.querySelector('.col').style.height = p > 0 ? h + 'px' : '0'; const val = d.querySelector('.val');
+      val.style.opacity = p > 0 ? 1 : 0; val.style.bottom = (h + 16) + 'px'; val.textContent = fmt(b.value * k, b.format || c.format || { money: true }); }; }
+  el.reset = () => cols.forEach((d) => { d.querySelector('.col').style.height = '0'; d.querySelector('.val').style.opacity = 0; });
+  return el;
+};
+B.steps = (c, els) => {
+  const el = $(`<div class="scene"><div class="steps" data-safe="box">${c.title ? `<h2>${rich(c.title)}</h2>` : ''}</div></div>`);
+  const w = el.querySelector('.steps'); let k = 0;
+  for (const e of els) if (e.step) { k++; const d = $(`<div class="step ${e.red ? 'red' : ''}"><span class="k">${e.red ? '!' : k}</span><span>${rich(e.step)}</span></div>`); w.appendChild(d);
+    e.draw = (p) => { d.style.display = p > 0 ? 'flex' : 'none'; d.style.opacity = ease(p * 3); d.style.transform = `translateX(${-80 * (1 - ease(p * 3))}px)`; }; }
+  return el;
+};
+B.compare = (c, els) => {
+  const el = $(`<div class="scene"></div>`);
+  const side = (s, x) => { const d = $(`<div class="cmp" data-safe="box" style="left:${x}px"><div class="tag"></div><h3>${rich(s.title)}</h3></div>`); el.appendChild(d); return d; };
+  const L = side(c.left, 0), R = side(c.right, 440);
+  for (const e of els) {
+    if (e.left || e.right) { const d = e.left ? L : R, it = e.left || e.right;
+      const r = $(`<div class="cr"><span>${rich(it[0])}</span><span>${esc(it[1])}</span></div>`); d.appendChild(r);
+      e.draw = (p) => { r.style.display = p > 0 ? 'flex' : 'none'; r.style.opacity = ease(p * 3); }; }
+    if (e.win) { const W = e.win === 'left' ? L : R, Lo = e.win === 'left' ? R : L;
+      e.draw = (p) => { W.classList.toggle('win', p > 0); Lo.classList.toggle('lose', p > 0 && !!e.lose);
+        const t = W.querySelector('.tag'); t.textContent = e.tag || ''; t.style.background = 'var(--lime)'; t.style.opacity = p > 0 && e.tag ? 1 : 0;
+        const t2 = Lo.querySelector('.tag'); t2.textContent = e.lose || ''; t2.style.background = 'var(--red)'; t2.style.color = '#fff'; t2.style.opacity = p > 0 && e.lose ? 1 : 0; }; }
+  }
+  el.reset = () => [L, R].forEach((d) => { d.classList.remove('win', 'lose'); d.querySelector('.tag').style.opacity = 0; });
+  return el;
+};
+B.send = (c) => {
+  const ppl = (c.who || []).map((w) => `<div class="p"><div class="c">${esc(w.slice(0, 1))}</div><div class="nm">${esc(w)}</div></div>`).join('');
+  return $(`<div class="scene"><div class="send" data-safe="box"><div class="q">${rich(c.text)}</div><div class="people">${ppl}</div><div class="arrow">➤ ${esc(c.button || 'Send')}</div></div></div>`);
+};
+
+/* ---------- timeline ---------- */
+function setup(tl) {
+  TL = tl;
+  document.getElementById('series').textContent = tl.series || '';
+  document.getElementById('forT').textContent = tl.for || '';
+  if (!tl.for) document.getElementById('for').style.display = 'none';
+  const world = document.getElementById('world');
+  SC = tl.scenes.map((s) => { const el = B[s.type](s.cfg, s.els); world.appendChild(el); return { ...s, el }; });
+}
+function render(t) {
+  for (const s of SC) {
+    const fin = clamp((t - s.start) / 0.3), fout = s.last ? 1 : clamp((s.end - t) / 0.25);
+    const on = t >= s.start - 0.01 && (s.last || t <= s.end);
+    s.el.style.opacity = on ? Math.min(ease(fin), fout) : 0;
+    const drift = 1 + 0.02 * clamp((t - s.start) / Math.max(1, s.end - s.start));  // a slow push-in
+    s.el.style.transform = on ? `translateY(${40 * (1 - ease(fin))}px) scale(${drift})` : 'none';
+    if (s.el.reset) s.el.reset();
+    for (const e of s.els) if (e.draw) e.draw(t >= e.t ? (t - e.t) / (e.dur || 0.6) : 0, t);
+    // a camera push onto the red flag being talked about (Spot the Scam)
+    const fl = on && s.els.find((e) => e.flag !== undefined && t >= e.t && t < e.bend + 0.15);
+    if (fl) {
+      const sp = SC.length && s.el.querySelectorAll('.bub')[fl.bubble || 0]?.querySelector(`.fl[data-f="${fl.which || 0}"]`);
+      const chat = s.el.querySelector('.chat');
+      if (sp && chat) {
+        chat.style.transform = 'none';
+        const r = sp.getBoundingClientRect(), o = chat.getBoundingClientRect();
+        const k = 1 + 0.24 * ease((t - fl.t) / 0.45) * ease((fl.bend + 0.15 - t) / 0.35);
+        chat.style.transformOrigin = `${r.left + r.width / 2 - o.left}px ${r.top + r.height / 2 - o.top}px`;
+        chat.style.transform = `scale(${k})`;
+      }
+    } else { const chat = s.el.querySelector('.chat'); if (chat) chat.style.transform = 'none'; }
+  }
+  // captions: the current chunk of up to 4 words, accents highlighted, words appear as spoken
+  const cap = document.getElementById('cap');
+  let chunk = null;
+  for (const b of TL.beats) for (const c of b.chunks) if (t >= c.t0 - 0.05 && t < c.t1) chunk = c;
+  const key = chunk ? chunk.t0 : -1;
+  if (cap.dataset.k != key) { cap.innerHTML = chunk ? chunk.words.map((w) => `<span class="${w.acc ? 'acc' : ''}">${esc(w.w)}</span>`).join('') : ''; cap.dataset.k = key; }
+  if (chunk) [...cap.children].forEach((sp, i) => sp.classList.toggle('now', t >= chunk.words[i].t - 0.04 && (i + 1 >= chunk.words.length || t < chunk.words[i + 1].t - 0.04)));
+}
+function unsafe(L) {  // elements outside the phone's safe area
+  const bad = [];
+  document.querySelectorAll('[data-safe]').forEach((el) => {
+    if (getComputedStyle(el).display === 'none') return;
+    let op = 1, n = el; while (n && n !== document.body) { op *= +getComputedStyle(n).opacity; n = n.parentElement; }
+    if (op < 0.5) return;
+    const r = el.getBoundingClientRect(); if (!r.width) return;
+    const k = el.dataset.safe, id = el.id || el.className;
+    if (r.top < (k === 'head' ? L.head - 5 : L.top) || r.bottom > L.bottom || r.left < L.left || r.right > L.right) bad.push(id + ' outside frame');
+    else if (r.bottom > L.low_from && r.right > L.low_right) bad.push(id + ' under the button column');
+  });
+  // text that overflows its own box (a caption or a line too long)
+  document.querySelectorAll('#cap').forEach((el) => { if (el.scrollHeight > el.clientHeight + 4) bad.push('caption too long'); });
+  return bad;
+}
+</script>
+</body>
+</html>

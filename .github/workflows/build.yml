@@ -1,0 +1,53 @@
+name: Build videos
+
+# Voices, checks and renders every checked item in items.json that isn't on the "videos" release yet (or whose script
+# changed), then publishes it there. Finance Explained (Yashasdev/act-reels) downloads finished videos from that
+# release and posts them. Public repo: Actions minutes are free.
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  push:
+    branches: [main]
+    paths: [items.json, fs/**, bk/**, assets/**]
+  workflow_dispatch:
+    inputs:
+      max:
+        description: Build at most this many videos
+        default: "8"
+
+concurrency:
+  group: build-videos
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Chromium (cached)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('requirements.txt') }}
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q tests
+      - name: Voice and caption models (cached)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/kokoro
+            ~/.cache/huggingface
+          key: kokoro-v1.0-whisper-small.en
+      - name: Build and publish
+        run: python -m fs.build --max "${{ inputs.max || '8' }}"

@@ -1,0 +1,7 @@
+kokoro-onnx
+faster-whisper
+playwright
+soundfile
+numpy
+imageio-ffmpeg
+pytest

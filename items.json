@@ -1,0 +1,1490 @@
+[
+ {
+  "id": "scam-01",
+  "format": "scam",
+  "series": "SPOT THE SCAM #1",
+  "for": "anyone who drives (and their parents)",
+  "title": "The unpaid toll text",
+  "hook": "Got a text saying you owe a toll? Read this first.",
+  "send": "Send this to your parents. They get these texts too.",
+  "ask": "Have you gotten one of these? Comment what it said 👇",
+  "caption": [
+   "🚩 The link isn't an address you know",
+   "🚩 The threat: pay today or else",
+   "🚩 The tiny amount: the real target is your card number",
+   "",
+   "What the FTC says to do: don't tap links in texts you didn't expect, check your account yourself on a site or number you know is real, then report and delete the text."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 014-2291",
+    "initials": "#",
+    "meta": "Text Message · Today 9:12 AM",
+    "time": "9:14"
+   },
+   "b": {
+    "type": "steps",
+    "title": "If you get one"
+   },
+   "c": {
+    "type": "send",
+    "text": "Your parents get these texts too.",
+    "who": [
+     "Mom",
+     "Dad",
+     "Grandma"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "If you get this text, don't pay it. It's a scam, and it's convincing.",
+    "cap": "If you get this text, *don't pay it.* It's a scam.",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "TOLL NOTICE: Our records show an unpaid toll balance of $6.99. Pay by today to avoid a $50.00 late fee and suspension of your driver's license: tollpay-services.info/pay",
+      "flags": [
+       "tollpay-services.info/pay",
+       "Pay by today",
+       "$6.99"
+      ],
+      "at": 0,
+      "dur": 0.4
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: the link. Look up your toll account yourself, never through a link in a text you didn't expect.",
+    "cap": "Red flag 1: *the link.* Never pay through a text you didn't expect.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 0,
+      "which": 0,
+      "on": "link"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: the threat. Pay today, or lose your license. Panic is the whole trick.",
+    "cap": "Red flag 2: *the threat.* Panic is the whole trick.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 0,
+      "which": 1,
+      "on": "threat"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: the tiny amount. Six ninety-nine feels safe to pay. What they want is your card number.",
+    "cap": "Red flag 3: *the tiny amount.* They want your card number.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 0,
+      "which": 2,
+      "on": "tiny"
+     }
+    ]
+   },
+   {
+    "say": "The FTC says: don't tap the link. Check with the toll agency on a site or number you know is real. Then report it and delete it.",
+    "cap": "*Don't tap.* Check on a site you know is real. Report it and delete it.",
+    "scene": "b",
+    "add": [
+     {
+      "step": "Don't tap the link",
+      "on": "tap"
+     },
+     {
+      "step": "Check on a site or number you know is real",
+      "on": "site"
+     },
+     {
+      "step": "Report it as junk, then delete it",
+      "on": "report"
+     }
+    ]
+   },
+   {
+    "say": "Your parents get these texts too. Send this to them before they tap it.",
+    "cap": "Your parents get these too. *Send this to them.*",
+    "scene": "c",
+    "add": []
+   }
+  ],
+  "cover_beat": 3,
+  "checks": [
+   "6.99 < 50"
+  ],
+  "facts": [
+   {
+    "claim": "Scam texts claiming you owe unpaid tolls are widespread in the US, and the FTC has warned about them.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam"
+   },
+   {
+    "claim": "FTC advice: don't click links in or respond to unexpected texts; check by contacting the tolling agency using a phone number or website you know is real; report and delete unwanted texts.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam"
+   }
+  ]
+ },
+ {
+  "id": "cheat-01",
+  "format": "cheat",
+  "series": "CHEAT SHEET #1",
+  "for": "anyone opening their first account",
+  "title": "The Rule of 72",
+  "hook": "The one money rule they should teach in high school.",
+  "send": "Send this to someone opening their first savings account.",
+  "ask": "Which line surprised you most? 👇",
+  "caption": [
+   "Rule of 72: divide 72 by the yearly rate to estimate the years it takes to double.",
+   "6% → ~12 years · 8% → ~9 · 12% → ~6",
+   "Card debt at 24% → ~3 years",
+   "3% inflation halves what money buys in ~24 years",
+   "",
+   "It's an estimate (8% really takes 9.0 years; 12% takes 6.1). Example rates, not promises: real returns go up and down."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "The Rule of 72",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "**72 ÷ yearly rate** ≈ years to double",
+     "6% a year → **about 12 years**",
+     "8% a year → **about 9 years**",
+     "12% a year → **about 6 years**",
+     "Card debt at 24% → **doubles in ~3**",
+     "3% inflation → **half the buying power in ~24**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Here's the money rule they should teach in high school. It's called the Rule of seventy-two.",
+    "cap": "The money rule they should teach in high school: *the Rule of 72.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Divide seventy-two by the yearly rate, and you get about how many years it takes your money to double.",
+    "cap": "*72 ÷ the yearly rate* = about how many years to double.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "on": "72"
+     }
+    ]
+   },
+   {
+    "say": "At six percent a year, that's about twelve years.",
+    "cap": "At *6%* a year: about *12 years.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "on": "6%"
+     }
+    ]
+   },
+   {
+    "say": "At eight percent, about nine.",
+    "cap": "At *8%:* about *9.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "on": "8%"
+     }
+    ]
+   },
+   {
+    "say": "At twelve percent, about six.",
+    "cap": "At *12%:* about *6.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "on": "12%"
+     }
+    ]
+   },
+   {
+    "say": "It works against you too. Credit card debt at twenty-four percent doubles in about three years.",
+    "cap": "It works against you too: card debt at *24%* doubles in about *3 years.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "on": "24%"
+     },
+     {
+      "pen": [
+       4,
+       "ouch"
+      ],
+      "at": 0.85
+     }
+    ]
+   },
+   {
+    "say": "And prices rising three percent a year cut what your money buys in half in about twenty-four years.",
+    "cap": "And *3%* inflation halves what your money buys in about *24 years.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "on": "3%"
+     }
+    ]
+   },
+   {
+    "say": "Save this, and send it to someone opening their first account.",
+    "cap": "*Save this.* Send it to someone opening their first account.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "save this"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 6,
+  "checks": [
+   "72 / 6 == 12",
+   "72 / 8 == 9",
+   "72 / 12 == 6",
+   "72 / 24 == 3",
+   "72 / 3 == 24",
+   "abs(math.log(2) / math.log(1.06) - 12) < 0.2",
+   "abs(math.log(2) / math.log(1.08) - 9) < 0.1",
+   "abs(math.log(2) / math.log(1.12) - 6) < 0.2",
+   "abs(math.log(2) / (12 * math.log(1.02)) - 3) < 0.1",
+   "abs(math.log(2) / math.log(1.03) - 24) < 0.7"
+  ],
+  "facts": [
+   {
+    "claim": "The Rule of 72 estimates doubling time as 72 divided by the annual percentage rate; it's an approximation that is close for rates around 6-10%.",
+    "source": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+   },
+   {
+    "claim": "Credit card debt at 24% APR (charged monthly) doubles in about 2.9 years if nothing is paid; the rule's 3 years is about right.",
+    "source": "math: ln 2 / (12 ln 1.02) = 2.92"
+   }
+  ]
+ },
+ {
+  "id": "sendto-01",
+  "format": "sendto",
+  "series": "SEND THIS TO… #1",
+  "for": "anyone with a first credit card",
+  "title": "The minimum payment math",
+  "hook": "$2,000 on a card at 24%: pay $50 a month, or $100?",
+  "send": "Send this to the friend who just got their first credit card.",
+  "ask": "Did anyone explain this to you before your first card? 👇",
+  "caption": [
+   "$2,000 at 24% APR (2% a month), no new charges:",
+   "$50 a month → 82 months, $2,027.58 in interest",
+   "$100 a month → 26 months, $559.50 in interest",
+   "Same card. $50 more a month saves $1,468.08.",
+   "",
+   "Example numbers to show the math. Your card's rate and minimum are on your statement."
+  ],
+  "scenes": {
+   "a": {
+    "type": "title",
+    "text": "$2,000 on a card at *24%*",
+    "sub": "Pay $50 a month, or $100?"
+   },
+   "b": {
+    "type": "compare",
+    "left": {
+     "title": "$50 a month"
+    },
+    "right": {
+     "title": "$100 a month"
+    }
+   },
+   "c": {
+    "type": "big",
+    "from": 0,
+    "format": {
+     "money": true
+    },
+    "label": "saved by paying $50 more a month"
+   },
+   "d": {
+    "type": "send",
+    "text": "Before their first bill.",
+    "who": [
+     "New card friend",
+     "Roommate",
+     "Little sibling"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "Send this to the friend who just got their first credit card.",
+    "cap": "Send this to the friend who just got their *first credit card.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say they owe two thousand dollars on a card at twenty-four percent a year, and stop using it.",
+    "cap": "They owe *$2,000* at *24%* a year.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Paying fifty dollars a month, it takes eighty-two months to pay off. Almost seven years.",
+    "cap": "Paying *$50 a month:* 82 months. Almost *7 years.*",
+    "scene": "b",
+    "add": [
+     {
+      "left": [
+       "Months",
+       "82"
+      ],
+      "on": "82"
+     }
+    ]
+   },
+   {
+    "say": "And they pay over two thousand dollars in interest. More than they borrowed.",
+    "cap": "And over *$2,000 in interest.* More than they borrowed.",
+    "scene": "b",
+    "add": [
+     {
+      "left": [
+       "Interest",
+       "$2,027.58"
+      ],
+      "on": "interest"
+     }
+    ]
+   },
+   {
+    "say": "Paying a hundred a month: twenty-six months, and about five hundred sixty dollars in interest.",
+    "cap": "Paying *$100 a month:* 26 months, about *$560* in interest.",
+    "scene": "b",
+    "add": [
+     {
+      "right": [
+       "Months",
+       "26"
+      ],
+      "on": "26"
+     },
+     {
+      "right": [
+       "Interest",
+       "$559.50"
+      ],
+      "on": "$560"
+     },
+     {
+      "win": "right",
+      "tag": "WINNER",
+      "lose": "7 YEARS",
+      "at": 0.95
+     }
+    ]
+   },
+   {
+    "say": "Same card, same rate. Fifty dollars more a month saves almost fifteen hundred dollars.",
+    "cap": "Same card. *$50 more* a month saves almost *$1,500.*",
+    "scene": "c",
+    "add": [
+     {
+      "to": 1468.08,
+      "at": 0.05
+     }
+    ]
+   },
+   {
+    "say": "Send this to them before their first bill.",
+    "cap": "*Send this to them* before their first bill.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 4,
+  "checks": [
+   "card_months(2000, 0.24, 50) == (82, 2027.58)",
+   "card_months(2000, 0.24, 100) == (26, 559.5)",
+   "round(2027.58 - 559.5, 2) == 1468.08",
+   "2027.58 > 2000",
+   "82 / 12 > 6.8"
+  ],
+  "facts": [
+   {
+    "claim": "Credit card interest is usually charged monthly at the APR divided by 12 on the balance (simplified: no new charges, no fees, interest on the balance at the start of each month).",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-card-interest-rate-what-does-apr-mean-en-44/"
+   },
+   {
+    "claim": "US card statements must show how long it takes to pay off the balance making only the minimum payment (minimum payment warning).",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1026/7/"
+   }
+  ]
+ },
+ {
+  "id": "scam-02",
+  "format": "scam",
+  "series": "SPOT THE SCAM #2",
+  "for": "anyone with parents (so, everyone)",
+  "title": "The 'new number' text",
+  "hook": "\"Hi Mom, it's me, I dropped my phone.\" Read this before you answer.",
+  "send": "Send this to your mom. Today.",
+  "ask": "Has your family ever gotten one of these? 👇",
+  "caption": [
+   "🚩 A new number you've never seen",
+   "🚩 Money, fast, before you can think",
+   "🚩 Pay a stranger or use gift cards",
+   "",
+   "The fix: call your kid's OLD number, or ask something only they'd know. Families can agree on a code word."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 019-7734",
+    "initials": "?",
+    "meta": "Text Message · Today 7:48 PM",
+    "time": "7:51"
+   },
+   "b": {
+    "type": "steps",
+    "title": "Before you send a cent"
+   },
+   "c": {
+    "type": "send",
+    "text": "Your parents get these too.",
+    "who": [
+     "Mom",
+     "Dad",
+     "Grandpa"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "This text is sent to thousands of parents. It's a scam, and it works because it sounds like you.",
+    "cap": "This text goes to thousands of parents. *It's a scam.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "Hi Mom, it's me. I dropped my phone in the sink, this is my new number for now",
+      "flags": [
+       "this is my new number"
+      ],
+      "at": 0,
+      "dur": 0.4
+     },
+     {
+      "msg": "Can you help me with something? I have to pay a bill today and my banking app won't work on this phone 😭",
+      "flags": [
+       "pay a bill today"
+      ],
+      "at": 0.55
+     },
+     {
+      "msg": "Can you send $480 to my friend's account? I'll pay you back tomorrow",
+      "flags": [
+       "send $480 to my friend's account"
+      ],
+      "at": 0.85
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: a new number. Anyone can say they're your kid.",
+    "cap": "Red flag 1: *a new number.* Anyone can say they're your kid.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 0,
+      "which": 0,
+      "on": "new"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: money, today. The rush is there so you don't stop and check.",
+    "cap": "Red flag 2: *money, today.* The rush stops you from checking.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 1,
+      "which": 0,
+      "on": "today"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: pay someone else. Your own kid would ask you to pay them.",
+    "cap": "Red flag 3: *pay someone else.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 2,
+      "which": 0,
+      "on": "someone"
+     }
+    ]
+   },
+   {
+    "say": "Before sending anything, call their old number, or ask something only they would know. Some families pick a code word.",
+    "cap": "Call their *old number*, or ask something only they'd know.",
+    "scene": "b",
+    "add": [
+     {
+      "step": "Call their old number",
+      "on": "old"
+     },
+     {
+      "step": "Ask something only they'd know",
+      "on": "ask"
+     },
+     {
+      "step": "Pick a family code word",
+      "at": 0.85
+     }
+    ]
+   },
+   {
+    "say": "Send this to your mom, before someone texts her pretending to be you.",
+    "cap": "*Send this to your mom* before someone pretends to be you.",
+    "scene": "c",
+    "add": []
+   }
+  ],
+  "cover_beat": 3,
+  "checks": [
+   "480 > 0"
+  ],
+  "facts": [
+   {
+    "claim": "Scammers impersonate family members (including by text from a 'new number') to ask for money urgently; the FTC calls these family emergency scams.",
+    "source": "https://consumer.ftc.gov/articles/family-emergency-scams"
+   },
+   {
+    "claim": "FTC advice: check the story by calling the person at a number you know is theirs (not the new one), and be wary of requests to pay by wire, gift card, crypto or payment app. A family code word is a commonly recommended safeguard.",
+    "source": "https://consumer.ftc.gov/articles/family-emergency-scams"
+   }
+  ]
+ },
+ {
+  "id": "scam-03",
+  "format": "scam",
+  "series": "SPOT THE SCAM #3",
+  "for": "anyone looking for a job",
+  "title": "The job that pays you first",
+  "hook": "A job that sends you a check before you've done any work.",
+  "send": "Send this to a friend who's job hunting.",
+  "ask": "Have you seen a job offer like this? 👇",
+  "caption": [
+   "🚩 A check before you've done any work",
+   "🚩 Keep some, send the rest to someone else",
+   "🚩 Hired with no real interview",
+   "",
+   "A check can look like it cleared and still bounce days later. Then the money you sent is yours to repay."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "Hiring Team",
+    "initials": "HT",
+    "meta": "Text Message · Today 10:03 AM",
+    "time": "10:05"
+   },
+   "b": {
+    "type": "phone",
+    "app": "bank",
+    "account": "Checking ••4821",
+    "balance": 312.4
+   },
+   "c": {
+    "type": "send",
+    "text": "Before they deposit anything.",
+    "who": [
+     "Job-hunting friend",
+     "Roommate",
+     "Little sibling"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "If a job sends you a check before you've done any work, it's a scam. Here's how it gets you.",
+    "cap": "A job that pays you *before any work?* It's a scam.",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "Congrats! You're hired as a remote assistant 🎉 No interview needed.",
+      "flags": [
+       "No interview needed"
+      ],
+      "at": 0,
+      "dur": 0.4
+     },
+     {
+      "msg": "We're mailing you a $2,450 check. Deposit it, keep $350 for your first week, and send $2,100 to our equipment vendor.",
+      "flags": [
+       "send $2,100 to our equipment vendor",
+       "$2,450 check"
+      ],
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: hired with no interview.",
+    "cap": "Red flag 1: *no interview.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 0,
+      "which": 0,
+      "on": "interview"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: a check before you've done a thing.",
+    "cap": "Red flag 2: *a check* before any work.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 1,
+      "which": 1,
+      "on": "check"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: send part of it to someone else.",
+    "cap": "Red flag 3: *send part of it on.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 1,
+      "which": 0,
+      "on": "send"
+     }
+    ]
+   },
+   {
+    "say": "Here's the trap. The bank shows the money fast, so you send the twenty-one hundred.",
+    "cap": "The bank shows the money fast, so you *send the $2,100.*",
+    "scene": "b",
+    "add": [
+     {
+      "row": [
+       "Mobile deposit",
+       "2450",
+       "Check · pending"
+      ],
+      "at": 0.05
+     },
+     {
+      "balance": 2762.4,
+      "at": 0.1
+     },
+     {
+      "row": [
+       "Transfer to vendor",
+       -2100
+      ],
+      "on": "$2,100."
+     },
+     {
+      "balance": 662.4,
+      "on": "$2,100."
+     }
+    ]
+   },
+   {
+    "say": "Days later the check bounces. The bank takes the twenty-four fifty back, and you're short the money you sent.",
+    "cap": "Days later *the check bounces.* You owe what you sent.",
+    "scene": "b",
+    "add": [
+     {
+      "row": [
+       "Returned deposit",
+       -2450,
+       "Check bounced"
+      ],
+      "hot": true,
+      "on": "bounces."
+     },
+     {
+      "balance": -1787.6,
+      "on": "bounces."
+     }
+    ]
+   },
+   {
+    "say": "Send this to a friend who's job hunting, before they deposit anything.",
+    "cap": "*Send this to a friend who's job hunting.*",
+    "scene": "c",
+    "add": []
+   }
+  ],
+  "cover_beat": 3,
+  "checks": [
+   "2450 - 350 == 2100",
+   "round(312.40 + 2450, 2) == 2762.40",
+   "round(2762.40 - 2100, 2) == 662.40",
+   "round(662.40 - 2450, 2) == -1787.60",
+   "round(312.40 - 2100, 2) == -1787.60"
+  ],
+  "facts": [
+   {
+    "claim": "Fake check scams: a scammer sends a check, asks you to deposit it and send some money back or to someone else; banks must make deposited funds available within days, but a fake check can bounce weeks later and you are responsible for the money you sent.",
+    "source": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+   },
+   {
+    "claim": "Job scams often involve being 'hired' without an interview and being sent a check to buy equipment from a 'vendor'.",
+    "source": "https://consumer.ftc.gov/articles/job-scams"
+   }
+  ]
+ },
+ {
+  "id": "scam-04",
+  "format": "scam",
+  "series": "SPOT THE SCAM #4",
+  "for": "anyone with a bank account",
+  "title": "The 'move your money to keep it safe' call",
+  "hook": "\"Your account is compromised. Move your money to a safe account.\"",
+  "send": "Send this to your grandparents. They're the ones these calls target most.",
+  "ask": "Has anyone in your family gotten this call? 👇",
+  "caption": [
+   "🚩 A fraud text that wants you to reply",
+   "🚩 A call right after, from 'the fraud team'",
+   "🚩 Move your money to a 'safe account' or read them a code",
+   "",
+   "Your bank will never ask you to move money to protect it. Hang up and call the number on the back of your card."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "72166",
+    "initials": "#",
+    "meta": "Text Message · Today 2:17 PM",
+    "time": "2:19"
+   },
+   "b": {
+    "type": "title",
+    "text": "Your bank will *never* ask you to move money to keep it safe.",
+    "sub": "Not by text. Not by phone. Not ever."
+   },
+   "c": {
+    "type": "steps",
+    "title": "If you get this"
+   },
+   "d": {
+    "type": "send",
+    "text": "These calls go after older people most.",
+    "who": [
+     "Grandma",
+     "Grandpa",
+     "Mom"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "This text looks like your bank's fraud alert. It's how one of the most expensive scams starts.",
+    "cap": "It looks like your bank's *fraud alert.* It's a scam.",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "FRAUD ALERT: Did you attempt a purchase of $1,249.00 at ELECTRONICS STORE? Reply YES or NO.",
+      "flags": [
+       "Reply YES or NO"
+      ],
+      "at": 0,
+      "dur": 0.4
+     }
+    ]
+   },
+   {
+    "say": "You reply no. A minute later, someone calls from the fraud team.",
+    "cap": "You reply NO. Then *someone calls.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "NO",
+      "from": "me",
+      "on": "no."
+     },
+     {
+      "msg": "Thank you. A fraud specialist will call you shortly to secure your account.",
+      "flags": [
+       "will call you"
+      ],
+      "on": "calls"
+     }
+    ]
+   },
+   {
+    "say": "They say your account is hacked, and to move your money to a new, safe account. Or to read them a code.",
+    "cap": "They say: move your money to a *safe account.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 0,
+      "which": 0,
+      "at": 0.1
+     },
+     {
+      "flag": 2,
+      "bubble": 2,
+      "which": 0,
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "Your bank will never ask you to move money to keep it safe.",
+    "cap": "Your bank will *never* ask you to move money to keep it safe.",
+    "scene": "b",
+    "add": [
+     {
+      "stamp": "SCAM",
+      "at": 0.9
+     }
+    ]
+   },
+   {
+    "say": "So hang up, and call the number on the back of your card yourself. Never share a code someone asks you to read back.",
+    "cap": "Hang up. Call the number *on the back of your card.* Never read back a code.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Hang up",
+      "on": "hang"
+     },
+     {
+      "step": "Call the number on your card",
+      "on": "number"
+     },
+     {
+      "step": "Never read a code back",
+      "on": "code"
+     }
+    ]
+   },
+   {
+    "say": "Send this to your grandparents. These calls go after them most.",
+    "cap": "*Send this to your grandparents.*",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 3,
+  "checks": [
+   "1249.00 > 0"
+  ],
+  "facts": [
+   {
+    "claim": "Bank impersonation scams often start with a fake fraud-alert text; a caller posing as the bank's fraud department then asks the victim to move money to a 'safe' or 'secure' account or share a one-time code.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2024/07/how-avoid-bank-impersonation-scams"
+   },
+   {
+    "claim": "The FTC says your bank will never tell you to move money to protect it, and advises contacting the bank using the number on your card or statement.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2024/07/how-avoid-bank-impersonation-scams"
+   },
+   {
+    "claim": "Older adults report losing more money to impersonation scams than younger adults (FTC data).",
+    "source": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight"
+   }
+  ]
+ },
+ {
+  "id": "sendto-02",
+  "format": "sendto",
+  "series": "SEND THIS TO… #2",
+  "for": "anyone with money in savings",
+  "title": "The savings rate nobody checks",
+  "hook": "$5,000 in savings: 50 cents a year, or $175?",
+  "send": "Send this to the friend who's never checked their savings rate.",
+  "ask": "Do you know your savings rate? Comment it 👇",
+  "caption": [
+   "$5,000 for a year, interest only:",
+   "At 0.01% → $0.50",
+   "At 3.5% → $175",
+   "",
+   "Example rates; rates change. Your rate (APY) is in your bank app. Look for 'FDIC insured' (or NCUA at credit unions)."
+  ],
+  "scenes": {
+   "a": {
+    "type": "title",
+    "text": "$5,000 in savings. *50 cents* a year, or *$175?*",
+    "sub": "Same money. Different account."
+   },
+   "b": {
+    "type": "bars",
+    "bars": [
+     {
+      "label": "At 0.01%",
+      "value": 0.5,
+      "gray": true,
+      "format": {
+       "money": true,
+       "decimals": 2
+      }
+     },
+     {
+      "label": "At 3.5%",
+      "value": 175,
+      "format": {
+       "money": true
+      }
+     }
+    ],
+    "max": 175
+   },
+   "c": {
+    "type": "steps",
+    "title": "Check yours in 1 minute"
+   },
+   "d": {
+    "type": "send",
+    "text": "Ask them what their rate is.",
+    "who": [
+     "Savings friend",
+     "Older sibling",
+     "Mom"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "Send this to the friend who's never checked their savings rate.",
+    "cap": "Send this to the friend who's *never checked their savings rate.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Five thousand dollars in an account paying point zero one percent earns fifty cents in a year.",
+    "cap": "$5,000 at *0.01%* earns *50 cents* a year.",
+    "scene": "b",
+    "add": [
+     {
+      "grow": 0,
+      "on": "cents"
+     }
+    ]
+   },
+   {
+    "say": "The same five thousand at three and a half percent earns a hundred seventy-five dollars.",
+    "cap": "At *3.5%:* *$175.*",
+    "scene": "b",
+    "add": [
+     {
+      "grow": 1,
+      "on": "$175."
+     }
+    ]
+   },
+   {
+    "say": "Some savings accounts really do pay point zero one percent. Rates change, so check yours.",
+    "cap": "Some accounts really pay *0.01%.* Rates change.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Open your bank app, find the A P Y, and make sure the account is F D I C insured, or N C U A at a credit union.",
+    "cap": "Find the *APY* in your app. Check it's *FDIC* or *NCUA* insured.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Open your bank app",
+      "on": "app."
+     },
+     {
+      "step": "Find the APY",
+      "on": "apy"
+     },
+     {
+      "step": "Check: FDIC or NCUA insured",
+      "on": "fdic"
+     }
+    ]
+   },
+   {
+    "say": "Then send this to that friend, and ask them what their rate is.",
+    "cap": "*Send this* and ask them their rate.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "round(5000 * 0.0001, 2) == 0.5",
+   "round(5000 * 0.035, 2) == 175"
+  ],
+  "facts": [
+   {
+    "claim": "Some standard savings accounts at large US banks pay 0.01% APY, while some high-yield savings accounts have paid around 3.5% or more (rates change over time).",
+    "source": "https://www.fdic.gov/national-rates-and-rate-caps"
+   },
+   {
+    "claim": "Deposits at FDIC-insured banks are insured up to $250,000 per depositor, per bank, per ownership category; credit union deposits are insured by the NCUA.",
+    "source": "https://www.fdic.gov/resources/deposit-insurance"
+   },
+   {
+    "claim": "Banks must disclose the annual percentage yield (APY) on deposit accounts.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1030/"
+   }
+  ]
+ },
+ {
+  "id": "sendto-03",
+  "format": "sendto",
+  "series": "SEND THIS TO… #3",
+  "for": "anyone starting their first real job",
+  "title": "The match you're turning down",
+  "hook": "Skipping your 401(k) match is turning down a raise.",
+  "send": "Send this to the friend who just got hired.",
+  "ask": "Does your job offer a match? 👇",
+  "caption": [
+   "Example: $50,000 salary, employer matches 100% of what you put in, up to 4%.",
+   "You put in $2,000 a year → they add $2,000.",
+   "Skip it → that $2,000 is gone, every year.",
+   "Just the match, invested for 40 years at an example 7% a year: about $399,000.",
+   "",
+   "Match rules vary by employer: check your plan's summary or ask HR. Example rate, not a promise; investments go up and down."
+  ],
+  "scenes": {
+   "a": {
+    "type": "title",
+    "text": "Skipping the 401(k) match is *turning down a raise.*",
+    "sub": "Send this to the friend who just got hired."
+   },
+   "b": {
+    "type": "bars",
+    "bars": [
+     {
+      "label": "You put in 4%",
+      "value": 2000,
+      "gray": true
+     },
+     {
+      "label": "Your job adds",
+      "value": 2000
+     }
+    ],
+    "max": 2400
+   },
+   "c": {
+    "type": "big",
+    "from": 0,
+    "format": {
+     "money": true
+    },
+    "label": "just the match, 40 years at an example 7% a year"
+   },
+   "d": {
+    "type": "send",
+    "text": "Before their first paycheck.",
+    "who": [
+     "New hire friend",
+     "Cousin",
+     "Roommate"
+    ],
+    "button": "Send this to them"
+   }
+  },
+  "beats": [
+   {
+    "say": "Send this to the friend who just got hired. Skipping the four oh one K match is turning down a raise.",
+    "cap": "Skipping the *401(k) match* is turning down a raise.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say they make fifty thousand, and their job matches everything they put in, up to four percent.",
+    "cap": "$50,000 salary. Job matches *up to 4%.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "They put in two thousand a year. Their job adds another two thousand. Free.",
+    "cap": "They put in *$2,000.* Their job adds *$2,000.*",
+    "scene": "b",
+    "add": [
+     {
+      "grow": 0,
+      "on": "put"
+     },
+     {
+      "grow": 1,
+      "on": "adds"
+     }
+    ]
+   },
+   {
+    "say": "Skip it, and that two thousand is gone. Every single year.",
+    "cap": "Skip it: *$2,000 gone.* Every year.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Just the match, invested for forty years at an example seven percent, grows to about three hundred ninety-nine thousand dollars.",
+    "cap": "Just the match, 40 years at 7%: about *$399,000.*",
+    "scene": "c",
+    "add": [
+     {
+      "to": 399270,
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "Every plan is different, so check the summary or ask H R. Then send this to them before their first paycheck.",
+    "cap": "Check your plan. *Send this* before their first paycheck.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "50000 * 0.04 == 2000",
+   "round(fv(0.07, 40, 2000)) == 399270"
+  ],
+  "facts": [
+   {
+    "claim": "Many US employers match employee 401(k) contributions up to a percentage of salary; match formulas vary by plan.",
+    "source": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/what-you-should-know-about-your-retirement-plan"
+   },
+   {
+    "claim": "Employer matching contributions are money added by the employer on top of salary when the employee contributes; not contributing means not receiving the match (vesting rules may apply).",
+    "source": "https://www.irs.gov/retirement-plans/plan-participant-employee/401k-resource-guide-plan-participants-401k-plan-overview"
+   }
+  ]
+ },
+ {
+  "id": "cheat-02",
+  "format": "cheat",
+  "series": "CHEAT SHEET #2",
+  "for": "anyone getting their first paycheck",
+  "title": "Your first paycheck, explained",
+  "hook": "Why your first paycheck is smaller than you think.",
+  "send": "Send this to someone starting their first job.",
+  "ask": "What surprised you on your first paycheck? 👇",
+  "caption": [
+   "Example: $20 an hour, 80 hours, paid every two weeks.",
+   "Gross $1,600",
+   "Social Security 6.2% → $99.20",
+   "Medicare 1.45% → $23.20",
+   "Federal income tax (example; depends on your W-4) → $110",
+   "State tax (example; some states have none) → $50",
+   "Net pay → $1,317.60"
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Your first paycheck",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Gross pay: **$1,600** (80 hours × $20)",
+     "Social Security 6.2% → **−$99.20**",
+     "Medicare 1.45% → **−$23.20**",
+     "Federal income tax → **−$110** (example)",
+     "State tax → **−$50** (example)",
+     "Net pay: **$1,317.60** hits your account"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Why your first paycheck is smaller than you think. Here's every line, in one page.",
+    "cap": "Why your first paycheck is *smaller than you think.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Twenty dollars an hour for eighty hours is sixteen hundred dollars. That's your gross pay.",
+    "cap": "$20 × 80 hours = *$1,600 gross.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "on": "$1,600"
+     }
+    ]
+   },
+   {
+    "say": "Social Security takes six point two percent. That's ninety-nine twenty.",
+    "cap": "Social Security: *6.2%* = *$99.20.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "on": "6.2%"
+     }
+    ]
+   },
+   {
+    "say": "Medicare takes one point four five percent. Twenty-three twenty.",
+    "cap": "Medicare: *1.45%* = *$23.20.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "on": "1.45%"
+     }
+    ]
+   },
+   {
+    "say": "Then federal income tax. In this example, a hundred ten dollars. Yours depends on your W-4 form.",
+    "cap": "Federal income tax: *$110* here. It depends on your *W-4.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "on": "$110"
+     },
+     {
+      "pen": [
+       3,
+       "W-4!"
+      ],
+      "at": 0.85
+     }
+    ]
+   },
+   {
+    "say": "And state tax, here fifty dollars. Some states don't have one.",
+    "cap": "State tax: *$50* here. Some states have none.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "on": "$50"
+     }
+    ]
+   },
+   {
+    "say": "What actually hits your account: thirteen seventeen sixty.",
+    "cap": "What hits your account: *$1,317.60.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "on": "$1,317.60."
+     }
+    ]
+   },
+   {
+    "say": "Save this, and send it to someone starting their first job.",
+    "cap": "*Save this.* Send it to someone starting their first job.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "save this"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 6,
+  "checks": [
+   "20 * 80 == 1600",
+   "round(1600 * 0.062, 2) == 99.20",
+   "round(1600 * 0.0145, 2) == 23.20",
+   "round(1600 - 99.20 - 23.20 - 110 - 50, 2) == 1317.60"
+  ],
+  "facts": [
+   {
+    "claim": "The employee share of Social Security tax is 6.2% of wages (up to the yearly wage base) and of Medicare tax is 1.45%.",
+    "source": "https://www.irs.gov/taxtopics/tc751"
+   },
+   {
+    "claim": "Federal income tax withheld from pay depends on the employee's Form W-4 and pay; about $110 is a realistic withholding for $1,600 gross every two weeks for a single filer with no adjustments in 2026.",
+    "source": "https://www.irs.gov/individuals/tax-withholding-estimator"
+   },
+   {
+    "claim": "Several US states have no state income tax on wages (for example Florida, Texas, Washington, Nevada).",
+    "source": "https://www.irs.gov/newsroom/states-without-a-state-income-tax"
+   }
+  ]
+ },
+ {
+  "id": "cheat-03",
+  "format": "cheat",
+  "series": "CHEAT SHEET #3",
+  "for": "anyone turning 18",
+  "title": "What's in a credit score",
+  "hook": "Your credit score, in one page.",
+  "send": "Send this to someone turning 18.",
+  "ask": "Which part did you not know? 👇",
+  "caption": [
+   "FICO's published weights:",
+   "Payment history 35%",
+   "Amounts owed 30%",
+   "Length of credit history 15%",
+   "New credit 10%",
+   "Credit mix 10%",
+   "FICO scores run from 300 to 850.",
+   "",
+   "Weights are FICO's general guide; every person's score weighs things a bit differently."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "What's in a credit score",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Payment history → **35%**",
+     "Amounts owed → **30%**",
+     "Length of history → **15%**",
+     "New credit → **10%**",
+     "Credit mix → **10%**",
+     "Scores run **300 to 850**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your credit score, in one page. Nobody explains this at eighteen, and it decides your rent, your car, your card.",
+    "cap": "Your credit score, in one page. *Nobody explains this at 18.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "The biggest part, thirty-five percent: paying on time. Every time.",
+    "cap": "*35%:* paying on time. Every time.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "on": "35%"
+     }
+    ]
+   },
+   {
+    "say": "Thirty percent: how much you owe. Using less of your limit helps.",
+    "cap": "*30%:* how much you owe. Use less of your limit.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "on": "30%"
+     }
+    ]
+   },
+   {
+    "say": "Fifteen percent: how long you've had credit. Older accounts help.",
+    "cap": "*15%:* how long you've had credit.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "on": "15%"
+     }
+    ]
+   },
+   {
+    "say": "Ten percent: new credit. Lots of new applications at once can lower it.",
+    "cap": "*10%:* new credit. Lots of applications can hurt.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "on": "10%"
+     }
+    ]
+   },
+   {
+    "say": "And ten percent: your mix of credit, like cards and loans.",
+    "cap": "*10%:* your mix, like cards and loans.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "on": "10%"
+     }
+    ]
+   },
+   {
+    "say": "Scores run from three hundred to eight fifty. Those are FICO's numbers.",
+    "cap": "Scores run from *300 to 850.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "on": "300"
+     }
+    ]
+   },
+   {
+    "say": "Save this, and send it to someone turning eighteen.",
+    "cap": "*Save this.* Send it to someone turning 18.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "on time!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 6,
+  "checks": [
+   "35 + 30 + 15 + 10 + 10 == 100"
+  ],
+  "facts": [
+   {
+    "claim": "FICO's published general breakdown of a FICO Score: payment history 35%, amounts owed 30%, length of credit history 15%, new credit 10%, credit mix 10%.",
+    "source": "https://www.myfico.com/credit-education/whats-in-your-credit-score"
+   },
+   {
+    "claim": "Base FICO Scores range from 300 to 850.",
+    "source": "https://www.myfico.com/credit-education/what-is-a-credit-score"
+   },
+   {
+    "claim": "Credit utilization (how much of your available credit you use) is part of 'amounts owed'; lower utilization generally helps; several new applications in a short time can lower a score.",
+    "source": "https://www.myfico.com/credit-education/credit-scores/amount-of-debt"
+   }
+  ]
+ }
+]
