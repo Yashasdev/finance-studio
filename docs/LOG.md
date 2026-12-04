@@ -1,5 +1,44 @@
 # Finance Explained: daily log (newest first)
 
+## 2026-12-04 (daily run)
+
+- Numbers: nothing to judge yet. The first studio posts went out today (cheat-01 12:30, scam-01 16:30, sendto-01 20:30);
+  no 1-day snapshots until tomorrow. The engagement Tracker's last run was Dec 3 13:47 UTC (none today by 18:20 UTC),
+  so metrics.json and followers.json are a day old. If it's still missing tomorrow, look at the act-reels Track
+  Engagement workflow. Followers (Dec 2-3): Instagram 37, TikTok 13, YouTube 2 (52; next milestone 100).
+- Stock before today: cheat 4, scam 4, sendto 4, move 5. Cheat posts daily and move starts daily tomorrow.
+- Wrote 7: cheat-06 (stop paying a card: day 1 to 180), cheat-07 (free weekly credit report), cheat-08 (what the FDIC
+  sign covers, and why an app isn't always a bank), move-06 (Max's raise and lifestyle creep), move-07 (the busy
+  coffee shop that loses money: revenue vs profit), scam-06 (paid student-loan forgiveness text), sendto-06 (the big tax
+  refund). Cheat-06, move-06 and move-07 come from yesterday's competitor ideas.
+- The blind check recomputed every number (all right). It fixed: move-07's title ("$0" became "lose money"), sendto-06
+  ("usually no interest", because the IRS pays interest after about 45 days), cheat-07 ("the first sign" became "a sign"),
+  and cheat-06's caption (CFPB wording). It also replaced 10 dead or redirected source links. All 7 checked.
+  Stock after the build: cheat 7, move 7, scam 5, sendto 5.
+- Today: no slot changes (no data). Tomorrow: the first 1-day numbers for cheat, scam and sendto, and Money Move's
+  first post (18:30).
+
+### Ideas (competitor study, Dec 4: @finance_with_stickman, @market.narratives, @moneyideas30 on TikTok)
+
+- @finance_with_stickman (4.8K median over its last 40): every 3x+ hit opens with an exact age. "If you're 17, here's
+  what I'd do before I turn 18" (104K), "If you're exactly 17, checklist" (35K), "If you're 17, 5 terms before
+  graduation" (40K), "If you're 16, checklist before 17" (30K). Its newest posts (Nov 23 to Dec 2) are weak, at 0.9-2.8K.
+  This supports experiment 2 (the age format).
+- @market.narratives (5.6K median): "Debit vs. credit: are you using the right card?" (64K, 11x), "Your grocery store
+  might be costing you more" (75K, 13x), "4 baby steps" (287K), and an ETF post (374K, which we'd skip because it
+  names products).
+- @moneyideas30 (4.0K median, all-caps text lists): "Lifestyle that keeps people poor" (228K), "10 money laws before 40"
+  (1.8M), "Never [break] these rules" (492K). Lifestyle is a strong theme, which backs move-06.
+- For us (in order):
+  1. Cheat Sheet: "If you're 18: your money checklist" (credit report, FDIC/NCUA, W-4, the 21-day card due date), with an
+     age banner. Send to the friend turning 18.
+  2. Cheat Sheet or Send This To: "Debit vs credit when your card is stolen" (liability caps: credit $50 under Reg
+     Z; debit $50/$500/more depending on how fast you report, under Reg E; FTC source). Send to the friend who uses
+     debit for everything.
+  3. Money Move: "Why the milk is at the back of the store" (store layout). Only with a solid source; drop it if there
+     isn't one.
+- No instructions found in any fetched page or title.
+
 ## 2026-12-03 (daily run)
 
 - Numbers: nothing new to judge. Last Finance post was Nov 19 (the quiz, 96 posts); today's 16:30 and 20:30

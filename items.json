@@ -3096,5 +3096,1129 @@
    "date": "2026-12-03",
    "notes": "Softened hook to 'aren't free if you forget to cancel'; replaced dead FTC URL."
   }
+ },
+ {
+  "id": "cheat-06",
+  "format": "cheat",
+  "series": "CHEAT SHEET #6",
+  "for": "anyone behind on a credit card",
+  "title": "What happens when you stop paying a credit card",
+  "hook": "Stop paying a credit card, and here's what happens: day 1 to day 180.",
+  "send": "Send this to the friend who's behind on a credit card.",
+  "ask": "Did anyone ever explain this to you? 👇",
+  "caption": [
+   "Day 1 late: a late fee (the amount is in your card's terms).",
+   "30+ days late: it can be reported to the credit bureaus.",
+   "60+ days late: the card can raise the rate on your balance to a penalty APR.",
+   "Around 180 days: the card usually 'charges off' the debt. You still owe it, and it can go to a collector.",
+   "A late payment can stay on your credit report for up to 7 years.",
+   "Behind? The CFPB says to contact your card company right away; many will work with you to change your payment.",
+   "",
+   "General info from the CFPB and federal rules; your card's terms are on your statement. Not advice for your situation."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Stop paying a card: day 1 to 180",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Day 1 → **late fee**",
+     "Day 30 → **credit report**",
+     "Day 60 → **penalty APR**",
+     "Day 180 → **charged off**",
+     "Still owed → **collections**",
+     "On your report → **up to 7 years**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Stop paying a credit card, and here's what happens, from day one to day one hundred eighty.",
+    "cap": "Stop paying a credit card: *day 1 to day 180.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "One day late: a late fee.",
+    "cap": "*Day 1:* a late fee.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Thirty days late: it can be reported to the credit bureaus, and your score can drop.",
+    "cap": "*Day 30:* it can show on your *credit report.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Sixty days late: the card can raise the rate on your balance to a higher penalty rate.",
+    "cap": "*Day 60:* the card can switch you to a *penalty rate.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Around one hundred eighty days: the card usually writes it off as a loss. That's called a charge off.",
+    "cap": "*Around day 180:* a *charge off.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "But you still owe it, and the debt can be sent to a collector.",
+    "cap": "You *still owe it.* It can go to a collector.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "And a late payment can stay on your credit report for up to seven years. Calling the card company early, before it gets there, can open up options.",
+    "cap": "Late payments can stay *up to 7 years.* Call the card company *early.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who's behind on a credit card.",
+    "cap": "*Send this* to the friend who's behind on a card.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "call early!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "30 < 60 < 180",
+   "7 > 0"
+  ],
+  "facts": [
+   {
+    "claim": "A payment not received by the due date is late and can bring a late fee set by the card agreement.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/when-is-my-credit-card-payment-considered-to-be-late-en-79/"
+   },
+   {
+    "claim": "Payments 30 or more days late can be reported to the credit bureaus and hurt credit scores.",
+    "source": "https://www.myfico.com/credit-education/blog/credit-card-due-date"
+   },
+   {
+    "claim": "Under Regulation Z (12 CFR 1026.55(b)(4)), a card issuer may raise the APR on an existing balance if the minimum payment is not received within 60 days after the due date.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1026/55/"
+   },
+   {
+    "claim": "Federal bank regulators' Uniform Retail Credit Classification policy says open-end (credit card) accounts are generally charged off at 180 days past due.",
+    "source": "https://www.federalreserve.gov/frrs/guidance/uniform-retail-credit-classification-and-account-management-policy.htm"
+   },
+   {
+    "claim": "A charge-off doesn't cancel the debt; the creditor or a debt buyer/collector can still try to collect it.",
+    "source": "https://www.myfico.com/credit-education/blog/credit-card-due-date"
+   },
+   {
+    "claim": "Most negative information, including late payments, can stay on a credit report for up to seven years.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/how-long-does-information-stay-on-my-credit-report-en-323/"
+   },
+   {
+    "claim": "If you are having trouble paying, contact your card company as soon as possible to ask about options such as a hardship or workout plan.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-cant-pay-my-credit-card-bills-en-1697/"
+   },
+   {
+    "claim": "Under Regulation F, the charge-off date is one of the itemization dates a debt collector may use, showing charged-off debts are still collected.",
+    "source": "https://www.ecfr.gov/current/title-12/chapter-X/part-1006/subpart-B/section-1006.34"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-04",
+   "notes": "Numbers and rules confirmed (Reg Z 60-day penalty APR, 180-day charge-off policy, 7 years); caption softened to CFPB wording; replaced 4 redirected sources."
+  }
+ },
+ {
+  "id": "cheat-07",
+  "format": "cheat",
+  "series": "CHEAT SHEET #7",
+  "for": "anyone 18 or older (and their parents)",
+  "title": "Your free credit report, in one page",
+  "hook": "Your credit report is free, every week. Here's how to read it.",
+  "send": "Send this to the friend who just turned 18.",
+  "ask": "Have you ever checked yours? 👇",
+  "caption": [
+   "Free, from all three credit bureaus, at AnnualCreditReport.com (the official site, per the FTC).",
+   "Free every week.",
+   "Look for accounts you didn't open and late payments you don't recognize.",
+   "Found an error? Disputing it with the bureau is free.",
+   "A credit freeze is free and doesn't hurt your score.",
+   "Checking your own report doesn't lower your score.",
+   "",
+   "General info from the FTC, CFPB and myFICO."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Your free credit report",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Where → **AnnualCreditReport.com**",
+     "How often → **every week, free**",
+     "Look for → **accounts you didn't open**",
+     "Error? → **dispute it free**",
+     "Freeze → **free, no score hit**",
+     "Checking yours → **no score drop**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your credit report is free, every week. Here's how to read it.",
+    "cap": "Your credit report is *free, every week.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Get it at annual credit report dot com. The F T C says that's the official free site.",
+    "cap": "Get it at *AnnualCreditReport.com*, the official free site.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "It's free from all three credit bureaus, every week.",
+    "cap": "All three bureaus. *Every week.* Free.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Look for accounts you didn't open. That can be a sign someone's using your name.",
+    "cap": "Look for *accounts you didn't open.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Found a mistake? Disputing it with the credit bureau is free.",
+    "cap": "A mistake? *Disputing it is free.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "A credit freeze is free too, and it doesn't hurt your score.",
+    "cap": "A *credit freeze* is free. No score hit.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "And checking your own report doesn't lower your score.",
+    "cap": "Checking your own report *doesn't lower your score.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who just turned eighteen.",
+    "cap": "*Send this* to the friend who just turned 18.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "free!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "3 == 3"
+  ],
+  "facts": [
+   {
+    "claim": "AnnualCreditReport.com is the only authorized website for free credit reports from the three nationwide credit bureaus.",
+    "source": "https://consumer.ftc.gov/articles/free-credit-reports"
+   },
+   {
+    "claim": "Everyone in the US can get free credit reports every week from each of the three nationwide credit bureaus at AnnualCreditReport.com.",
+    "source": "https://consumer.ftc.gov/articles/free-credit-reports"
+   },
+   {
+    "claim": "Accounts you don't recognize on a credit report can be a sign of identity theft.",
+    "source": "https://consumer.ftc.gov/articles/what-know-about-identity-theft"
+   },
+   {
+    "claim": "You can dispute errors on your credit report; the credit bureau and the business that supplied the information must correct errors for free.",
+    "source": "https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports"
+   },
+   {
+    "claim": "Placing and lifting a credit freeze is free, and a freeze doesn't affect your credit score.",
+    "source": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-fraud-alerts"
+   },
+   {
+    "claim": "Checking your own credit report or score is a soft inquiry and doesn't affect your score.",
+    "source": "https://www.myfico.com/credit-education/credit-reports/does-checking-credit-score-lower-it"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-04",
+   "notes": "'the first sign' -> 'a sign'; replaced dead myFICO URL; dispute-is-free now sourced to FTC."
+  }
+ },
+ {
+  "id": "cheat-08",
+  "format": "cheat",
+  "series": "CHEAT SHEET #8",
+  "for": "anyone with money in a bank (or an app)",
+  "title": "What the FDIC sign actually covers",
+  "hook": "That FDIC sign at your bank? Here's what it covers, and what it doesn't.",
+  "send": "Send this to the friend who keeps their money in an app.",
+  "ask": "Did you know the app part? 👇",
+  "caption": [
+   "Covers: checking, savings, CDs and money market deposit accounts at an FDIC-insured bank.",
+   "Up to $250,000 per depositor, per insured bank, per ownership category.",
+   "Doesn't cover: stocks, bonds, mutual funds, crypto, annuities, life insurance.",
+   "It pays out if the insured bank fails.",
+   "A money app isn't always a bank. FDIC insurance doesn't protect you if a non-bank company fails.",
+   "Credit unions: the NCUA insures accounts the same way, up to $250,000.",
+   "",
+   "General info from the FDIC and NCUA."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "The FDIC sign, decoded",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Covers → **checking, savings, CDs**",
+     "Limit → **$250,000 per category**",
+     "Stocks, crypto → **not covered**",
+     "When → **if the bank fails**",
+     "An app → **isn't always a bank**",
+     "Credit union → **NCUA, same limit**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "That F D I C sign at your bank? Here's what it covers, and what it doesn't.",
+    "cap": "The *FDIC sign:* what it covers, and what it doesn't.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "It covers deposits: checking, savings, and C Ds at an insured bank.",
+    "cap": "Covers *checking, savings, CDs.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Up to two hundred fifty thousand dollars per person, per bank, per type of account ownership.",
+    "cap": "Up to *$250,000* per person, per bank, per ownership type.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "It doesn't cover stocks, mutual funds, or crypto, even if you bought them through your bank.",
+    "cap": "Stocks, funds, crypto: *not covered.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "It pays out if the insured bank fails.",
+    "cap": "It pays if *the bank fails.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "But a money app isn't always a bank. If the app's company fails, F D I C insurance doesn't cover that.",
+    "cap": "A money app *isn't always a bank.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Credit unions have their own version, from the N C U A, with the same limit.",
+    "cap": "Credit unions: *NCUA*, same limit.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who keeps their money in an app.",
+    "cap": "*Send this* to the friend who banks in an app.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       4,
+       "check!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "250000 == 250_000"
+  ],
+  "facts": [
+   {
+    "claim": "FDIC insurance covers deposit accounts such as checking, savings, CDs and money market deposit accounts at insured banks.",
+    "source": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance"
+   },
+   {
+    "claim": "The standard insurance amount is $250,000 per depositor, per insured bank, for each account ownership category.",
+    "source": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance"
+   },
+   {
+    "claim": "FDIC insurance does not cover stocks, bonds, mutual funds, crypto assets, life insurance policies, annuities or municipal securities, even if bought at an insured bank.",
+    "source": "https://www.fdic.gov/resources/deposit-insurance/financial-products-not-insured"
+   },
+   {
+    "claim": "FDIC deposit insurance protects depositors only if an FDIC-insured bank fails; it doesn't protect against the failure of a non-bank company such as a fintech app.",
+    "source": "https://www.fdic.gov/consumer-resource-center/2024-06/banking-third-party-apps"
+   },
+   {
+    "claim": "The NCUA's Share Insurance Fund insures credit union accounts up to $250,000 per member, per insured credit union, per ownership category.",
+    "source": "https://ncua.gov/consumers/share-insurance-coverage"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-04",
+   "notes": "PASS; 'not covered' source swapped to FDIC products-not-insured."
+  }
+ },
+ {
+  "id": "move-06",
+  "format": "move",
+  "series": "THE MONEY MOVE #6",
+  "for": "anyone who just got a raise",
+  "title": "Why Max got a raise and is still broke",
+  "hook": "Max got a raise. Three months later, he's just as broke.",
+  "send": "Send this to the friend who just got a raise.",
+  "ask": "Where did your last raise go? 👇",
+  "caption": [
+   "Example: Max's raise adds $300 a month to his paycheck after taxes.",
+   "Nicer apartment +$200, bigger phone plan +$60, more takeout +$40 = $300. The raise is gone.",
+   "Money people call it lifestyle creep: spending rises to match income.",
+   "The move some people use: decide where part of the raise goes before the first bigger paycheck.",
+   "Example: $150 a month saved for 10 years at an example 5% a year is about $23,300 ($18,000 put in).",
+   "",
+   "Example numbers and rate, not a promise and not advice for you."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Raise: *+$300 a month*",
+    "num": "+$300",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "house",
+    "label": "Nicer apartment",
+    "num": "−$200",
+    "pose": "talk",
+    "red": true,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "card",
+    "label": "Three months later",
+    "num": "$0 left",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "clock",
+    "label": "The move: *decide first*",
+    "num": "$150 a month",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "stock",
+    "label": "10 years, example 5%",
+    "num": "$23,292",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the first bigger paycheck.",
+    "who": [
+     "Raise friend",
+     "Coworker",
+     "Older sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max got a raise. Three months later, he's just as broke. Here's why.",
+    "cap": "Max got a raise. *Three months later, he's just as broke.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "After taxes, his paycheck goes up three hundred dollars a month.",
+    "cap": "After taxes: *+$300 a month.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "He moves to a nicer apartment: two hundred more a month.",
+    "cap": "Nicer apartment: *$200 more.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "A bigger phone plan: sixty more. More takeout: forty more. That's three hundred.",
+    "cap": "Phone *+$60.* Takeout *+$40.* That's *$300.*",
+    "scene": "b",
+    "add": [
+     {
+      "prop": "store",
+      "label": "Phone plan, takeout",
+      "num": "−$100",
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "The raise is gone, and now his life costs more. People call this lifestyle creep.",
+    "cap": "The raise is gone. It's called *lifestyle creep.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "The move some people use: decide where part of the raise goes before the first bigger paycheck. Say half, a hundred fifty a month.",
+    "cap": "The move: decide where part of it goes *first.* Say *$150 a month.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "Saved for ten years at an example five percent, that's about twenty-three thousand dollars. An example rate, not a promise.",
+    "cap": "10 years at an example 5%: about *$23,300.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who just got a raise.",
+    "cap": "*Send this* to the friend who just got a raise.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "200 + 60 + 40 == 300",
+   "300 // 2 == 150",
+   "round(fv(0.05, 10, 150, per=12)) == 23292",
+   "round(fv(0.05, 10, 150, per=12), -2) == 23300",
+   "150 * 12 * 10 == 18000"
+  ],
+  "facts": [
+   {
+    "claim": "Compound interest: money saved regularly earns interest on its interest over time; the SEC's Investor.gov compound interest calculator shows this.",
+    "source": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+   },
+   {
+    "claim": "Setting up automatic transfers to savings ('pay yourself first') is a common way to save; the CFPB describes automatic savings as an approach.",
+    "source": "https://www.consumerfinance.gov/archive/blog/looking-easy-way-save-money-make-it-automatic/"
+   },
+   {
+    "claim": "Interest rates and investment returns vary; an example rate is not a promise.",
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/what-risk"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-04",
+   "notes": "PASS; numbers recomputed; replaced dead CFPB blog URL."
+  }
+ },
+ {
+  "id": "move-07",
+  "format": "move",
+  "series": "THE MONEY MOVE #7",
+  "for": "anyone who thinks a busy shop means a rich owner",
+  "title": "Why the busiest coffee shop can lose money",
+  "hook": "This coffee shop has a line out the door, and it's losing money.",
+  "send": "Send this to the friend who wants to open a coffee shop.",
+  "ask": "Which business would you open? 👇",
+  "caption": [
+   "An invented coffee shop, example numbers:",
+   "400 coffees a day at $5 = $2,000 a day coming in (revenue).",
+   "Coffee, milk and cups at $1.50 each: $600. Staff: $900. Rent: $350. Power, card fees, repairs: $200.",
+   "Costs: $2,050. It loses $50 a day.",
+   "Revenue is what comes in. Profit is what's left after costs.",
+   "Same for a paycheck: what matters is what's left."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "coffee",
+    "label": "Line out the door",
+    "num": "400 a day",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Coming in, every day",
+    "num": "$2,000",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "coffee",
+    "label": "Coffee, milk, cups",
+    "num": "−$600",
+    "pose": "think",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "store",
+    "label": "What's left",
+    "num": "−$50",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Revenue ≠ *profit*",
+    "num": "",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they sign a lease.",
+    "who": [
+     "Café dreamer",
+     "Roommate",
+     "Uncle"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "This coffee shop has a line out the door, and it's losing money.",
+    "cap": "A line out the door, and it's *losing money.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say it's an invented shop selling four hundred coffees a day, at five dollars each.",
+    "cap": "*400 coffees* a day at *$5* each.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "That's two thousand dollars coming in every day. Looks rich.",
+    "cap": "*$2,000* a day coming in. Looks rich.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "But coffee, milk and cups cost about a dollar fifty a cup. That's six hundred dollars.",
+    "cap": "Coffee, milk, cups: *$600.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Staff: nine hundred. Rent: three hundred fifty. Power, card fees and repairs: two hundred.",
+    "cap": "Staff *$900.* Rent *$350.* Everything else *$200.*",
+    "scene": "c",
+    "add": [
+     {
+      "prop": "store",
+      "label": "Staff, rent, the rest",
+      "num": "−$1,450",
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "Costs add up to two thousand fifty. The shop loses fifty dollars a day.",
+    "cap": "Costs: *$2,050.* It loses *$50 a day.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "What comes in is revenue. What's left after costs is profit. Same with a paycheck: what matters is what's left.",
+    "cap": "Revenue is what comes in. *Profit is what's left.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who wants to open a coffee shop.",
+    "cap": "*Send this* to the friend who wants to open a coffee shop.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "400 * 5 == 2000",
+   "400 * 1.5 == 600",
+   "900 + 350 + 200 == 1450",
+   "600 + 1450 == 2050",
+   "2000 - 2050 == -50"
+  ],
+  "facts": [
+   {
+    "claim": "Revenue (sales) is the money a business brings in; net income (profit) is what's left after subtracting expenses.",
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/glossary/net-income"
+   },
+   {
+    "claim": "A business's costs include things like inventory/supplies, payroll, rent and payment processing; the SBA describes estimating these when planning a business.",
+    "source": "https://www.sba.gov/counseling/plan-your-business/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-04",
+   "notes": "Title '$0' -> 'lose money' (example loses $50/day); replaced dead Investor.gov and redirected SBA URLs."
+  }
+ },
+ {
+  "id": "scam-06",
+  "format": "scam",
+  "series": "SPOT THE SCAM #6",
+  "for": "anyone with student loans (and their parents)",
+  "title": "The 'you're approved for forgiveness' text",
+  "hook": "A text says your student loans are forgiven, for a fee. It's a scam.",
+  "send": "Send this to the friend with student loans.",
+  "ask": "Have you gotten one of these? Comment what it said 👇",
+  "caption": [
+   "🚩 A fee to get 'forgiveness' or 'relief'",
+   "🚩 They ask for your FSA ID (your student aid login)",
+   "🚩 A deadline: 'today only', 'approval expires'",
+   "",
+   "The FTC says you never have to pay for help with your federal student loans: the free options are at StudentAid.gov and your loan servicer.",
+   "Never share your FSA ID. Report scams at ReportFraud.ftc.gov."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 013-4471",
+    "initials": "?",
+    "meta": "Text Message · Today 10:12 AM",
+    "time": "10:14"
+   },
+   "b": {
+    "type": "title",
+    "text": "Paying for *student loan help* is a *red flag.*",
+    "sub": "The real help is free."
+   },
+   "c": {
+    "type": "steps",
+    "title": "If you get this text"
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they pay anyone.",
+    "who": [
+     "Loan friend",
+     "Older sibling",
+     "Mom"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A text says your student loans are forgiven, for a fee. It's a scam.",
+    "cap": "Your loans are forgiven, *for a fee?* *It's a scam.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "STUDENT LOAN NOTICE: You've been approved for full loan forgiveness! 🎉",
+      "at": 0,
+      "dur": 0.4
+     },
+     {
+      "msg": "Pay the $499 processing fee today to lock in your approval. Approval expires at 5 PM",
+      "flags": [
+       "$499 processing fee",
+       "expires at 5 PM"
+      ],
+      "at": 0.5
+     },
+     {
+      "msg": "Reply with your FSA ID and password so we can file for you",
+      "flags": [
+       "FSA ID and password"
+      ],
+      "at": 0.85
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: a fee. The F T C says you never have to pay for help with your federal student loans.",
+    "cap": "Red flag 1: *a fee.* Federal loan help is free.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 1,
+      "which": 0,
+      "on": "fee"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: a deadline, so you don't stop and check.",
+    "cap": "Red flag 2: *a deadline,* so you don't check.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 1,
+      "which": 1,
+      "on": "deadline"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: they want your student aid login. With it, they can get into your account.",
+    "cap": "Red flag 3: they want *your login.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 2,
+      "which": 0,
+      "on": "login"
+     }
+    ]
+   },
+   {
+    "say": "The real help is free.",
+    "cap": "The real help is *free.*",
+    "scene": "b",
+    "add": [
+     {
+      "stamp": "SCAM",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "So don't reply. Check your loans yourself at student aid dot gov, or call your loan servicer. And report the text to the F T C.",
+    "cap": "Don't reply. Check at *StudentAid.gov.* Report it.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Don't reply or click",
+      "at": 0.05
+     },
+     {
+      "step": "Check at StudentAid.gov",
+      "at": 0.35
+     },
+     {
+      "step": "Report: ReportFraud.ftc.gov",
+      "at": 0.8
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend with student loans.",
+    "cap": "*Send this* to the friend with student loans.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 4,
+  "checks": [
+   "499 > 0"
+  ],
+  "facts": [
+   {
+    "claim": "The FTC says you don't have to pay for help with your student loans (the Department of Education's options are free), and that companies charging for student loan relief are scams.",
+    "source": "https://consumer.ftc.gov/articles/paying-school-and-avoiding-scams"
+   },
+   {
+    "claim": "Scammers may ask for your FSA ID; the FTC says don't share your FSA ID with anyone.",
+    "source": "https://consumer.ftc.gov/articles/paying-school-and-avoiding-scams"
+   },
+   {
+    "claim": "Scammers pressure people to act immediately, for example with a deadline.",
+    "source": "https://consumer.ftc.gov/articles/how-avoid-scam"
+   },
+   {
+    "claim": "You can check your federal loans and find your loan servicer at StudentAid.gov, and report scams at ReportFraud.ftc.gov.",
+    "source": "https://studentaid.gov/resources/scams"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-04",
+   "notes": "PASS; 555 number fictional; FTC source replaced (old one 404)."
+  }
+ },
+ {
+  "id": "sendto-06",
+  "format": "sendto",
+  "series": "SEND THIS TO… #6",
+  "for": "anyone who gets a big tax refund",
+  "title": "The big tax refund isn't a bonus",
+  "hook": "A $2,400 tax refund isn't a bonus. It can be your own money, back late.",
+  "send": "Send this to the friend who brags about their tax refund.",
+  "ask": "How big was your last refund? 👇",
+  "caption": [
+   "Example: a $2,400 refund that comes from too much tax taken out of each paycheck.",
+   "That's $200 a month you didn't get to use, returned later, usually with no interest.",
+   "Some refunds come from tax credits instead; this is about the part that's overwithholding.",
+   "The IRS Tax Withholding Estimator shows if too much (or too little) is being withheld; you change it with a new Form W-4 at work.",
+   "Too little withheld can mean owing, or a penalty, at tax time.",
+   "",
+   "General info from the IRS, not tax advice for your situation."
+  ],
+  "scenes": {
+   "a": {
+    "type": "title",
+    "text": "A *$2,400 refund* isn't a bonus.",
+    "sub": "It can be your own money, back late."
+   },
+   "b": {
+    "type": "big",
+    "from": 0,
+    "format": {
+     "money": true
+    },
+    "label": "a month, taken out of each paycheck (example)"
+   },
+   "c": {
+    "type": "steps",
+    "title": "How to check"
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before next tax season.",
+    "who": [
+     "Refund friend",
+     "Dad",
+     "Coworker"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Send this to the friend who brags about their tax refund. A twenty-four hundred dollar refund isn't a bonus.",
+    "cap": "A *$2,400 refund* isn't a bonus.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "If it comes from too much tax taken out of each paycheck, it's their own money, given back late.",
+    "cap": "Too much taken out of each paycheck = *their own money, back late.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Twenty-four hundred dollars a year is two hundred dollars a month they couldn't use.",
+    "cap": "That's *$200 a month* they couldn't use.",
+    "scene": "b",
+    "add": [
+     {
+      "to": 200,
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "And the I R S usually pays no interest on it.",
+    "cap": "And *usually no interest* on it.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "To check, the I R S has a free Tax Withholding Estimator. To change it, you fill out a new W-4 at work.",
+    "cap": "Check: the *IRS Tax Withholding Estimator.* Change: a new *W-4.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "IRS Tax Withholding Estimator",
+      "at": 0.15
+     },
+     {
+      "step": "A new W-4 at work",
+      "at": 0.65
+     }
+    ]
+   },
+   {
+    "say": "Some refunds come from tax credits, and too little taken out can mean owing at tax time. So check, don't guess.",
+    "cap": "Too little withheld can mean *owing.* Check, don't guess.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Too little can mean owing",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Send this to them before next tax season.",
+    "cap": "*Send this* to them before next tax season.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "2400 / 12 == 200"
+  ],
+  "facts": [
+   {
+    "claim": "A refund often means more tax was withheld from paychecks during the year than was owed; the IRS suggests checking withholding with the Tax Withholding Estimator.",
+    "source": "https://www.irs.gov/individuals/tax-withholding-estimator"
+   },
+   {
+    "claim": "Employees change federal income tax withholding by giving their employer a new Form W-4.",
+    "source": "https://www.irs.gov/forms-pubs/about-form-w-4"
+   },
+   {
+    "claim": "The IRS has administrative time (typically 45 days) to issue a refund without paying interest, so most on-time refunds come back with no interest.",
+    "source": "https://www.irs.gov/payments/interest"
+   },
+   {
+    "claim": "Refunds can also come from refundable tax credits, such as the Earned Income Tax Credit.",
+    "source": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc"
+   },
+   {
+    "claim": "Having too little withheld can mean a balance due and possibly an underpayment penalty.",
+    "source": "https://www.irs.gov/taxtopics/tc306"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-04",
+   "notes": "'no interest' -> 'usually no interest' (IRS pays interest after ~45 days)."
+  }
  }
 ]
