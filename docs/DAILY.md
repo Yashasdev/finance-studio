@@ -82,6 +82,30 @@ Local dry run of what a day will post (renders only, posts nothing):
 - Copy formats and ideas only, and make them better and more original. Never copy their footage, audio, images,
   text or voice.
 
+## 4b. Weekly deep research and one automated experiment (Sundays)
+
+Standing direction from Yashas (Dec 5, 2026): "keep learning and conducting. Weekly research on other channels doing
+well and similar things, and keep iterating with experiments, and make changes that are fully automated."
+
+- On Sundays, before step 5, start a **separate subagent** (Agent tool) for a fresh research pass: 8-15 money / finance
+  Shorts, Reels and TikTok channels growing fastest right now, especially ones like ours (faceless, animated
+  characters, real-interface explainers, scam warnings, cheat sheets, "how money really works", career and
+  interview puzzles, two-paths comparisons). Sources: yt-dlp (`--flat-playlist -J`, one request at a time), WebSearch
+  and third-party stat pages (Social Blade, Playboard, vidIQ) and articles. For each channel: its top videos of the
+  last 2 weeks (title, first frame, the spoken hook and when it ends, length, topic, timing vs the news), what it
+  changed lately, and YouTube vs Instagram/TikTok differences. Save it to
+  `~/virality-research/finance-weekly-YYYY-MM-DD.md`; put the top 3 lessons in `docs/LOG.md`.
+- Turn the best lesson into **one fully automated experiment** for the coming week, with no person in the loop: a
+  new format (a scene type in `fs/stage.html` + items), a hook or first-frame pattern, a length, a title pattern, a
+  slot swap or topic timing. Name it against a comparison in the log ("X vs what slot Y posted the 2 weeks
+  before") and judge it on the usual 10 posts / 14 days. Code goes to finance-studio with tests passing
+  (`~/.venvs/finstudio/bin/python -m pytest -q tests`, safe-area check included); schedule changes go to act-reels
+  as a PR, merged by you only when `BRAND=money .venv/bin/python -m pytest -q` passes. Every new item still gets
+  the blind fact check.
+- Retire last week's experiments that lost (end the slot with `"until"`, stop writing that format), and keep the
+  log's list of live experiments current: name, start date, comparison, posts so far, verdict.
+- Copy FORMATS and IDEAS only, never footage, audio, images, text or voice.
+
 ## 5. Wins, goals, end
 
 - Text Yashas (`~/ysq/bin/text-me.sh "one or two plain sentences"`) only for: a Finance post passing 10,000 views

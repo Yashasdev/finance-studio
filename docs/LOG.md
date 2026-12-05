@@ -1,5 +1,14 @@
 # Finance Explained: daily log (newest first)
 
+## Live experiments (keep current)
+
+| Experiment | Since | Compared with | Verdict |
+|---|---|---|---|
+| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | after 10 posts / 14 days each |
+| The Money Move at 18:30 (new slot) | Dec 5 | the scam/sendto slots and the quiz baseline | after 10 posts / 14 days |
+
+Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
 ## 2026-12-05 (daily run)
 
 - Numbers: still nothing to judge. The Track Engagement workflow hasn't run yet today. Its 11:41 UTC schedule is
