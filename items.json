@@ -4220,5 +4220,858 @@
    "date": "2026-12-04",
    "notes": "'no interest' -> 'usually no interest' (IRS pays interest after ~45 days)."
   }
+ },
+ {
+  "id": "cheat-09",
+  "format": "cheat",
+  "series": "CHEAT SHEET #9",
+  "for": "anyone turning 18",
+  "title": "Turning 18? Your money checklist",
+  "hook": "Turning eighteen? Here's your money checklist.",
+  "send": "Send this to the friend turning 18.",
+  "ask": "What do you wish someone told you at 18? 👇",
+  "caption": [
+   "Credit report: free every week at AnnualCreditReport.com (the official site, per the FTC). Checking yours doesn't lower your score.",
+   "Bank or credit union: check that it's FDIC or NCUA insured.",
+   "First job: you fill out a Form W-4 so the right federal income tax comes out of each paycheck.",
+   "A credit card under 21: by law, you need your own income or a cosigner.",
+   "Paying the full statement balance by the due date usually means no interest on purchases.",
+   "Your Social Security card: the SSA says don't carry it with you.",
+   "",
+   "General info from the FTC, FDIC, NCUA, IRS, CFPB and SSA. Not advice for your situation."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Turning 18: money checklist",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Credit report → **free, every week**",
+     "Bank or credit union → **FDIC or NCUA insured?**",
+     "First job → **fill out a W-4**",
+     "Card under 21 → **income or a cosigner**",
+     "Pay in full → **usually no interest**",
+     "SSN card → **leave it at home**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Turning eighteen? Here's your money checklist.",
+    "cap": "Turning 18? *Your money checklist.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Your credit report is free every week at annual credit report dot com. Checking it won't hurt your score.",
+    "cap": "Your credit report: *free, every week.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Opening a bank or credit union account? Check that it's F D I C or N C U A insured.",
+    "cap": "A bank account? Check it's *FDIC or NCUA insured.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "First job? You'll fill out a W-4. It tells your job how much federal income tax to take out of each paycheck.",
+    "cap": "First job: a *W-4* sets the *federal income tax* taken out.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Want a credit card before twenty-one? By law, you need your own income, or a cosigner.",
+    "cap": "A card under 21? *Your own income, or a cosigner.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Pay the full statement balance by the due date, and you usually pay no interest on purchases.",
+    "cap": "Pay the *full balance* by the due date: *usually no interest.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "And your Social Security card? Leave it at home, not in your wallet.",
+    "cap": "Your Social Security card: *leave it at home.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend turning eighteen.",
+    "cap": "*Send this* to the friend turning 18.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "free!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "18 < 21"
+  ],
+  "facts": [
+   {
+    "claim": "Everyone in the US can get free credit reports every week from each of the three nationwide credit bureaus at AnnualCreditReport.com, the official site.",
+    "source": "https://consumer.ftc.gov/articles/free-credit-reports"
+   },
+   {
+    "claim": "Checking your own credit report or score is a soft inquiry and doesn't affect your score.",
+    "source": "https://www.myfico.com/credit-education/credit-reports/does-checking-credit-score-lower-it"
+   },
+   {
+    "claim": "Deposits at FDIC-insured banks are insured by the FDIC.",
+    "source": "https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance"
+   },
+   {
+    "claim": "Deposits at federally insured credit unions are insured by the NCUA's share insurance.",
+    "source": "https://ncua.gov/consumers/share-insurance-coverage"
+   },
+   {
+    "claim": "Employees complete Form W-4 so the employer can withhold the correct federal income tax from pay (it doesn't set Social Security or Medicare tax).",
+    "source": "https://www.irs.gov/forms-pubs/about-form-w-4"
+   },
+   {
+    "claim": "Under the CARD Act (Regulation Z), a card issuer can't open a credit card account for someone under 21 unless they show independent ability to make the payments or have a cosigner (or joint applicant) 21 or older.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1026/51/"
+   },
+   {
+    "claim": "Many credit cards have a grace period: if you pay your full statement balance by the due date, you typically won't be charged interest on purchases.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/"
+   },
+   {
+    "claim": "The SSA says Social Security cards are safer at home: don't carry the card with you.",
+    "source": "https://www.ssa.gov/blog/en/posts/2023-03-23.html"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-05",
+   "notes": "W-4 = federal income tax only; NCUA covers credit unions (bank or credit union); NCUA and SSA sources replaced."
+  }
+ },
+ {
+  "id": "move-08",
+  "format": "move",
+  "series": "THE MONEY MOVE #8",
+  "for": "anyone offered '0% for 12 months' at checkout",
+  "title": "Why 'no interest for 12 months' can cost $190",
+  "hook": "Max bought a couch with no interest for twelve months. Then he got a bill for back interest.",
+  "send": "Send this to the friend buying something on a 12-month deal.",
+  "ask": "Have you seen 'no interest if paid in full' on a deal? 👇",
+  "caption": [
+   "Example: a $1,200 couch on a 'no interest if paid in full in 12 months' deal (deferred interest).",
+   "Max pays $90 a month. After 12 months he's paid $1,080, and $120 is still left.",
+   "With deferred interest, missing the deadline by even a little can bring back the interest from the purchase date. At an example 27% APR, that's about $190 here.",
+   "A true 0% APR intro offer is different: interest usually starts only on what's left after the intro period.",
+   "The CFPB says read the words: 'no interest if paid in full' usually means deferred interest.",
+   "The move some people use: divide the price by the months, and pay at least that each month.",
+   "",
+   "Example numbers and rate. Terms vary by card; read yours. Not advice for your situation."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "store",
+    "label": "*No interest* for 12 months",
+    "num": "$1,200",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "cash",
+    "label": "$90 a month, 12 months",
+    "num": "$1,080 paid",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "clock",
+    "label": "Still left",
+    "num": "$120",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "card",
+    "label": "Back interest, example 27%",
+    "num": "+$190",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "The move: *$1,200 ÷ 12*",
+    "num": "$100 a month",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they sign up at checkout.",
+    "who": [
+     "Couch friend",
+     "Roommate",
+     "Mom"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max bought a couch with no interest for twelve months. Then came a bill for back interest.",
+    "cap": "No interest for 12 months. *Then a bill for back interest.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "The couch cost twelve hundred dollars, with no interest if paid in full in twelve months.",
+    "cap": "$1,200 couch. *No interest if paid in full* in 12 months.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Max paid ninety dollars a month. After twelve months, he'd paid one thousand eighty dollars.",
+    "cap": "$90 a month. After 12 months: *$1,080 paid.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "So a hundred twenty dollars was still left when the deadline passed.",
+    "cap": "*$120* still left at the deadline.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "That was deferred interest. Miss the deadline, and interest can come back from the day he bought it: about a hundred ninety dollars at an example twenty-seven percent.",
+    "cap": "Deferred interest: it comes back. About *$190* at an example 27%.",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "A true zero percent intro rate is different. So read the words.",
+    "cap": "A true *0% APR* is different. *Read the words.*",
+    "scene": "d",
+    "add": [
+     {
+      "prop": "lock",
+      "label": "'No interest if paid in full' = deferred",
+      "num": "Read it",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "The move some people use: divide the price by the months. A hundred dollars a month.",
+    "cap": "The move: *price ÷ months.* $1,200 ÷ 12 = *$100 a month.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend buying something on a twelve-month deal.",
+    "cap": "*Send this* to the friend on a 12-month deal.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "90 * 12 == 1080",
+   "1200 - 1080 == 120",
+   "round((12 * 1200 - 90 * (0+1+2+3+4+5+6+7+8+9+10+11)) * 0.27 / 12) == 190",
+   "1200 / 12 == 100"
+  ],
+  "facts": [
+   {
+    "claim": "With deferred interest promotions ('no interest if paid in full' within a period), if the full balance isn't paid by the end of the promotional period, you can be charged all the interest that accrued from the purchase date.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/i-got-a-credit-card-promising-no-interest-for-a-purchase-if-i-pay-in-full-within-12-months-how-does-this-work-en-40/"
+   },
+   {
+    "claim": "A 0% intro APR (no-interest) offer differs from deferred interest: after the intro period, interest generally applies only to the remaining balance going forward.",
+    "source": "https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/"
+   },
+   {
+    "claim": "Promotions worded 'no interest if paid in full' generally signal deferred interest; the CFPB advises reading the terms and paying off the balance before the promotion ends.",
+    "source": "https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/"
+   },
+   {
+    "claim": "Store/private-label credit cards often carry APRs above 30% (CFPB: 32.66% average, Dec 2024); 27% is a conservative example rate.",
+    "source": "https://www.consumerfinance.gov/data-research/research-reports/issue-spotlight-the-high-cost-of-retail-credit-cards/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-05",
+   "notes": "Math PASS ($190.35); 3 dead/redirected CFPB URLs replaced; store-card APR fact corrected (CFPB 32.66% avg), 27% kept as conservative example."
+  }
+ },
+ {
+  "id": "move-09",
+  "format": "move",
+  "series": "THE MONEY MOVE #9",
+  "for": "anyone paid every two weeks",
+  "title": "Why Max gets 26 paychecks, not 24",
+  "hook": "Max gets paid every two weeks. That's not twice a month. Most years, two months bring a third paycheck.",
+  "send": "Send this to the friend who just got their first job.",
+  "ask": "Do you get paid every two weeks or twice a month? 👇",
+  "caption": [
+   "Every two weeks = usually 26 paychecks a year. Twice a month = 24.",
+   "52 weeks ÷ 2 = 26. So most years, two months have three paydays (some years have 27 paydays).",
+   "Example: $1,000 per paycheck. Budget as if it's $2,000 a month, and the year adds about two more $1,000 paychecks.",
+   "The move some people use: budget on two paychecks a month, and decide ahead where the third one goes.",
+   "",
+   "Example numbers. Your paycheck and pay schedule are set by your job. Not advice for your situation."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "clock",
+    "label": "Paid *every two weeks*",
+    "num": "26 a year",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "tax",
+    "label": "52 weeks ÷ 2",
+    "num": "26",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "cash",
+    "label": "Budgets on 2 a month",
+    "num": "$24,000",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Two *extra* paychecks",
+    "num": "+$2,000",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "stock",
+    "label": "The move: *decide first*",
+    "num": "Paycheck #3",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their first three-paycheck month.",
+    "who": [
+     "New job friend",
+     "Roommate",
+     "Cousin"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max gets paid every two weeks. That's not twice a month. Most years, two months bring a third paycheck.",
+    "cap": "Every two weeks isn't twice a month. *Most years: two third-paycheck months.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "A year has fifty-two weeks. Paid every two weeks, that's usually twenty-six paychecks, not twenty-four.",
+    "cap": "52 weeks ÷ 2 = *26 paychecks,* not 24.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "So most years, two months have three paydays instead of two.",
+    "cap": "Most years, *two months have three paydays.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Say each paycheck is a thousand dollars. Max budgets on two a month, twenty-four thousand a year.",
+    "cap": "$1,000 a paycheck. Budget on 2 a month: *$24,000.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "But he really gets twenty-six thousand. Two extra paychecks, two thousand dollars.",
+    "cap": "He really gets *$26,000.* Two extra: *$2,000.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "Without a plan, those paychecks can just disappear into normal spending.",
+    "cap": "No plan? *They can just disappear.*",
+    "scene": "d",
+    "add": [
+     {
+      "pose": "shrug",
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "The move some people use: budget on two paychecks a month, and decide ahead where the third one goes.",
+    "cap": "The move: budget on two. *Decide where the third goes.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who just got their first job.",
+    "cap": "*Send this* to the friend with a new job.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "52 // 2 == 26",
+   "2 * 12 == 24",
+   "26 * 1000 == 26000",
+   "24 * 1000 == 24000",
+   "26000 - 24000 == 2000",
+   "26 - 24 == 2"
+  ],
+  "facts": [
+   {
+    "claim": "A biweekly payroll period means 26 pay periods a year (IRS withholding tables list biweekly as 26 periods).",
+    "source": "https://www.irs.gov/publications/p15t"
+   },
+   {
+    "claim": "Twice-a-month (semimonthly) pay means 24 pay periods a year.",
+    "source": "https://www.irs.gov/publications/p15t"
+   },
+   {
+    "claim": "Derived arithmetic: 26 biweekly paydays over 12 months means every month has at least 2 and, in a 26-payday year, two months have 3 (26 = 12 x 2 + 2); some years have 27 biweekly paydays.",
+    "source": "https://www.irs.gov/publications/p15t"
+   },
+   {
+    "claim": "Making a budget and planning where money goes ahead of time is a common money-management step the CFPB describes.",
+    "source": "https://www.consumerfinance.gov/archive/blog/budgeting-how-to-create-a-budget-and-stick-with-it/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-05",
+   "notes": "'Twice a year' -> 'Most years, two months' (27-payday years); 'can just disappear'; dead CFPB budgeting URL replaced."
+  }
+ },
+ {
+  "id": "scam-07",
+  "format": "scam",
+  "series": "SPOT THE SCAM #7",
+  "for": "anyone selling stuff online",
+  "title": "The 'just send me the code' text",
+  "hook": "A buyer asks you to read back a six-digit code. It's a scam.",
+  "send": "Send this to the friend selling stuff online.",
+  "ask": "Has anyone asked you for a code? 👇",
+  "caption": [
+   "🚩 A stranger says they're 'sending you a code' to check you're real",
+   "🚩 They ask you to read the code back to them",
+   "🚩 They rush you: 'quick, before it expires'",
+   "",
+   "The FTC says: never share a verification code with anyone you didn't contact first.",
+   "That code can let a scammer get into your account, or set up an account in your name.",
+   "Already shared it? Change that account's password, turn on two-step login, and report it at ReportFraud.ftc.gov."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 017-2290",
+    "initials": "?",
+    "meta": "Text Message · Today 4:41 PM",
+    "time": "4:43"
+   },
+   "b": {
+    "type": "title",
+    "text": "A code is a *key.* Never *read it back.*",
+    "sub": "Nobody who contacts you needs your code."
+   },
+   "c": {
+    "type": "steps",
+    "title": "If you already shared it"
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their next sale.",
+    "who": [
+     "Seller friend",
+     "Little brother",
+     "Dad"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A buyer asks you to read back a six-digit code. It's a scam.",
+    "cap": "A buyer wants *a six-digit code?* *It's a scam.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "Hi! Is the bike still for sale? I can pick it up today 🙂",
+      "at": 0,
+      "dur": 0.35
+     },
+     {
+      "msg": "I just need to make sure you're real. I'm sending you a code, read it back to me",
+      "flags": [
+       "sending you a code",
+       "read it back"
+      ],
+      "at": 0.45
+     },
+     {
+      "msg": "Quick please, it expires in 5 minutes",
+      "flags": [
+       "expires in 5 minutes"
+      ],
+      "at": 0.85
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: a stranger is sending you a code to prove you're real.",
+    "cap": "Red flag 1: *a code to prove you're real.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 1,
+      "which": 0,
+      "on": "code"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: they want you to read it back. That code is a key. It can let them into your account, or open one in your name.",
+    "cap": "Red flag 2: *read it back.* That code is a key.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 1,
+      "which": 1,
+      "on": "back"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: they rush you, so you don't stop and think.",
+    "cap": "Red flag 3: *they rush you.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 2,
+      "which": 0,
+      "on": "rush"
+     }
+    ]
+   },
+   {
+    "say": "The F T C says never share a verification code with someone who contacts you.",
+    "cap": "*Never share a code* with someone who contacts you.",
+    "scene": "b",
+    "add": [
+     {
+      "stamp": "SCAM",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Already shared it? Change that account's password, turn on two-step login, and report it to the F T C.",
+    "cap": "Shared it? *Change the password.* Report it.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Change that account's password",
+      "at": 0.05
+     },
+     {
+      "step": "Turn on two-step login",
+      "at": 0.4
+     },
+     {
+      "step": "Report: ReportFraud.ftc.gov",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend selling stuff online.",
+    "cap": "*Send this* to the friend selling stuff online.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 4,
+  "checks": [
+   "5 > 0"
+  ],
+  "facts": [
+   {
+    "claim": "The FTC says never share a verification code with anyone you didn't contact first; scammers can use it to get into your accounts or open accounts in your name.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2021/10/google-voice-scam-how-verification-code-scam-works-how-avoid-it"
+   },
+   {
+    "claim": "Scammers target people selling items online, including asking for codes 'to verify you're real'.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam"
+   },
+   {
+    "claim": "Scammers pressure people to act immediately.",
+    "source": "https://consumer.ftc.gov/articles/how-avoid-scam"
+   },
+   {
+    "claim": "If a scammer may have access to an account, change the password and use two-factor (multi-factor) authentication; report scams at ReportFraud.ftc.gov.",
+    "source": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-05",
+   "notes": "Dead FTC alert replaced (Google Voice code scam alert, selling-online alert); 'Nobody who contacts you needs your code'."
+  }
+ },
+ {
+  "id": "sendto-07",
+  "format": "sendto",
+  "series": "SEND THIS TO… #7",
+  "for": "anyone who uses debit for everything",
+  "title": "Stolen card: debit vs credit",
+  "hook": "If their debit card is stolen, it can cost a lot more than a credit card.",
+  "send": "Send this to the friend who uses debit for everything.",
+  "ask": "Debit or credit: which one do you use more? 👇",
+  "caption": [
+   "Credit card stolen: by federal law, the most you owe for charges you didn't make is $50 (and $0 if only the card number was stolen).",
+   "Debit card stolen (federal law): report within 2 business days and the most you lose is $50. After that, up to $500.",
+   "Wait more than 60 days after your statement shows the charges, and you could lose more, even everything taken after that.",
+   "With debit, it's your own checking money that can be gone while the bank looks into it.",
+   "Many banks and card networks promise more than the law requires; check your card's terms.",
+   "Either way: report a lost card right away, and check your statements every month.",
+   "",
+   "General info from the FTC and CFPB. Not advice for your situation."
+  ],
+  "scenes": {
+   "a": {
+    "type": "title",
+    "text": "A stolen *debit card* can cost *more.*",
+    "sub": "Federal law protects credit and debit differently."
+   },
+   "b": {
+    "type": "compare",
+    "left": {
+     "title": "Credit card"
+    },
+    "right": {
+     "title": "Debit card"
+    }
+   },
+   "c": {
+    "type": "steps",
+    "title": "Either card"
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their card goes missing.",
+    "who": [
+     "Debit friend",
+     "Little sister",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Send this to the friend who uses debit for everything. A stolen debit card can cost a lot more than a credit card.",
+    "cap": "A stolen *debit card* can cost *a lot more.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Credit card: by federal law, the most they owe for charges they didn't make is fifty dollars.",
+    "cap": "Credit card: *$50 max,* by law.",
+    "scene": "b",
+    "add": [
+     {
+      "left": [
+       "Most you owe",
+       "$50"
+      ],
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Debit card: report it within two business days, and it's fifty dollars too. After that, up to five hundred dollars.",
+    "cap": "Debit: *$50* if reported in 2 business days. Then *up to $500.*",
+    "scene": "b",
+    "add": [
+     {
+      "right": [
+       "Within 2 business days",
+       "$50"
+      ],
+      "at": 0.15
+     },
+     {
+      "right": [
+       "After that",
+       "Up to $500"
+      ],
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "And if they don't report it within sixty days after the statement shows the charges, they could lose more.",
+    "cap": "Not reported within *60 days* of the statement? *Could be more.*",
+    "scene": "b",
+    "add": [
+     {
+      "right": [
+       "60+ days",
+       "more"
+      ],
+      "at": 0.2
+     },
+     {
+      "win": "left",
+      "tag": "MORE PROTECTED",
+      "lose": "YOUR OWN CASH",
+      "at": 0.8
+     }
+    ]
+   },
+   {
+    "say": "With debit, it's their own checking money that can be gone while the bank looks into it.",
+    "cap": "With debit, *their own money* can be gone while the bank checks.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Many banks promise more than the law, so check the terms. And report a lost card right away.",
+    "cap": "Report it *right away.* Check *every statement.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Report a lost card right away",
+      "at": 0.4
+     },
+     {
+      "step": "Check every statement",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "Send this to them before their card goes missing.",
+    "cap": "*Send this* to them before their card goes missing.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "500 > 50",
+   "60 > 2"
+  ],
+  "facts": [
+   {
+    "claim": "Under the Fair Credit Billing Act / Truth in Lending Act, your liability for unauthorized use of a credit card is limited to $50; if only the card number (not the card) is stolen, you have no liability for unauthorized use.",
+    "source": "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards"
+   },
+   {
+    "claim": "Under the Electronic Fund Transfer Act, if you report a lost or stolen debit/ATM card within 2 business days after learning of it, your maximum loss is $50; after 2 business days but within 60 days after your statement is sent, up to $500; if you don't report unauthorized transfers within 60 days after the statement, you could lose all money taken after the 60 days.",
+    "source": "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards"
+   },
+   {
+    "claim": "With an unauthorized debit card transaction, money is taken from your account; the bank generally has 10 business days to investigate (or up to 45 days with a provisional credit).",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-my-money-back-after-i-discover-an-unauthorized-transaction-or-money-missing-from-my-bank-account-en-1017/"
+   },
+   {
+    "claim": "Many card issuers and payment networks have zero-liability policies that go beyond the federal limits; terms and conditions vary.",
+    "source": "https://www.fdic.gov/consumers/consumer/news/october2018.html"
+   },
+   {
+    "claim": "Card network zero-liability policies for credit and debit cards come with conditions.",
+    "source": "https://www.philadelphiafed.org/-/media/frbp/assets/consumer-finance/discussion-papers/ConsumerProtectionPaper_CreditandDebitCard.pdf"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-05",
+   "notes": "Labels 'Within 2 business days', 'Up to $500'; 'can be gone'; zero-liability sourced to FDIC and Philadelphia Fed."
+  }
  }
 ]
