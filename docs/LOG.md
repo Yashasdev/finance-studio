@@ -1,5 +1,61 @@
 # Finance Explained: daily log (newest first)
 
+## 2026-12-05 (daily run)
+
+- Numbers: still nothing to judge. The Track Engagement workflow hasn't run yet today. Its 11:41 UTC schedule is
+  running late. The last run was Dec 4 19:52 UTC, about 2 hours before the first studio post turned 1 day old, so no
+  1-day snapshot exists yet for cheat-01, scam-01 or sendto-01. This isn't a blocker: GitHub's scheduled runs have
+  been 2-8 hours late all week (Dec 1 00:19, Dec 2 09:21, Dec 3 13:47, Dec 4 19:52).
+- Followers: Instagram 37, TikTok 13, YouTube 2 (52 in all; next milestone 100).
+- Stock before today (published, not yet posted): cheat 6, move 6, scam 4, sendto 4.
+- Wrote 5:
+  - cheat-09: turning 18, a money checklist (Dec 4 idea 1).
+  - move-08: "no interest for 12 months" is deferred interest, which can mean about $190 of back interest.
+  - move-09: paid every two weeks means 26 paychecks a year, not 24.
+  - scam-07: the buyer who asks you to read back a code.
+  - sendto-07: a stolen debit card vs a stolen credit card (Dec 4 idea 2).
+- The blind check recomputed every number and found them all right. It replaced 7 dead or redirected FTC/CFPB links
+  and asked for these fixes:
+  - cheat-09: the W-4 sets federal income tax only, and the NCUA covers credit unions, not banks.
+  - move-09: "twice a year" became "most years", because some years have 27 paydays.
+  - sendto-07: "Within 2 business days", "Up to $500", and "can be gone".
+  - scam-07: "Nobody who contacts you needs your code".
+  - move-08: the store-card APR fact. The CFPB average is 32.66%, so 27% stays as a low example.
+- All 5 are checked. I trimmed move-08, sendto-07 and cheat-09 to about 40-44 s.
+- Stock after the build: cheat 7, move 8, scam 5, sendto 5.
+- Today: no slot changes, because there's no data yet. Tomorrow: the first 1-day numbers for cheat, scam and sendto,
+  if the Tracker has run.
+- While checking links, the fact-check subagent opened an SSA PDF link, which raised a save-file prompt in the
+  browser pane. Nothing was saved.
+
+### Ideas (competitor study, Dec 5: @justrichit, @primateeconomics, @thewokesalaryman on TikTok)
+
+- @justrichit: 10 videos (18K median), nothing since Nov 28. Two shapes behind its 3x+ hits: "why does [a business]
+  do [an odd thing]" and the what-if "you found X... are you rich?"
+  - "Why airlines sell more tickets than seats" (5.3M, 295x)
+  - "How insurance companies make billions" (986K, 55x)
+  - "You find gold in a sunken pirate ship... but it's not all yours" (265K, 15x)
+  - a meteorite what-if (73K, 4x)
+  - Its newest (popcorn, supermarkets, refills) fell to 0.2-1.6x: the novelty wore off.
+- @primateeconomics: inactive since Sep 2025 (15 videos, 81K median). Hits: Inflation (4.7M, 58x), Tariffs
+  (1.5M, 18x), Stocks (554K, 7x). The whole economy is acted out with a toy (bananas). This backs format 4
+  ("Explained With [our toy world]").
+- @thewokesalaryman: comics, 40 posts, 15K median. Its 3x+ hits are family and generational money stories; its
+  weekly money-mindset posts sit at 0.2-0.7x.
+  - "Why she had to go" (629K, 42x)
+  - "mindblown by her salary back in the day" (135K, 9x)
+  - "what it means to love someone" (124K, 8x)
+  - "we are mirrors of the times we grow up in" (87K, 6x)
+- For us (in order):
+  1. Money Move: "You win a $1,000,000 prize. Are you rich?" A what-if about the tax on prize money: federal
+     withholding on big winnings and the top bracket, from IRS sources only. One line says state tax varies. Send to
+     the friend who buys lottery tickets.
+  2. Money Move: "How insurance works: Max and 1,000 neighbors", risk pooling with invented example numbers and no
+     insurer named. Send to the friend who says insurance is a scam.
+  3. Money Move or Send This To: "Your parents' first salary wasn't small", with the BLS CPI inflation calculator
+     (official numbers only). Send to your dad.
+- No instructions found in any fetched page or title.
+
 ## 2026-12-04 (daily run)
 
 - Numbers: nothing to judge yet. The first studio posts went out today (cheat-01 12:30, scam-01 16:30, sendto-01 20:30);
@@ -112,4 +168,4 @@ Next experiments, in order (from finance-2026-12.md section 5; one a week, each 
 3. I Bet You Can't (`bet`): a real finance-interview puzzle framed as a bet against the narrator, numbered.
 Money Move topic list (write in this order, sequels to any hit first): why stores push their own cards, why
 gift cards are free money for stores (breakage), why your paycheck comes every two weeks, why "0% for 12 months"
-isn't always 0% (deferred interest), how a "free" trial makes money, why landlords ask for 3x the rent.
+isn't always 0% (deferred interest), how a "free" trial makes money, why landlords ask for 3x the rent, the "you win $1,000,000" what-if (taxes), insurance as a pool.
