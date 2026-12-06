@@ -140,7 +140,7 @@
   .bar .col { position: absolute; bottom: 0; left: 0; right: 0; border-radius: 18px 18px 6px 6px; height: 0;
               background: linear-gradient(90deg, #8cc824, var(--lime) 40%, #c3f063 60%, #8cc824); box-shadow: 0 20px 40px rgba(60,90,0,.25); }
   .bar.gray .col { background: linear-gradient(90deg, #9a968f, #c4c0b8 40%, #d7d3cb 60%, #9a968f); box-shadow: 0 20px 40px rgba(0,0,0,.15); }
-  .bar .val { position: absolute; left: -60px; right: -60px; text-align: center; font-family: Mono; font-weight: 800; font-size: 56px; white-space: nowrap; }
+  .bar .val { position: absolute; left: -60px; right: -60px; text-align: center; font-family: Mono; font-weight: 800; font-size: 52px; white-space: nowrap; }
   .bar .lab { position: absolute; left: -40px; right: -40px; bottom: -120px; text-align: center; font-weight: 700; font-size: 32px; line-height: 1.2; }
 
   /* steps / checklist */
@@ -162,6 +162,25 @@
   .cmp.lose { box-shadow: 0 0 0 8px var(--red), 0 24px 50px rgba(40,30,20,.2); }
   .cmp .tag { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); padding: 8px 22px; border-radius: 30px; font-weight: 900;
               font-size: 28px; letter-spacing: 2px; white-space: nowrap; opacity: 0; }
+
+  /* split (Roommate Math): a cream card, a serif headline ending in a colored verdict, two people under a house or table
+     outline with price tags; elements {who, num, sub?, red?, ok?} re-tag a person, {head} swaps the headline */
+  .split { position: absolute; left: 20px; right: 20px; top: 60px; height: 860px; background: #f6efe0; border-radius: 30px; padding: 46px 44px 0;
+           box-sizing: border-box; box-shadow: 0 30px 60px rgba(40,30,20,.2); }
+  .split h1 { margin: 0; font-family: Serif; font-weight: normal; font-size: 74px; line-height: 1.08; min-height: 240px; }
+  .split h1 em { font-style: normal; color: var(--red); }
+  .split h1 b { font-weight: normal; color: #2a62c9; }
+  .split .room { position: absolute; left: 44px; right: 44px; top: 290px; height: 500px; }
+  .split .room svg.out { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .split .pp { position: absolute; top: 80px; width: 300px; text-align: center; }
+  .split .pp svg { width: 130px; height: 190px; display: block; margin: 0 auto; }
+  .split .pp .nm { font-weight: 800; font-size: 32px; margin-top: 6px; }
+  .split .pp .sb { font-size: 26px; color: var(--muted); height: 32px; }
+  .split .tg { display: inline-block; margin-top: 10px; background: #fff; border: 5px solid var(--ink); border-radius: 14px; padding: 6px 22px;
+               font-family: Mono; font-weight: 800; font-size: 52px; white-space: nowrap; }
+  .split .tg.red { border-color: var(--red); color: var(--red); }
+  .split .tg.ok { border-color: var(--lime-d); background: var(--lime); }
+  .split .fine { position: absolute; left: 44px; right: 44px; bottom: 20px; font-size: 24px; color: var(--muted); text-align: center; }
 
   /* send card (the ending) */
   .send { position: absolute; left: 30px; right: 30px; top: 200px; background: var(--paper); border-radius: 34px; padding: 50px 46px;
@@ -359,6 +378,29 @@ B.compare = (c, els) => {
         const t2 = Lo.querySelector('.tag'); t2.textContent = e.lose || ''; t2.style.background = 'var(--red)'; t2.style.color = '#fff'; t2.style.opacity = p > 0 && e.lose ? 1 : 0; }; }
   }
   el.reset = () => [L, R].forEach((d) => { d.classList.remove('win', 'lose'); d.querySelector('.tag').style.opacity = 0; });
+  return el;
+};
+B.split = (c, els) => {
+  const fig = (k) => `<svg viewBox="0 0 130 190"><circle cx="65" cy="48" r="40" fill="#efc9a0" stroke="#15171c" stroke-width="6"/>
+    <rect x="17" y="98" width="96" height="88" rx="40" fill="${k ? '#93c5fd' : '#a6e22e'}" stroke="#15171c" stroke-width="6"/>
+    <circle cx="52" cy="46" r="5" fill="#15171c"/><circle cx="78" cy="46" r="5" fill="#15171c"/></svg>`;
+  const out = c.frame === 'table'
+    ? `<svg class="out" viewBox="0 0 712 440" preserveAspectRatio="none"><rect x="16" y="214" width="680" height="24" rx="10" fill="#d8c8a8" stroke="#15171c" stroke-width="5"/></svg>`
+    : `<svg class="out" viewBox="0 0 712 440" preserveAspectRatio="none"><path d="M30 100 L356 6 L682 100 M70 88 L70 432 L642 432 L642 88" fill="none" stroke="#15171c" stroke-width="6" stroke-linejoin="round"/></svg>`;
+  const ppl = (c.people || []).slice(0, 2).map((q, k) => `<div class="pp" style="left:${k ? 380 : 32}px">${fig(k)}<div class="nm">${esc(q.name)}</div>
+    <div class="sb">${esc(q.sub || '')}</div><div class="tg">${esc(q.num || '')}</div></div>`).join('');
+  const el = $(`<div class="scene"><div class="split" data-safe="box"><h1>${rich(c.head || '')}</h1><div class="room">${out}${ppl}</div>
+    <div class="fine">${esc(c.fine || 'Example numbers. Not advice.')}</div></div></div>`);
+  const h1 = el.querySelector('h1'), pps = [...el.querySelectorAll('.pp')];
+  for (const e of els) {
+    if (e.who !== undefined) { const d = pps[e.who]; if (!d) continue; const tg = d.querySelector('.tg'), sb = d.querySelector('.sb');
+      e.draw = (p) => { if (p <= 0) return; tg.textContent = e.num ?? tg.textContent; if (e.sub !== undefined) sb.textContent = e.sub;
+        tg.classList.toggle('red', !!e.red); tg.classList.toggle('ok', !!e.ok); tg.style.transform = `scale(${back(p * 2.5)})`; }; }
+    if (e.head) e.draw = (p) => { if (p > 0) h1.innerHTML = rich(e.head); };
+  }
+  el.reset = () => { h1.innerHTML = rich(c.head || '');
+    pps.forEach((d, k) => { const q = c.people[k], tg = d.querySelector('.tg'); tg.textContent = q.num || ''; d.querySelector('.sb').textContent = q.sub || '';
+      tg.classList.toggle('red', !!q.red); tg.classList.toggle('ok', !!q.ok); tg.style.transform = 'none'; }); };
   return el;
 };
 B.send = (c) => {

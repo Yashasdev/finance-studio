@@ -5579,5 +5579,878 @@
    "date": "2026-12-06",
    "notes": "3 dead CFPB links -> Reg E 1005.20; fee limit scoped to idle fees; 'anyone... every time' -> 'tells you to pay a bill, fine or fee'."
   }
+ },
+ {
+  "id": "split-01",
+  "format": "split",
+  "series": "ROOMMATE MATH #1",
+  "speed": 0.92,
+  "for": "anyone with a roommate",
+  "title": "Bigger room, same rent?",
+  "hook": "Your room is twice as big. You both pay $900.",
+  "send": "Send this to your roommate before you sign the lease.",
+  "ask": "Big room or small room: which one are you? 👇",
+  "caption": [
+   "Rent: $1,800 for two rooms, one twice the size of the other.",
+   "One way some roommates split it: half evenly for shared space ($450 each), half by bedroom size ($600 and $300).",
+   "Big room: $1,050. Small room: $750. Same $1,800 total.",
+   "Your split is between you. On a shared lease, each signer may still owe the landlord the full rent.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Twice the room. Same rent? *Is that fair?*",
+    "people": [
+     {
+      "name": "You",
+      "sub": "big room",
+      "num": "$900"
+     },
+     {
+      "name": "Roommate",
+      "sub": "small room",
+      "num": "$900",
+      "red": true
+     }
+    ]
+   },
+   "b": {
+    "type": "steps",
+    "title": "One way to split *$1,800*"
+   },
+   "c": {
+    "type": "split",
+    "frame": "house",
+    "head": "Twice the room. **One way to split it.**",
+    "people": [
+     {
+      "name": "You",
+      "sub": "big room",
+      "num": "$1,050",
+      "ok": true
+     },
+     {
+      "name": "Roommate",
+      "sub": "small room",
+      "num": "$750",
+      "ok": true
+     }
+    ]
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you sign the lease.",
+    "who": [
+     "Roommate",
+     "Best friend",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your room is twice as big as your roommate's. You both pay nine hundred dollars.",
+    "cap": "Twice the room. *Same $900 rent.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Rent is eighteen hundred. Here's one way some roommates split it.",
+    "cap": "Rent: *$1,800.* One way to split it:",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Split half the rent evenly, for the kitchen, bathroom and living room. That's four fifty each.",
+    "cap": "Half evenly, for shared space: *$450 each.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "Shared space: *$450* each",
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "Split the other half by bedroom size. Twice the room, twice the share: six hundred and three hundred.",
+    "cap": "Other half by room size: *$600 and $300.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "Bedrooms by size: *$600* and *$300*",
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "So the big room pays ten fifty, and the small room pays seven fifty.",
+    "cap": "Big room: *$1,050.* Small room: *$750.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Same eighteen hundred total. More room, bigger share.",
+    "cap": "Same *$1,800.* More room, *bigger share.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to your roommate before you sign the lease.",
+    "cap": "*Send this* to your roommate before you sign.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1800 / 2 == 900",
+   "900 / 2 == 450",
+   "900 * 2 / 3 == 600",
+   "900 / 3 == 300",
+   "450 + 600 == 1050",
+   "450 + 300 == 750",
+   "1050 + 750 == 1800"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and the split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "On a shared lease, each co-signer is usually responsible for the full rent, whatever roommates agree between themselves.",
+    "source": "https://www.nolo.com/legal-encyclopedia/legal-liabilities-risks-of-sharing-apartment-house-with-roommates.html"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "Math and every on-screen tag recomputed (right). Softened 'Not fair'/'Fair' verdicts to options; lease-liability caption line (Nolo); split-02 '$120 food bill'; split-06 'many groups'; split-04 wear-and-tear line."
+  }
+ },
+ {
+  "id": "split-02",
+  "format": "split",
+  "series": "ROOMMATE MATH #2",
+  "speed": 0.92,
+  "for": "anyone who splits the bill",
+  "title": "The salad friend is paying for part of your meal",
+  "hook": "Four friends, a $120 food bill. One of them only got a $15 salad.",
+  "send": "Send this to the friend who always says 'let's just split it evenly'.",
+  "ask": "Even split or pay for what you ordered? 👇",
+  "caption": [
+   "Example: a $120 food bill. One $15 salad, three $35 meals.",
+   "Split evenly: $30 each. The salad friend pays $15 more than their food; the other three each pay $5 less.",
+   "Or pay what you ordered: $15 and $35. Split tax and tip the same way.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "One salad. Split evenly? *Think again.*",
+    "people": [
+     {
+      "name": "Salad friend",
+      "sub": "ordered $15",
+      "num": "$30",
+      "red": true
+     },
+     {
+      "name": "Everyone else",
+      "sub": "ordered $35 each",
+      "num": "$30 each"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next group dinner.",
+    "who": [
+     "Group chat",
+     "Best friend",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Four friends, a hundred twenty dollar food bill. One of them only got a fifteen dollar salad.",
+    "cap": "Four friends. *$120 food bill.* One got a *$15 salad.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split evenly, everyone pays thirty. The salad friend pays fifteen dollars more than their food.",
+    "cap": "Even split: *$30 each.* Salad friend pays *$15 extra.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "The other three ordered thirty-five each, so they each pay five dollars less than their food.",
+    "cap": "The other three ordered $35. *They each pay $5 less.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Another way: everyone pays for what they ordered. Fifteen, and thirty-five each.",
+    "cap": "Or: *pay what you ordered.* $15 and $35.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Pay what you ordered. **Another option.**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$15",
+      "ok": true,
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$35 each",
+      "ok": true,
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Then split the tax and tip the same way, by each person's share of the bill.",
+    "cap": "Tax and tip? *Split by share too.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who always says, let's just split it evenly.",
+    "cap": "*Send this* to the 'let's just split it' friend.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "15 + 35 * 3 == 120",
+   "120 / 4 == 30",
+   "30 - 15 == 15",
+   "35 - 30 == 5"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and the split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "Math and every on-screen tag recomputed (right). Softened 'Not fair'/'Fair' verdicts to options; lease-liability caption line (Nolo); split-02 '$120 food bill'; split-06 'many groups'; split-04 wear-and-tear line."
+  }
+ },
+ {
+  "id": "split-03",
+  "format": "split",
+  "series": "ROOMMATE MATH #3",
+  "speed": 0.92,
+  "for": "anyone moving in with a partner",
+  "title": "50/50 rent, different paychecks",
+  "hook": "You earn $4,000 a month. Your partner earns $2,000. You split rent 50/50.",
+  "send": "Send this to your partner before you move in.",
+  "ask": "50/50 or by income? 👇",
+  "caption": [
+   "Example: $1,800 rent. You earn $4,000 a month, your partner $2,000.",
+   "50/50: $900 each, 22.5% of your pay and 45% of theirs.",
+   "By income: you earn 2/3 of the total, so you pay 2/3: $1,200 and $600, 30% of pay each.",
+   "Neither is the rule. It's a choice couples make together.",
+   "Your split is between you. On a shared lease, each signer may still owe the landlord the full rent.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "50/50 rent. *Different paychecks.*",
+    "people": [
+     {
+      "name": "You",
+      "sub": "earn $4,000",
+      "num": "$900"
+     },
+     {
+      "name": "Partner",
+      "sub": "earns $2,000",
+      "num": "$900"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you move in.",
+    "who": [
+     "Partner",
+     "Roommate",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You earn four thousand a month. Your partner earns two thousand. You split rent fifty fifty.",
+    "cap": "You: *$4,000.* Partner: *$2,000.* Rent: *50/50.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Rent is eighteen hundred, so nine hundred each. That's under a quarter of your pay, and almost half of theirs.",
+    "cap": "$900 each: *22.5%* of your pay, *45%* of theirs.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "sub": "22.5% of pay",
+      "at": 0.5
+     },
+     {
+      "who": 1,
+      "sub": "45% of pay",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "Some couples split by income instead. You earn two thirds of the money, so you pay two thirds of the rent.",
+    "cap": "By income: *you earn 2/3, you pay 2/3.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "That's twelve hundred for you and six hundred for your partner. Thirty percent of pay, each.",
+    "cap": "*$1,200* and *$600.* *30% of pay* each.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Same share of pay. **30% each.**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$1,200",
+      "sub": "30% of pay",
+      "ok": true,
+      "at": 0.2
+     },
+     {
+      "who": 1,
+      "num": "$600",
+      "sub": "30% of pay",
+      "ok": true,
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Neither way is the rule. It's a choice couples make together.",
+    "cap": "Neither is the rule. *It's a choice you make together.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to your partner before you move in.",
+    "cap": "*Send this* to your partner before you move in.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "4000 + 2000 == 6000",
+   "1800 / 2 == 900",
+   "900 / 4000 == 0.225",
+   "900 / 2000 == 0.45",
+   "1800 * 4000 / 6000 == 1200",
+   "1800 * 2000 / 6000 == 600",
+   "1200 / 4000 == 0.3",
+   "600 / 2000 == 0.3"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and the split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "On a shared lease, each co-signer is usually responsible for the full rent, whatever roommates agree between themselves.",
+    "source": "https://www.nolo.com/legal-encyclopedia/legal-liabilities-risks-of-sharing-apartment-house-with-roommates.html"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "Math and every on-screen tag recomputed (right). Softened 'Not fair'/'Fair' verdicts to options; lease-liability caption line (Nolo); split-02 '$120 food bill'; split-06 'many groups'; split-04 wear-and-tear line."
+  }
+ },
+ {
+  "id": "split-04",
+  "format": "split",
+  "series": "ROOMMATE MATH #4",
+  "speed": 0.92,
+  "for": "anyone going on a road trip",
+  "title": "The driver paid for all the gas",
+  "hook": "Road trip. Three friends, 600 miles, and the driver paid for all the gas.",
+  "send": "Send this to the friend who always drives.",
+  "ask": "Driver or passenger: which one are you? 👇",
+  "caption": [
+   "Example: 600 miles, a car that gets 30 miles a gallon, gas at an example $3.50 a gallon.",
+   "600 ÷ 30 = 20 gallons. 20 × $3.50 = $70.",
+   "Split three ways: about $23.33 each, so each passenger owes the driver about $23.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "The driver paid all the gas. *Who owes what?*",
+    "people": [
+     {
+      "name": "Driver",
+      "sub": "paid all the gas",
+      "num": "$70",
+      "red": true
+     },
+     {
+      "name": "Passengers",
+      "sub": "2 friends",
+      "num": "$0 each"
+     }
+    ]
+   },
+   "b": {
+    "type": "steps",
+    "title": "The gas math"
+   },
+   "c": {
+    "type": "split",
+    "frame": "table",
+    "head": "Gas split three ways. **About $23 each.**",
+    "people": [
+     {
+      "name": "Driver",
+      "sub": "pays a share too",
+      "num": "$23.33",
+      "ok": true
+     },
+     {
+      "name": "Passengers",
+      "sub": "2 friends",
+      "num": "$23.33 each",
+      "ok": true
+     }
+    ]
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next road trip.",
+    "who": [
+     "Driver friend",
+     "Group chat",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Road trip. Three friends, six hundred miles, and the driver paid for all the gas.",
+    "cap": "3 friends. 600 miles. *The driver paid all the gas.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "The car gets thirty miles a gallon. Six hundred miles is twenty gallons.",
+    "cap": "30 miles a gallon: *20 gallons.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "600 miles ÷ 30 = *20 gallons*",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "At an example three fifty a gallon, that's seventy dollars of gas.",
+    "cap": "At an example $3.50 a gallon: *$70.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "20 × $3.50 = *$70*",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Split three ways, that's about twenty-three dollars each. So each passenger owes the driver about twenty-three.",
+    "cap": "$70 ÷ 3 = *about $23 each.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Some groups also chip in for wear and tear on the driver's car. That's up to you.",
+    "cap": "Wear and tear on the car? *That's up to your group.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who always drives.",
+    "cap": "*Send this* to the friend who always drives.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "600 / 30 == 20",
+   "round(20 * 3.5, 2) == 70",
+   "round(70 / 3, 2) == 23.33",
+   "round(70 / 3) == 23"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and the split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "Math and every on-screen tag recomputed (right). Softened 'Not fair'/'Fair' verdicts to options; lease-liability caption line (Nolo); split-02 '$120 food bill'; split-06 'many groups'; split-04 wear-and-tear line."
+  }
+ },
+ {
+  "id": "split-05",
+  "format": "split",
+  "series": "ROOMMATE MATH #5",
+  "speed": 0.92,
+  "for": "anyone getting a new roommate",
+  "title": "The roommate who moves in mid-month",
+  "hook": "Your new roommate moves in on the 16th. Who pays for the first half of the month?",
+  "send": "Send this to your roommate before the new one moves in.",
+  "ask": "Have you ever split a half month? 👇",
+  "caption": [
+   "Example: $1,500 rent for three people, $500 each, a 30-day month.",
+   "The new roommate lives there 15 of 30 days: half the month, $250.",
+   "The other two cover the rest: $1,250, or $625 each. That's prorating.",
+   "Next month it's $500 each again.",
+   "If someone moved out, check your lease. They may still owe part of it.",
+   "Your split is between you. On a shared lease, each signer may still owe the landlord the full rent.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Moves in on the 16th. *Who pays?*",
+    "people": [
+     {
+      "name": "You two",
+      "sub": "there all month",
+      "num": "?"
+     },
+     {
+      "name": "New roommate",
+      "sub": "from the 16th",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the new one moves in.",
+    "who": [
+     "Roommate",
+     "New roommate",
+     "Group chat"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your new roommate moves in on the sixteenth. Who pays for the first half of the month?",
+    "cap": "Moves in on the *16th.* Who pays the first half?",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Rent is fifteen hundred for three people. Usually, five hundred each.",
+    "cap": "Rent: *$1,500.* Usually *$500 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$500 each",
+      "at": 0.5
+     },
+     {
+      "who": 1,
+      "num": "$500",
+      "red": true,
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "In a thirty day month, they live there fifteen days. Half the month, so half the rent: two fifty.",
+    "cap": "15 of 30 days: *half the rent, $250.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$250",
+      "ok": true,
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "You and your other roommate cover the rest, twelve fifty. That's six twenty-five each.",
+    "cap": "You two cover *$1,250.* *$625 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$250",
+      "ok": true,
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$625 each",
+      "ok": true,
+      "at": 0.5
+     },
+     {
+      "head": "Pay for the days you're there. **That's prorating.**",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "That's called prorating: paying for the days you live there. Next month, it's five hundred each again.",
+    "cap": "That's *prorating.* Next month: *$500 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$250",
+      "ok": true,
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$625 each",
+      "ok": true,
+      "at": 0
+     },
+     {
+      "head": "Pay for the days you're there. **That's prorating.**",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Send this to your roommate before the new one moves in.",
+    "cap": "*Send this* to your roommate before move-in day.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1500 / 3 == 500",
+   "500 * 15 / 30 == 250",
+   "1500 - 250 == 1250",
+   "1250 / 2 == 625",
+   "625 * 2 + 250 == 1500"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and the split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "On a shared lease, each co-signer is usually responsible for the full rent, whatever roommates agree between themselves.",
+    "source": "https://www.nolo.com/legal-encyclopedia/legal-liabilities-risks-of-sharing-apartment-house-with-roommates.html"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "Math and every on-screen tag recomputed (right). Softened 'Not fair'/'Fair' verdicts to options; lease-liability caption line (Nolo); split-02 '$120 food bill'; split-06 'many groups'; split-04 wear-and-tear line."
+  }
+ },
+ {
+  "id": "split-06",
+  "format": "split",
+  "series": "ROOMMATE MATH #6",
+  "speed": 0.92,
+  "for": "anyone going to a birthday dinner",
+  "title": "Your real share of the birthday dinner",
+  "hook": "Five friends, a $150 birthday dinner. Everyone thinks their share is $30.",
+  "send": "Send this to the friend planning the next birthday dinner.",
+  "ask": "Does your group cover the birthday person? 👇",
+  "caption": [
+   "Example: a $150 bill, five friends, one of them is the birthday person.",
+   "Even split: $30 each. But if the group covers the birthday person, four people split $150: $37.50 each.",
+   "That's $7.50 more than most people plan for, plus tax and tip if they aren't in the bill yet.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Birthday dinner. *Your share might not be $30.*",
+    "people": [
+     {
+      "name": "Birthday friend",
+      "sub": "it's their day",
+      "num": "$30"
+     },
+     {
+      "name": "Everyone else",
+      "sub": "4 friends",
+      "num": "$30 each"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next birthday dinner.",
+    "who": [
+     "Party planner",
+     "Group chat",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Five friends, a hundred fifty dollar birthday dinner. Everyone thinks their share is thirty.",
+    "cap": "5 friends. *$150 bill.* Everyone thinks: *$30.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "But a lot of groups cover the birthday person.",
+    "cap": "But *many groups cover the birthday person.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "ok": true,
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "So four people split a hundred fifty. That's thirty-seven dollars and fifty cents each.",
+    "cap": "$150 ÷ 4 = *$37.50 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "ok": true,
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$37.50 each",
+      "red": true,
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Seven fifty more than you'd planned, if your group covers them. Plus tax and tip, if they're not in the bill yet.",
+    "cap": "*$7.50 more* than you planned. Plus tax and tip.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "ok": true,
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$37.50 each",
+      "red": true,
+      "at": 0
+     },
+     {
+      "head": "Covering the birthday? **$37.50 each.**",
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "Know your real share before you order.",
+    "cap": "Know *your real share* before you order.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "ok": true,
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$37.50 each",
+      "red": true,
+      "at": 0
+     },
+     {
+      "head": "Covering the birthday? **$37.50 each.**",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend planning the next birthday dinner.",
+    "cap": "*Send this* to whoever's planning the next one.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "150 / 5 == 30",
+   "150 / 4 == 37.5",
+   "37.5 - 30 == 7.5",
+   "37.5 * 4 == 150"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and the split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "Math and every on-screen tag recomputed (right). Softened 'Not fair'/'Fair' verdicts to options; lease-liability caption line (Nolo); split-02 '$120 food bill'; split-06 'many groups'; split-04 wear-and-tear line."
+  }
  }
 ]

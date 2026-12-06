@@ -48,3 +48,18 @@ def test_safe_area():
     except Error as e:  # no Chromium here
         pytest.skip(str(e))
     assert not {k: v for k, v in found.items() if v}, found
+
+
+def test_split_scenes_have_two_people_and_valid_targets():
+    """Roommate Math (format split, from Dec 6, 2026): every split scene shows exactly two people, and every
+    {who: i} element points at one of them."""
+    for i in I.load():
+        for sid, s in i["scenes"].items():
+            if s["type"] != "split":
+                continue
+            assert len(s.get("people", [])) == 2, (i["id"], sid)
+            assert s.get("frame", "house") in ("house", "table"), (i["id"], sid)
+        for k, b in enumerate(i["beats"]):
+            if i["scenes"][b["scene"]]["type"] == "split":
+                for e in b.get("add", []):
+                    assert e.get("who", 0) in (0, 1), (i["id"], k)

@@ -7,7 +7,7 @@ Each item:
   for         the audience banner, on screen from the first frame ("anyone with a phone")
   title, hook the caption's title and first question; send: the caption's first line (names a person)
   ask         the comment question in the caption; caption: extra caption lines (the written summary)
-  scenes      {id: {type, ...}} drawn by fs/stage.html (title, phone, sheet, receipt, big, bars, steps, compare, send)
+  scenes      {id: {type, ...}} drawn by fs/stage.html (title, phone, sheet, receipt, big, bars, steps, compare, send, story, split)
   beats       [{say, cap?, scene, add: [elements]}]: one spoken line each; cap is the on-screen text (*accent*)
   checks      Python expressions that must all be True: every number said or shown is computed here
   facts       the real-world claims, each with a source; a separate blind check confirms them before publishing
@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ITEMS = ROOT / "items.json"
-SCENES = {"title", "phone", "sheet", "receipt", "big", "bars", "steps", "compare", "send", "story"}
+SCENES = {"title", "phone", "sheet", "receipt", "big", "bars", "steps", "compare", "send", "story", "split"}
 BANNED = ["guaranteed", "risk-free", "risk free", "you will have", "get rich", "financial advice"]
 
 
