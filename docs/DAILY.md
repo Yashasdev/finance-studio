@@ -47,7 +47,7 @@ Local dry run of what a day will post (renders only, posts nothing):
 ## 3. Keep stock: 5+ days per active format
 
 - Stock = published videos (release `videos`, `gh release download videos -R Yashasdev/finance-studio -p index.json -O -`)
-  of that format whose `breakdown:id=<id>` fingerprint isn't in act-reels history. Slots (Dec 5): 12:30 cheat, 16:30/20:30 scam and sendto alternating (each about every other day), 18:30 move;
+  of that format whose `breakdown:id=<id>` fingerprint isn't in act-reels history. Slots (Dec 8): 12:30 cheat, 16:30 scam and sendto alternating (each every other day), 18:30 move, 20:30 split (Roommate Math);
   each active format posts up to once a day (see the money slots), so keep at least 5 ready, and write up to 10.
 - Write new items in `items.json` (append only; ids `<format>-NN` numbered in order; copy the shape of the
   existing ones). Rules for every item:

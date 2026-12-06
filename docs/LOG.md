@@ -6,8 +6,81 @@
 |---|---|---|---|
 | Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | after 10 posts / 14 days each |
 | The Money Move at 18:30 (new slot) | Dec 5 | the scam/sendto slots and the quiz baseline | after 10 posts / 14 days |
+| Roommate Math (`split`) at 20:30, daily | Dec 8 | what 20:30 posted Dec 4-7 (sendto/scam) and the sendto format | after 10 posts / 14 days (about Dec 21) |
 
 Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-06 (daily run, Sunday: weekly research + experiment)
+
+- Numbers: still too early to judge. The Tracker last ran Dec 5 19:28 UTC; today's hasn't run yet. What exists at
+  about 1 day:
+  - cheat-01: IG 124 views, 1 share on 104 reach; TikTok 166.
+  - scam-01 (22 h): IG 20, TikTok 118, YouTube 169.
+  - sendto-01 (18 h): IG 19, TikTok 122, YouTube 32.
+  - Watch-time warning: TikTok viewers stay only 2.8-4 s of about 35 s (IG cheat 7.2 s). The opening loses people.
+    Roommate Math (below) opens on two numbers by about 5 s with a slower voice; compare its watch time.
+- Followers: Instagram 38, TikTok 14, YouTube 2 (54 in all; next milestone 100).
+- act-reels Daily Reels failed at 01:44 UTC: `test_rerender_swaps_every_kind_and_leaves_past_posts` failed on all
+  brands. Tests run before the daily job, so nothing was posted twice. The 13:36 run passed and scheduled today's
+  posts. Not ours to fix; watch for a repeat.
+- Stock before today: cheat 6, move 7, scam 4, sendto 4. Scam and sendto had each been posting daily (both 16:30 and
+  20:30 rotate), not every other day as this playbook said.
+- Wrote 3 and got them blind-checked:
+  - move-10: a raise can't shrink your pay through tax brackets (2026 IRS brackets). Idea from @platyfinance's 8.6x
+    raise post.
+  - scam-08: the fake package-delivery text (holiday shipping).
+  - cheat-10: gift card rules (Reg E 1005.20, timely for the holidays).
+  - Fixes from the check:
+    - Dead CFPB and FTC links replaced.
+    - The fee limit now covers idle fees only.
+    - "Anyone... every time" became "tells you to pay a bill, fine or fee with a gift card".
+    - move-10's taxable-income source is now IRS Topic 551.
+- **Weekly research** (subagent, `~/virality-research/finance-weekly-2026-12-06.md`, 15 channels, 11 new). Top 3 lessons:
+  1. Two-person money splits (Roommate Math). A faceless account that started Nov 25: 14 split posts, 5.0K median
+     vs 2.2K for its other topics, shares 2.0-3.7%. The same story re-told opening on two numbers went from 4.4K to
+     51K.
+  2. "Find your row": a 6-8 s single-table cheat sheet with no voice. One account: 36K median at 8 s or less vs 1.1K
+     at 13-21 s. Views and saves; few shares.
+  3. "Same X. Same Y. Different Z.": an 11-13 s two-paths race with running totals. 27K median. Reach and comments,
+     about 0.05% shares, weak on YouTube.
+  - Runner-up: money news within 48 hours, but only when it changes the viewer's own money (Fed Dec 9, CPI Dec 10,
+    the student-loan autopay deadline Dec 31).
+  - Most of last week's accounts have stalled (@null.monolith, @justrichit, @wealthbywei); @nolledge is still growing.
+- **Experiment shipped (fully automated): Roommate Math (`split`)**, daily at 20:30 from Dec 8 (act-reels PR #121,
+  pytest 528 passed, merged). 16:30 keeps alternating scam/sendto.
+  - New `split` scene in `fs/stage.html`: a cream card, a serif headline with a colored verdict, two people under a
+    house or table outline, and price tags that change on cue. Voice speed 0.92 (slower).
+  - New test in `tests/test_items.py`.
+  - split-01 to 06: rent by room size, the salad friend, 50/50 vs by-income couple rent, road-trip gas, a mid-month
+    move-in (prorating), the birthday dinner.
+  - The blind check softened every "Not fair / Fair" verdict to "Is that fair? / One way to split it". It added a
+    lease line ("each signer may still owe the landlord the full rent", Nolo), "food bill", and "many groups cover
+    the birthday person".
+  - Comparison: what 20:30 posted Dec 4-7, plus the sendto format. Judge after 10 posts / 14 days. If one beats 3x,
+    two sequels the next day with priority.
+- Retired: nothing. No experiment has data yet.
+- Stock after the build: cheat 7, move 8, scam 5 and sendto 4 (now every other day: 8-10 days), split 6.
+
+### Ideas (competitor study, Dec 6: @quant1o1, @platyfinance, @wealthbywei on TikTok)
+
+- @quant1o1 (7.7K median, 1-2 posts a day, now taking paid partnerships):
+  - "Episode 49: add random numbers between 0 and 1 until the total passes 1" (85K, 11x).
+  - "two ants on an octagon" (32K, 4.2x).
+  - "1000 bottles, 1 poisoned" (166K, 21x, the I-bet framing).
+  - Still backs experiment idea 3 (I Bet You Can't), but quant puzzles get few shares.
+- @platyfinance (500 median; our-size account with a copied mascot):
+  - Hits: "say no when family asks for money" (7.9K, 16x) and "can a raise make your paycheck smaller" (4.3K, 8.6x).
+    The second became move-10.
+  - Its "how to X explained by platypus" titles sit at 0.6-1.9x.
+- @wealthbywei: slowed to about one post a week since Oct, with recent posts at 0.4x. Its hits were "salary vs
+  business" (683K, 16x) and "passing down a home" (1.2M). Its fade matches the research.
+- For us (in order):
+  1. Money Move: "Max's family asks him for money", saying no kindly with numbers (example budget only).
+  2. Cheat Sheet: the Fed's Dec 9 decision, what it changes for a savings APY and a card APR. Post within 24 hours,
+     only from the Fed statement.
+  3. Cheat Sheet, timely: the student-loan autopay discount (Dec 31) needs a primary ED source first; drop it if
+     there's none.
+- No instructions found in any fetched page or title.
 
 ## 2026-12-05 (daily run)
 
