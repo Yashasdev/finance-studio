@@ -5073,5 +5073,511 @@
    "date": "2026-12-05",
    "notes": "Labels 'Within 2 business days', 'Up to $500'; 'can be gone'; zero-liability sourced to FDIC and Philadelphia Fed."
   }
+ },
+ {
+  "id": "move-10",
+  "format": "move",
+  "series": "THE MONEY MOVE #10",
+  "for": "anyone getting a raise",
+  "title": "Why a raise can't shrink your pay through tax brackets",
+  "hook": "Max almost said no to a raise, so he wouldn't jump to a higher tax bracket. That's a myth.",
+  "send": "Send this to the friend who's scared of a higher tax bracket.",
+  "ask": "Did you think the whole paycheck got the higher rate? 👇",
+  "caption": [
+   "Tax brackets work like buckets: only the dollars above each line get the higher rate.",
+   "Example: $50,000 taxable income (income after deductions), single, 2026 federal brackets. The 22% bracket starts above $50,400.",
+   "A $2,000 raise: $400 is taxed at 12% ($48), $1,600 at 22% ($352). Federal income tax on the raise: $400.",
+   "The first $50,000 is taxed exactly like before. He keeps about $1,600 of the raise, before payroll and state taxes.",
+   "Separate issue: some benefits and credits phase out as income rises. Brackets alone don't shrink your pay.",
+   "",
+   "Example numbers from the IRS 2026 brackets. Not tax advice for your situation."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "tax",
+    "label": "Higher bracket = *less pay?*",
+    "num": "Myth",
+    "pose": "think",
+    "red": true,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "tax",
+    "label": "Brackets are *buckets*",
+    "num": "12% → 22%",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "cash",
+    "label": "Taxable income",
+    "num": "$50,000",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "cash",
+    "label": "Raise: *$400 at 12%, $1,600 at 22%*",
+    "num": "+$2,000",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Tax on the raise",
+    "num": "$400",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they turn down a raise.",
+    "who": [
+     "Coworker",
+     "Older sibling",
+     "Dad"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max almost said no to a raise, so he wouldn't jump to a higher tax bracket. That's a myth.",
+    "cap": "Say no to a raise to dodge a higher bracket? *That's a myth.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Tax brackets work like buckets. Only the dollars above each line get the higher rate.",
+    "cap": "Brackets are buckets. *Only the dollars above the line* get the higher rate.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Say Max's taxable income, after deductions, is fifty thousand dollars. In twenty twenty-six, the twenty-two percent bracket starts above fifty thousand four hundred.",
+    "cap": "Taxable income: *$50,000.* The 22% bracket starts above *$50,400.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "He gets a two thousand dollar raise. Four hundred is taxed at twelve percent, sixteen hundred at twenty-two.",
+    "cap": "Raise: *$2,000.* $400 at 12%, *$1,600 at 22%.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "Federal income tax on the raise: four hundred dollars. His first fifty thousand is taxed just like before.",
+    "cap": "Tax on the raise: *$400.* The first $50,000? *Same as before.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "He keeps about sixteen hundred, before payroll and state taxes.",
+    "cap": "He keeps about *$1,600* of it, before payroll and state taxes.",
+    "scene": "e",
+    "add": [
+     {
+      "pose": "cheer",
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "The move: a higher bracket only touches the new dollars.",
+    "cap": "The move: a higher bracket *only touches the new dollars.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who's scared of a higher tax bracket.",
+    "cap": "*Send this* to the friend scared of a higher bracket.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "50000 + 2000 == 52000",
+   "52000 - 50400 == 1600",
+   "50400 - 50000 == 400",
+   "round(400 * 0.12) == 48",
+   "round(1600 * 0.22) == 352",
+   "round(400 * 0.12 + 1600 * 0.22) == 400",
+   "2000 - 400 == 1600"
+  ],
+  "facts": [
+   {
+    "claim": "For tax year 2026, single filers: 10% up to $12,400; 12% over $12,400 to $50,400; 22% over $50,400 to $105,700 (IRS inflation adjustments for 2026).",
+    "source": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+   },
+   {
+    "claim": "The US federal income tax is progressive: each rate applies only to the income within its bracket, so moving into a higher bracket taxes only the dollars above that bracket's threshold at the higher rate.",
+    "source": "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"
+   },
+   {
+    "claim": "Taxable income is income minus deductions; the standard deduction reduces the amount of income on which you're taxed.",
+    "source": "https://www.irs.gov/taxtopics/tc551"
+   },
+   {
+    "claim": "Wages are also subject to Social Security and Medicare (payroll) taxes, and many states have income taxes, which is why the video says 'before payroll and state taxes'.",
+    "source": "https://www.irs.gov/taxtopics/tc751"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "PASS; numbers recomputed; taxable-income source -> IRS Topic 551."
+  }
+ },
+ {
+  "id": "scam-08",
+  "format": "scam",
+  "series": "SPOT THE SCAM #8",
+  "for": "anyone waiting on a package",
+  "title": "The 'we couldn't deliver your package' text",
+  "hook": "A text says your package couldn't be delivered. Don't tap the link.",
+  "send": "Send this to the friend who orders everything online.",
+  "ask": "Have you gotten this text this month? 👇",
+  "caption": [
+   "🚩 A text you didn't expect about a package, with a link",
+   "🚩 A tiny 'redelivery fee' that asks for your card number",
+   "🚩 A deadline: 'within 24 hours or it's returned'",
+   "",
+   "What the FTC says: don't click links in unexpected texts. Check the tracking number on the site or app you ordered from, typed in yourself.",
+   "Already entered your card? Call your card's bank using the number on the back of the card, and report it at ReportFraud.ftc.gov.",
+   "You can also forward scam texts to 7726 (SPAM)."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 019-6634",
+    "initials": "#",
+    "meta": "Text Message · Today 11:02 AM",
+    "time": "11:04"
+   },
+   "b": {
+    "type": "title",
+    "text": "Track it *yourself.* Never *through the text.*",
+    "sub": "Type in the site you ordered from."
+   },
+   "c": {
+    "type": "steps",
+    "title": "If you already paid"
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their next delivery.",
+    "who": [
+     "Online shopper",
+     "Mom",
+     "Grandpa"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A text says your package couldn't be delivered. Don't tap the link.",
+    "cap": "Package couldn't be delivered? *Don't tap the link.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "Your package could not be delivered due to an incomplete address. Pay a $1.99 redelivery fee within 24 hours or it will be returned: pkg-redeliver-4471.info/update",
+      "flags": [
+       "pkg-redeliver-4471.info/update",
+       "$1.99 redelivery fee",
+       "within 24 hours"
+      ],
+      "at": 0,
+      "dur": 0.4
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: the link. Check tracking yourself, on the site or app you ordered from.",
+    "cap": "Red flag 1: *the link.* Check tracking yourself.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 0,
+      "which": 0,
+      "on": "link"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: the tiny fee. The real target is your card number.",
+    "cap": "Red flag 2: *the tiny fee.* They want your card number.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 0,
+      "which": 1,
+      "on": "fee"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: the deadline, so you pay before you think.",
+    "cap": "Red flag 3: *the deadline.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 0,
+      "which": 2,
+      "on": "deadline"
+     }
+    ]
+   },
+   {
+    "say": "The F T C says don't click links in texts you didn't expect. Look it up yourself.",
+    "cap": "*Don't click.* Look it up yourself.",
+    "scene": "b",
+    "add": [
+     {
+      "stamp": "SCAM",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Already paid? Call your card's bank with the number on the back of your card, then report it to the F T C.",
+    "cap": "Already paid? *Call your bank.* Report it.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Call the number on the back of your card",
+      "at": 0.05
+     },
+     {
+      "step": "Report: ReportFraud.ftc.gov",
+      "at": 0.45
+     },
+     {
+      "step": "Forward the text to 7726",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who orders everything online.",
+    "cap": "*Send this* to the friend who orders everything online.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 4,
+  "checks": [
+   "1.99 < 2",
+   "24 == 24"
+  ],
+  "facts": [
+   {
+    "claim": "Scammers send texts claiming a package couldn't be delivered, with a link that asks for personal or payment information (often a small redelivery fee).",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2025/04/unexpected-text-scam"
+   },
+   {
+    "claim": "The FTC advises not clicking links in unexpected texts and checking tracking directly on the shipper's or seller's site or app you know is real.",
+    "source": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages"
+   },
+   {
+    "claim": "To check a delivery, go to the site where you bought the item and look up the delivery status there.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2023/12/fake-shipping-notification-emails-text-messages-what-you-need-know-holiday-season"
+   },
+   {
+    "claim": "Scammers create urgency with deadlines to pressure people to act before thinking.",
+    "source": "https://consumer.ftc.gov/articles/how-avoid-scam"
+   },
+   {
+    "claim": "If you paid a scammer with a credit or debit card, contact the company or bank that issued the card right away; report scams at ReportFraud.ftc.gov.",
+    "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   },
+   {
+    "claim": "You can forward spam texts to 7726 (SPAM).",
+    "source": "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "PASS; dead FTC alert replaced (2025/04 unexpected-text-scam), added FTC holiday shipping alert; 555 number and domain confirmed not real."
+  }
+ },
+ {
+  "id": "cheat-10",
+  "format": "cheat",
+  "series": "CHEAT SHEET #10",
+  "for": "anyone with a gift card",
+  "title": "Gift card rules, in one page",
+  "hook": "Got a gift card? Here are the rules most people never hear.",
+  "send": "Send this to the friend with a drawer full of old gift cards.",
+  "ask": "How many unused gift cards do you have? 👇",
+  "caption": [
+   "The money on most store and bank gift cards can't expire for at least 5 years from when it was bought or last loaded.",
+   "Idle (inactivity) fees: only after 12 months of no use, at most one a month, and they must be disclosed.",
+   "Promo cards ('free $10 card with purchase') don't follow these rules and can expire sooner.",
+   "Anyone who tells you to pay a bill, fine or fee with a gift card is a scammer (FTC).",
+   "Keep the receipt and a photo of the card's number. Some states protect you more.",
+   "",
+   "General info from the CFPB and FTC (federal rules). Not legal advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Gift cards, decoded",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Money on it → **at least 5 years**",
+     "Idle fee → **only after 12 months**",
+     "Idle fees → **one a month, max**",
+     "Promo cards → **can expire sooner**",
+     "Told to pay a bill in gift cards → **scam**",
+     "Keep → **receipt + card number**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Got a gift card? Here are the rules most people never hear.",
+    "cap": "Got a gift card? *The rules most people never hear.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "On most store and bank gift cards, the money can't expire for at least five years from when it was bought or last loaded.",
+    "cap": "The money: *at least 5 years* from when it was bought or loaded.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "An inactivity fee can only start after twelve months of no use.",
+    "cap": "Inactivity fees? *Only after 12 months* of no use.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "And then, at most one inactivity fee a month.",
+    "cap": "Then *one idle fee a month,* max.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "But promo cards, like a free ten dollar card when you buy something, don't follow these rules. They can expire sooner.",
+    "cap": "Promo cards *can expire sooner.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "If someone tells you to pay a bill, a fine or a fee with a gift card, it's a scam.",
+    "cap": "Told to *pay a bill in gift cards?* It's a scam.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Keep the receipt and a photo of the card number, in case it's lost or drained.",
+    "cap": "Keep *the receipt and the card number.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend with a drawer full of old gift cards.",
+    "cap": "*Send this* to the friend with a drawer of old gift cards.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "5 years!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "5 * 12 == 60",
+   "12 > 0",
+   "1 == 1"
+  ],
+  "facts": [
+   {
+    "claim": "Under federal rules (CARD Act / Regulation E), funds on gift certificates, store gift cards and general-use prepaid gift cards can't expire until at least 5 years after the card was purchased or funds were last loaded.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/20/"
+   },
+   {
+    "claim": "Inactivity, dormancy or service fees can be charged only after at least 12 months with no activity, no more than one such fee per month, and must be disclosed.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/20/"
+   },
+   {
+    "claim": "Loyalty, award and promotional gift cards are excluded from these rules and can expire sooner.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/20/"
+   },
+   {
+    "claim": "No real business or government agency will tell you to pay with a gift card; anyone who tells you to pay a bill, fine or fee with a gift card is a scammer.",
+    "source": "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams"
+   },
+   {
+    "claim": "The FTC says to always keep a copy of your gift card and store receipt.",
+    "source": "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams"
+   },
+   {
+    "claim": "Some state laws give more gift card protection; keep receipts.",
+    "source": "https://www.fdic.gov/consumer-resource-center/2024-12/what-you-should-know-about-gift-cards"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-06",
+   "notes": "3 dead CFPB links -> Reg E 1005.20; fee limit scoped to idle fees; 'anyone... every time' -> 'tells you to pay a bill, fine or fee'."
+  }
  }
 ]
