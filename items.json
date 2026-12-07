@@ -6452,5 +6452,601 @@
    "date": "2026-12-06",
    "notes": "Math and every on-screen tag recomputed (right). Softened 'Not fair'/'Fair' verdicts to options; lease-liability caption line (Nolo); split-02 '$120 food bill'; split-06 'many groups'; split-04 wear-and-tear line."
   }
+ },
+ {
+  "id": "cheat-11",
+  "format": "cheat",
+  "series": "CHEAT SHEET #11",
+  "for": "anyone shopping online this month",
+  "title": "Paid for something that never came? The 60-day rule",
+  "hook": "Paid with a credit card for something that never showed up? You may have 60 days from your statement.",
+  "send": "Send this to the friend still waiting on a package that never came.",
+  "ask": "Ever had to dispute a charge? 👇",
+  "caption": [
+   "Under the Fair Credit Billing Act, a charge for something you didn't get as agreed is a billing error.",
+   "Dispute it in writing so the card company receives it within 60 days after the first statement with the charge was sent to you.",
+   "The card company must acknowledge your letter within 30 days, and fix or explain it within two billing cycles (no more than 90 days).",
+   "While it investigates, you can hold off paying the disputed amount. Pay the rest of the bill.",
+   "Debit cards follow different rules. Use the address the card company lists for billing errors.",
+   "",
+   "General info from the FTC. Not legal advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Disputing a credit card charge",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Never delivered → **a billing error**",
+     "Dispute in writing → **within 60 days**",
+     "They reply → **within 30 days**",
+     "Fixed or explained → **within 90 days max**",
+     "While they check → **hold that amount**",
+     "Debit card? → **different rules**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Paid with a credit card for something that never showed up? You may have 60 days from your statement.",
+    "cap": "Paid by *credit card* for something *that never came?* *60 days* from your statement.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Under federal law, a charge for something you never got is a billing error.",
+    "cap": "Never delivered? That's *a billing error.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Dispute it in writing with the card company, so it arrives within sixty days after the first statement with that charge was sent.",
+    "cap": "Dispute it *in writing,* within *60 days* of that statement.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "The card company has thirty days to say it got your letter.",
+    "cap": "They must reply *within 30 days.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Then it must fix the charge or explain it, within two billing cycles, and no more than ninety days.",
+    "cap": "Fixed or explained *within 90 days,* max.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "While it checks, you can hold off paying the disputed amount. Pay the rest of the bill.",
+    "cap": "Meanwhile, *hold that amount.* Pay the rest.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Debit cards follow different rules.",
+    "cap": "Debit card? *Different rules.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend still waiting on a package that never came.",
+    "cap": "*Send this* to the friend still waiting on a package that never came.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       1,
+       "60 days!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "60 > 30",
+   "90 > 60"
+  ],
+  "facts": [
+   {
+    "claim": "Under the Fair Credit Billing Act, billing errors include charges for goods or services you didn't accept or that weren't delivered as agreed.",
+    "source": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges"
+   },
+   {
+    "claim": "To use FCBA protections, write to the creditor at the address for billing errors so the letter arrives within 60 days after the first bill containing the error was mailed.",
+    "source": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges"
+   },
+   {
+    "claim": "The creditor must acknowledge the complaint in writing within 30 days of receiving it, and resolve the dispute within two billing cycles (but not more than 90 days).",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1026/13/"
+   },
+   {
+    "claim": "You may withhold payment of the disputed amount (and related charges) during the investigation, but must pay any part of the bill not in question.",
+    "source": "https://consumer.ftc.gov/articles/using-credit-cards-and-disputing-charges"
+   },
+   {
+    "claim": "Debit card and other electronic transfer errors are covered by a different law (the Electronic Fund Transfer Act), with different rules.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/11/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-07",
+   "notes": "Reg Z rules confirmed. Hook: '60 days from your statement', 'credit card'; letter must arrive within 60 days; sources -> Reg Z 1026.13 and Reg E 1005.11."
+  }
+ },
+ {
+  "id": "split-07",
+  "format": "split",
+  "series": "ROOMMATE MATH #7",
+  "speed": 0.92,
+  "for": "anyone who shares a ride home",
+  "title": "You got out halfway. Do you pay half the ride?",
+  "hook": "A $40 ride home. You get out halfway. Do you pay half?",
+  "send": "Send this to the friend who always gets dropped off last.",
+  "ask": "50/50 or by the stretch? 👇",
+  "caption": [
+   "Example: a $40 ride. You get out halfway; your friend rides to the end.",
+   "50/50: $20 each.",
+   "By the stretch: the first half ($20) has two riders, $10 each. The second half ($20) has one rider.",
+   "So $10 for you and $30 for your friend.",
+   "This assumes each half of the trip costs the same. Neither way is the rule: agree before you get in.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "One ride. *Two stops.*",
+    "people": [
+     {
+      "name": "You",
+      "sub": "out halfway",
+      "num": "$20"
+     },
+     {
+      "name": "Friend",
+      "sub": "rides to the end",
+      "num": "$20"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next ride home.",
+    "who": [
+     "Best friend",
+     "Roommate",
+     "Group chat"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A forty dollar ride home. You get out halfway. Do you pay half?",
+    "cap": "A *$40* ride. You get out *halfway.* Pay half?",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Fifty fifty is twenty dollars each. Simple, and lots of friends do it.",
+    "cap": "50/50: *$20 each.* Simple.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Another way: split each stretch of the trip by who's in the car.",
+    "cap": "Or split *each stretch* by who's riding.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Split it *by the stretch.*",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Say each half costs twenty dollars. On the first half, you're both riding. Ten each.",
+    "cap": "First half: *$20,* two riders. *$10 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$10",
+      "sub": "first half only",
+      "ok": true,
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "The second half costs another twenty, and only your friend is riding.",
+    "cap": "Second half: *$20,* one rider.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "So you pay ten, and your friend pays thirty.",
+    "cap": "You: *$10.* Your friend: *$30.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$30",
+      "sub": "$10 + $20",
+      "red": true,
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "Neither way is the rule. Agree before you get in the car.",
+    "cap": "Neither is the rule. *Agree before you get in.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who always gets dropped off last.",
+    "cap": "*Send this* to the friend who always gets dropped off last.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "40 / 2 == 20",
+   "20 / 2 == 10",
+   "10 + 20 == 30",
+   "10 + 30 == 40"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example, each half of the trip is assumed to cost the same, and both splits are presented as options, not rules.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-07",
+   "notes": "PASS, math recomputed. 'Say each half costs $20' (fares aren't linear)."
+  }
+ },
+ {
+  "id": "split-08",
+  "format": "split",
+  "series": "ROOMMATE MATH #8",
+  "speed": 0.92,
+  "for": "anyone planning a group trip",
+  "title": "Three bedrooms, four friends, one couple",
+  "hook": "A $900 cabin. Three bedrooms. A couple and two single friends. Who pays what?",
+  "send": "Send this to the group chat planning the trip.",
+  "ask": "By person or by room? 👇",
+  "caption": [
+   "Example: a $900 cabin with three bedrooms. Four people: a couple sharing one room, two friends with a room each.",
+   "By person: $900 ÷ 4 = $225 each. The couple pays $450 for one room.",
+   "By room: $900 ÷ 3 = $300 a room. The couple pays $300 together ($150 each); each single friend pays $300.",
+   "Some groups meet in the middle. Neither way is the rule: agree before anyone books.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Split it *by person?*",
+    "people": [
+     {
+      "name": "The couple",
+      "sub": "2 people, 1 room",
+      "num": "$450"
+     },
+     {
+      "name": "Each single",
+      "sub": "1 person, 1 room",
+      "num": "$225"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before anyone books.",
+    "who": [
+     "Group chat",
+     "Best friend",
+     "Partner"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A nine hundred dollar cabin. Three bedrooms. A couple and two single friends. Who pays what?",
+    "cap": "*$900* cabin. *3 bedrooms.* A couple + 2 singles.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split by person: nine hundred divided by four is two hundred twenty-five each.",
+    "cap": "By person: *$225 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$225",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "So the couple pays four hundred fifty dollars, for one room.",
+    "cap": "The couple: *$450* for *one room.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$450",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Split by room: three hundred dollars a room. The couple pays three hundred together. That's one fifty each.",
+    "cap": "By room: *$300 a room.* The couple: *$150 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Split it *by room?*",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$300",
+      "sub": "$150 each",
+      "at": 0.45
+     }
+    ]
+   },
+   {
+    "say": "And each single friend pays three hundred, for a room of their own.",
+    "cap": "Each single: *$300* for a room of their own.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$300",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Some groups meet in the middle. Neither way is the rule. Agree before anyone books.",
+    "cap": "Neither is the rule. *Agree before anyone books.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the group chat planning the trip.",
+    "cap": "*Send this* to the group chat planning the trip.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "900 / 4 == 225",
+   "225 * 2 == 450",
+   "900 / 3 == 300",
+   "300 / 2 == 150",
+   "450 + 225 * 2 == 900",
+   "300 * 3 == 900"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and both splits are presented as options, not rules.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-07",
+   "notes": "PASS, math recomputed. Red/green tags removed so neither split looks favored."
+  }
+ },
+ {
+  "id": "move-11",
+  "format": "move",
+  "series": "THE MONEY MOVE #11",
+  "for": "anyone who thinks insurance is a waste",
+  "title": "Why Max pays for insurance he'll probably never use",
+  "hook": "Max pays for insurance he'll probably never use. That's the point.",
+  "send": "Send this to the friend who says insurance is a scam.",
+  "ask": "Waste of money or worth it? 👇",
+  "caption": [
+   "Insurance pools risk: many people pay a little so the few who have a big loss get paid.",
+   "Example: 1,000 neighbors, each with a 1-in-100 chance of a $20,000 loss this year.",
+   "About 10 losses on average: $200,000. Split 1,000 ways: $200 each.",
+   "The insurer adds its costs and profit, so the price is higher, say $260.",
+   "Most years Max gets nothing back. In the bad year, he isn't stuck with $20,000.",
+   "",
+   "Invented example numbers. Real prices and coverage vary. Not advice about any policy."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "lock",
+    "label": "Paying for *nothing?*",
+    "num": "$260 a year",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "house",
+    "label": "1,000 neighbors, *1-in-100 chance*",
+    "num": "$20,000 loss",
+    "pose": "think",
+    "red": true,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "cash",
+    "label": "About 10 losses a year",
+    "num": "$200,000",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "cash",
+    "label": "Split 1,000 ways",
+    "num": "$200 each",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "lock",
+    "label": "Small sure cost *vs* big unlikely loss",
+    "num": "$260 vs $20,000",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their next 'insurance is a scam' take.",
+    "who": [
+     "Roommate",
+     "Brother",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max pays for insurance he'll probably never use. That's the point.",
+    "cap": "Insurance he'll probably *never use?* *That's the point.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say Max and nine hundred ninety-nine neighbors each have a one in a hundred chance of a twenty thousand dollar loss this year.",
+    "cap": "1,000 neighbors. Each: a *1-in-100* chance of a *$20,000* loss.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "On average, about ten of them have that loss. That's two hundred thousand dollars.",
+    "cap": "About *10 losses.* That's *$200,000.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Split across all one thousand people, that's two hundred dollars each.",
+    "cap": "Split 1,000 ways: *$200 each.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "The insurer adds its costs and profit, so Max pays more. Say, two hundred sixty.",
+    "cap": "Add costs and profit: Max pays, say, *$260.*",
+    "scene": "d",
+    "add": [
+     {
+      "num": "$260",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Most years, Max gets nothing back. But in the bad year, he isn't stuck with twenty thousand dollars.",
+    "cap": "Most years: nothing back. The bad year: *not stuck with $20,000.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "The move: trade a small, sure cost for protection from a big, unlikely one.",
+    "cap": "The move: *trade a small sure cost* for protection from *a big unlikely one.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who says insurance is a scam.",
+    "cap": "*Send this* to the friend who says insurance is a scam.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1000 * 0.01 == 10",
+   "10 * 20000 == 200000",
+   "200000 / 1000 == 200",
+   "260 > 200",
+   "999 + 1 == 1000"
+  ],
+  "facts": [
+   {
+    "claim": "Insurance works by pooling risk: premiums from many policyholders pay the claims of the few who have losses.",
+    "source": "https://content.naic.org/cipr-topics/role-of-actuaries-in-insurance"
+   },
+   {
+    "claim": "Premiums cover claims plus the insurer's overhead and profit (e.g. at an 80% loss ratio, 20 cents of each premium dollar go to overhead including profit), so on average policyholders pay more than they get back.",
+    "source": "https://www.healthcare.gov/glossary/medical-loss-ratio-mlr/"
+   },
+   {
+    "claim": "All probabilities and dollar amounts are invented examples (arithmetic in checks); no insurer or policy is named.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-07",
+   "notes": "Math right. 'beats' -> 'trade ... for protection from'; send card text neutral; sources -> NAIC actuaries page, healthcare.gov MLR."
+  }
  }
 ]

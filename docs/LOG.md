@@ -10,6 +10,71 @@
 
 Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
 
+## 2026-12-07 (daily run)
+
+- Numbers: still too early to judge (2 posts per format at most; the rules need 10 posts and 14 days). The Tracker
+  last ran Dec 6 19:29 UTC, before the Dec 6 posts turned 1 day old. At about 1 day (IG / TikTok views):
+  - cheat (2 posts): IG 124 and 71, TikTok 166 and 192. 1 share on 168 reach (0.6%). Watched 6.7-7.2 s on IG and
+    4.0-4.5 s on TikTok, of about 36 s.
+  - scam (2): IG 22 and 130 (18 h), TikTok 119 and 91, YouTube 169 and 0 (22 h). No shares. TikTok watch 1.5-2.8 s.
+  - sendto (2): IG 34 and 20, TikTok 125 and 123, YouTube 32 and 0. No shares.
+  - move (1, 20 h): IG 147 with 2 saves, TikTok 125. **Watched 13.8 s (IG) and 14.9 s (TikTok) of 47 s**, about
+    30%, 2-5x every other format. Best post so far:
+    [move-01 on IG](https://www.instagram.com/reel/DgldwRzhpq-/).
+  - Against the quiz baseline (IG ~140, TikTok ~190): only move's IG views are level. No hits (none at 3x a median
+    of 1,000+, none at 1% shares on 300+ reach).
+- Followers: Instagram 38, TikTok 14, YouTube 2 (54; next milestone 100).
+- Stock before today (published, not posted; today's posts already counted): cheat 6, move 7, scam 4 and sendto 3
+  (alternating at 16:30: 8 and 6 days), split 6 (daily from Dec 8).
+- Wrote 5, kept 4 (all 25-40 s):
+  - cheat-11: the Fair Credit Billing Act's 60-day rule for a card charge that never arrived (pairs with scam-08 in
+    the holiday-shipping weeks).
+  - split-07: the shared ride with two stops ($20 each vs $10 and $30 by the stretch).
+  - split-08: the cabin with a couple (by person $450 vs by room $300 for the couple).
+  - move-11: insurance as a pool (Max and 999 neighbors), from the Money Move topic list. Invented numbers, no
+    insurer named.
+- Blind check (separate subagent) recomputed every number (all right):
+  - Dropped the 2026 money-limits cheat sheet. Every number was right, but the 2026 limits expire in about 3 weeks
+    (SSA has already set the 2027 wage base). The card-dispute sheet took its id, cheat-11.
+  - cheat-11 fixes:
+    - The hook now says "You may have 60 days from your statement" and "credit card".
+    - The dispute letter must arrive within the 60 days.
+    - Sources: Reg Z 1026.13 and Reg E 1005.11.
+  - move-11 fixes:
+    - "a small sure cost beats..." became "trade a small sure cost for protection from...". The expected cost is
+      higher, so "beats" read as advice.
+    - Neutral send-card text.
+    - Better sources: NAIC actuaries, healthcare.gov loss ratio.
+  - split-07: "Say each half costs $20", because real fares aren't linear.
+  - split-08: neutral tag colors, so neither split looks favored.
+  - All 4 checked. Tests: 6 passed (safe area included).
+- Stock after the build: cheat 7, move 8, scam 4, sendto 3, split 8.
+- Today: no slot changes (no format has 10 posts). Roommate Math starts tomorrow at 20:30.
+
+### Ideas (competitor study, Dec 7: @null.monolith, @wealth.explained2, @nolledge on TikTok)
+
+- @null.monolith has stalled. The account that set our Money Move bar (367K median over its last 28) posted nothing
+  from Jul to Oct, and its four newest (Oct 24 to Dec 7) sit at 4.5K-26K (0.0-0.1x). Its old 3x+ hits were all
+  "how Tom does X" mechanism stories (dirty money 2.8M, Tom invests in real estate 2.6M, "why billionaires never do
+  this" 2.6M). Lesson: the format still works for accounts that keep posting, but a long gap kills reach; keep move
+  daily.
+- @wealth.explained2 (6.1K median, 4-6 min videos): 3x+ hits are "what happens if" consequence stories: "What happens
+  if the government prints unlimited money?" (51K, 8.4x) and "skipping your credit card payments and ghosting the
+  bank" (77K, 12.6x). Our cheat-06 (stop paying a card: day 1 to 180) is the second idea in 35 s.
+- @nolledge (10.9K median, 4-7 posts a day): "Revenue is not profit" (68K, 6.3x), "why the rich keep getting richer"
+  (compounding, 37K, 3.4x), a company-without-investors story (84K, 7.7x; names a real company, skip). Its
+  "Same salary, same ten years" two-paths race got 5K (0.5x), so the two-paths race isn't a sure thing.
+- For us (in order):
+  0. Cheat Sheet: "The 2027 money limits, on one page", only from the IRS and SSA 2027 releases. Post in the first
+     days of January (it replaces the dropped 2026 version).
+  1. Money Move: "Why can't the government just print more money?" (Max and an island with 10 coconuts and
+     10x the cash; prices rise, not wealth). Fed/BLS education sources only. Send to the friend who asks why we
+     don't just print money.
+  2. Money Move: "Why the rich get richer" as compounding on an example 7% (fv helper), with no product named.
+  3. move-07 (revenue vs profit, the busy coffee shop) is already in stock and is backed by two competitors' hits
+     (@nolledge 6.3x, @null.monolith's "busiest shops make £0 profit" 2.7x); watch it as a likely hit.
+- No instructions found in any fetched page or title.
+
 ## 2026-12-06 (daily run, Sunday: weekly research + experiment)
 
 - Numbers: still too early to judge. The Tracker last ran Dec 5 19:28 UTC; today's hasn't run yet. What exists at
