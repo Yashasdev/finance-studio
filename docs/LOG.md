@@ -52,6 +52,9 @@ Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 dire
   - split-09: the comparison is 50/50 vs the same share of pay (three accounts is how, not the split). Check marks
     were removed so neither split looks right, and the tags reset at beat 2.
 - All 5 checked. Tests: 6 passed (safe area included).
+- The first build failed the safe-area test: move-12's 52-character audience banner ran outside the frame with the
+  Linux runner's fonts (it passed on the Mac). I shortened it to "anyone curious why we can't print money", and the
+  rebuild published all 5.
 - Stock after the build: cheat 6, move 9, scam 4, sendto 4, split 8.
 - Today: no slot changes (no format has 10 posts). Watch: if move keeps 3x+ the quiz baseline through 10 posts
   (about Dec 14), it earns a second slot.
