@@ -7048,5 +7048,848 @@
    "date": "2026-12-07",
    "notes": "Math right. 'beats' -> 'trade ... for protection from'; send card text neutral; sources -> NAIC actuaries page, healthcare.gov MLR."
   }
+ },
+ {
+  "id": "move-12",
+  "format": "move",
+  "series": "THE MONEY MOVE #12",
+  "for": "anyone who's asked why we can't just print more money",
+  "title": "Why the government can't just print money to make everyone rich",
+  "hook": "Why can't the government just print more money and make everyone rich?",
+  "send": "Send this to the friend who asks why we don't just print more money.",
+  "ask": "Did this finally make inflation click? 👇",
+  "caption": [
+   "A toy island: 10 coconuts and $10 in the whole economy. A coconut costs about $1.",
+   "Print $90 more: now there's $100, but still only 10 coconuts.",
+   "People bid more for the same coconuts, and the price drifts toward $10 each.",
+   "The island got no richer. More money chasing the same stuff pushes prices up. That's inflation.",
+   "Real economies are messier: prices don't move one for one, and central banks steer the money supply and interest rates. But when money grows far faster than what an economy makes, prices rise.",
+   "",
+   "A simplified example for learning. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "cash",
+    "label": "Just *print more?*",
+    "num": "",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "coconut",
+    "label": "Max's island: *10 coconuts*",
+    "num": "$10 in all",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "coconut",
+    "label": "One coconut",
+    "num": "about $1",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "cash",
+    "label": "Print *$90 more*",
+    "num": "$100, still 10 coconuts",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "coconut",
+    "label": "Same coconuts, *more cash*",
+    "num": "about $10 each",
+    "pose": "think",
+    "red": true,
+    "say": ""
+   },
+   "f": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "coconut",
+    "label": "More money, *same stuff*",
+    "num": "Inflation",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "g": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they ask again.",
+    "who": [
+     "Roommate",
+     "Little brother",
+     "Group chat"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Why can't the government just print more money and make everyone rich?",
+    "cap": "Why not just *print more money?*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Picture Max's island. Ten coconuts, and ten dollars in the whole island.",
+    "cap": "Max's island: *10 coconuts* and *$10* in all.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "So a coconut costs about a dollar.",
+    "cap": "A coconut: *about $1.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Now the island prints ninety more dollars. A hundred dollars, but still ten coconuts.",
+    "cap": "Print *$90 more:* *$100,* still *10 coconuts.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "Everyone has more cash, so they bid more for the same coconuts. Prices climb toward ten dollars each.",
+    "cap": "More cash, same coconuts: prices climb toward *$10 each.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "The island got no richer. Ten coconuts is still ten coconuts. More money chasing the same stuff pushes prices up. That's inflation.",
+    "cap": "No richer. *More money, same stuff* = rising prices (inflation).",
+    "scene": "f",
+    "add": []
+   },
+   {
+    "say": "Real economies are messier. But when money grows far faster than the stuff to buy, prices rise.",
+    "cap": "Real life is messier. But *more money than stuff* pushes prices up.",
+    "scene": "f",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who asks why we don't just print more money.",
+    "cap": "*Send this* to the friend who asks why we don't just print more money.",
+    "scene": "g",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "10 / 10 == 1",
+   "10 + 90 == 100",
+   "100 / 10 == 10"
+  ],
+  "facts": [
+   {
+    "claim": "Inflation is a sustained increase in the price level of goods and services, often described as too much money chasing too few goods.",
+    "source": "https://www.stlouisfed.org/open-vault/2023/august/explaining-inflation-disinflation-deflation"
+   },
+   {
+    "claim": "If the money supply grows at a faster rate than the economy's ability to produce goods and services, inflation will result.",
+    "source": "https://www.stlouisfed.org/en/education/feducation-video-series/episode-1-money-and-inflation"
+   },
+   {
+    "claim": "The island, coconut counts and dollar amounts are an invented, simplified example (arithmetic in checks); real prices don't move one for one with the money supply.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-08",
+   "notes": "Math right. Both St. Louis Fed sources replaced (one dead, one off-claim); inflation = the price rise, not the money; 'The island got no richer'; central banks 'steer the money supply and interest rates'."
+  }
+ },
+ {
+  "id": "move-13",
+  "format": "move",
+  "series": "THE MONEY MOVE #13",
+  "for": "anyone flying home for the holidays",
+  "title": "Why airlines sell more tickets than the plane has seats",
+  "hook": "Why would an airline sell more tickets than the plane has seats?",
+  "send": "Send this to the friend flying home for the holidays.",
+  "ask": "Have you ever been bumped, or volunteered? 👇",
+  "caption": [
+   "Overbooking: some people with tickets don't show up, so many airlines sell a few more tickets than seats.",
+   "Example: 100 seats, and on this route about 5 in 100 people usually don't show. Sell 105.",
+   "Too many show up? The airline must first ask for volunteers to give up their seats, for a reward it offers.",
+   "Bumped without volunteering? Under U.S. Department of Transportation rules you may be owed compensation, often 2x or 4x your one-way fare up to a cap ($1,075 or $2,150), depending on how late you arrive. Some exceptions apply.",
+   "If you're bumped without volunteering, the airline must give you a written statement of your rights.",
+   "",
+   "Example numbers. General info from the U.S. DOT. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "plane",
+    "label": "More tickets *than seats?*",
+    "num": "105 tickets, 100 seats",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "plane",
+    "label": "Some people *don't show up*",
+    "num": "about 5 in 100",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "cash",
+    "label": "An empty seat *earns $0*",
+    "num": "5 empty seats",
+    "pose": "point",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "plane",
+    "label": "Most days, *it works out*",
+    "num": "100 show, 100 seats",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "gift",
+    "label": "Too many show up? *Volunteers first*",
+    "num": "A reward to wait",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "lock",
+    "label": "Bumped without volunteering?",
+    "num": "You may be owed money",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "g": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their holiday flight.",
+    "who": [
+     "Travel friend",
+     "Mom",
+     "Cousin"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Why would an airline sell more tickets than the plane has seats?",
+    "cap": "Why sell *more tickets* than *seats?*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Because some people with tickets don't show up. Say on this flight, about five in a hundred usually don't.",
+    "cap": "Some people *don't show up.* Say *about 5 in 100.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Fly with about five empty seats on a typical flight, and those seats earn nothing. So the airline sells a few extra.",
+    "cap": "Empty seats earn *nothing.* So they sell *a few extra.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Most days, it works out.",
+    "cap": "Most days, *it works out.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "When too many show up, the airline has to ask for volunteers first, for a reward.",
+    "cap": "Too many? *Volunteers first,* for a reward.",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Bumped without volunteering? U.S. rules say you may be owed money.",
+    "cap": "Bumped without volunteering? *You may be owed money.*",
+    "scene": "f",
+    "add": []
+   },
+   {
+    "say": "The move: ask for the written statement of your rights. The airline has to give it to you.",
+    "cap": "The move: ask for *the written statement of your rights.*",
+    "scene": "f",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend flying home for the holidays.",
+    "cap": "*Send this* to the friend flying home for the holidays.",
+    "scene": "g",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "105 - 100 == 5",
+   "5 / 100 == 0.05",
+   "100 - 5 == 95"
+  ],
+  "facts": [
+   {
+    "claim": "Airlines may legally overbook flights; when more passengers hold confirmed reservations than there are seats, the airline must first ask for volunteers to give up their seats in exchange for compensation the airline chooses to offer, before bumping anyone involuntarily.",
+    "source": "https://www.transportation.gov/individuals/aviation-consumer-protection/bumping-oversales"
+   },
+   {
+    "claim": "Passengers bumped involuntarily are, with some exceptions (e.g. arriving within 1 hour of the original arrival, flights on aircraft with fewer than 30 passenger seats, not checking in on time), entitled to denied boarding compensation that depends on the one-way fare and how late they arrive at their destination, subject to caps.",
+    "source": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-250"
+   },
+   {
+    "claim": "Airlines must give passengers who are bumped involuntarily a written statement describing their rights and how compensation is determined.",
+    "source": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-250"
+   },
+   {
+    "claim": "The no-show rate (about 5 in 100) and seat counts are an invented example (arithmetic in checks); no airline is named.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-08",
+   "notes": "DOT and 14 CFR 250 sources confirmed (250.2b, 250.5, 250.6, 250.9). Caption: 2x or 4x the one-way fare up to $1,075/$2,150, not 'a share'; 'about five empty seats on a typical flight'; 'many airlines'; written statement for involuntary bumping."
+  }
+ },
+ {
+  "id": "scam-09",
+  "format": "scam",
+  "series": "SPOT THE SCAM #9",
+  "for": "anyone with grandparents",
+  "title": "The 'I'm in jail, don't tell Mom' text",
+  "hook": "Grandparents get texts like this. It's a scam, built to scare them.",
+  "send": "Send this to your grandparents, before someone pretends to be you.",
+  "ask": "Has anyone in your family gotten one of these? 👇",
+  "caption": [
+   "🚩 A scary emergency, and money needed tonight",
+   "🚩 \"Don't tell Mom and Dad\": secrecy, so nobody checks",
+   "🚩 Someone coming to pick up cash (or asking for gift cards, a wire or crypto)",
+   "",
+   "What the FTC says: don't act fast. Call the person, or another family member, on a number you already know. The FBI also suggests a family code word.",
+   "Already paid? Report it to local police and at ReportFraud.ftc.gov."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 014-2291",
+    "initials": "?",
+    "meta": "Text Message · Today 9:12 PM",
+    "time": "9:14"
+   },
+   "b": {
+    "type": "steps",
+    "title": "Before sending a cent"
+   },
+   "c": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before someone pretends to be you.",
+    "who": [
+     "Grandma",
+     "Grandpa",
+     "Mom"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Grandparents are getting texts like this. It's a scam, and it's built to scare them.",
+    "cap": "Grandparents get texts like this. *It's a scam.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "Grandma it's me. I'm in trouble. I was in a car accident and they arrested me",
+      "flags": [
+       "I'm in trouble"
+      ],
+      "at": 0,
+      "dur": 0.4
+     },
+     {
+      "msg": "I need $3,000 for bail tonight. Please don't tell Mom and Dad",
+      "flags": [
+       "$3,000 for bail tonight",
+       "don't tell Mom and Dad"
+      ],
+      "at": 0.5
+     },
+     {
+      "msg": "A man from the court will come to your house to pick up the cash",
+      "flags": [
+       "pick up the cash"
+      ],
+      "at": 0.8
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: a scary emergency, and money tonight.",
+    "cap": "Red flag 1: *an emergency,* and money *tonight.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 1,
+      "which": 0,
+      "on": "tonight"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: don't tell Mom and Dad. The secret is there so nobody checks.",
+    "cap": "Red flag 2: *keep it secret,* so nobody checks.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 1,
+      "which": 1,
+      "on": "secret"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: a stranger coming to collect cash. The F T C warns that's one way these scams get paid.",
+    "cap": "Red flag 3: *a stranger collecting cash.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 2,
+      "which": 0,
+      "on": "cash"
+     }
+    ]
+   },
+   {
+    "say": "Before sending anything, stop replying, and call the grandkid or their parents on a number you already have.",
+    "cap": "Stop. *Call them* on a number you already have.",
+    "scene": "b",
+    "add": [
+     {
+      "step": "Stop replying",
+      "at": 0.1
+     },
+     {
+      "step": "Call them on a number you know",
+      "at": 0.45
+     },
+     {
+      "step": "Pick a family code word",
+      "at": 0.8
+     }
+    ]
+   },
+   {
+    "say": "Already paid? Report it to the police, and at ReportFraud dot F T C dot gov.",
+    "cap": "Already paid? *Report it:* police and ReportFraud.ftc.gov",
+    "scene": "b",
+    "add": [
+     {
+      "step": "Report: ReportFraud.ftc.gov",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "Send this to your grandparents, before someone pretends to be you.",
+    "cap": "*Send this* to your grandparents before someone pretends to be you.",
+    "scene": "c",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "3000 > 0"
+  ],
+  "facts": [
+   {
+    "claim": "In family emergency (grandparent) scams, someone calls or messages pretending to be a grandchild or family member in trouble (for example, arrested or in an accident) and urgently asks for money, often asking you to keep it secret.",
+    "source": "https://consumer.ftc.gov/articles/0204-family-emergency-scams"
+   },
+   {
+    "claim": "In grandparent scams, someone may come to your door to pick up cash; scammers also ask for gift cards, wires, payment apps or cryptocurrency.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2021/04/dont-open-your-door-grandparent-scams"
+   },
+   {
+    "claim": "The FTC advises not acting immediately and checking the story by calling the person or another family member using a phone number you know is right.",
+    "source": "https://consumer.ftc.gov/articles/0204-family-emergency-scams"
+   },
+   {
+    "claim": "Families can agree on a secret word or phrase to verify identity.",
+    "source": "https://www.ic3.gov/PSA/2024/PSA241203"
+   },
+   {
+    "claim": "If you paid, file a report with local law enforcement and report it to the FTC at ReportFraud.ftc.gov.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2021/04/dont-open-your-door-grandparent-scams"
+   },
+   {
+    "claim": "The phone number (555 range) and message text are invented for illustration.",
+    "source": "invented example"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-08",
+   "notes": "Dead FTC link replaced (0204-family-emergency-scams + 2021 'don't open your door' alert for cash pickup and police); code word credited to the FBI (IC3); 'one way these scams get paid'; 555-014 number can't be real."
+  }
+ },
+ {
+  "id": "sendto-08",
+  "format": "sendto",
+  "series": "SEND THIS TO… #8",
+  "for": "anyone with more than one subscription",
+  "title": "Five $12.99 subscriptions are really $779.40 a year",
+  "hook": "Five subscriptions at $12.99 a month is $779.40 a year.",
+  "send": "Send this to the roommate who says it's only $12.99.",
+  "ask": "How many subscriptions are you paying for right now? 👇",
+  "caption": [
+   "One subscription at $12.99 a month: $155.88 a year.",
+   "Five of them: $779.40 a year.",
+   "Many subscriptions and free trials renew on their own until you cancel.",
+   "One-minute check: open last month's bank or card statement, circle every charge that repeats, and ask: would I sign up for this again today?",
+   "",
+   "Example prices. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "title",
+    "text": "*$12.99* a month. Five of them: *$779.40* a year.",
+    "sub": "It's not 'only' $12.99."
+   },
+   "b": {
+    "type": "bars",
+    "bars": [
+     {
+      "label": "1 subscription",
+      "value": 155.88,
+      "gray": true,
+      "format": {
+       "money": true,
+       "decimals": 2
+      }
+     },
+     {
+      "label": "5 subscriptions",
+      "value": 779.4,
+      "format": {
+       "money": true,
+       "decimals": 2
+      }
+     }
+    ],
+    "max": 779.4
+   },
+   "c": {
+    "type": "steps",
+    "title": "The one-minute check"
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Ask them how many they pay for.",
+    "who": [
+     "Roommate",
+     "Partner",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Send this to the roommate who says it's only twelve ninety-nine.",
+    "cap": "Send this to the roommate who says it's *only $12.99.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "One subscription at twelve ninety-nine a month is a hundred fifty-five dollars and eighty-eight cents a year.",
+    "cap": "One at *$12.99* a month: *$155.88* a year.",
+    "scene": "b",
+    "add": [
+     {
+      "grow": 0,
+      "on": "$155.88"
+     }
+    ]
+   },
+   {
+    "say": "Five of them is seven hundred seventy-nine dollars and forty cents a year.",
+    "cap": "Five of them: *$779.40* a year.",
+    "scene": "b",
+    "add": [
+     {
+      "grow": 1,
+      "on": "$779.40"
+     }
+    ]
+   },
+   {
+    "say": "And many subscriptions and free trials renew on their own until you cancel.",
+    "cap": "Many *renew on their own* until you cancel.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "The one-minute check: open last month's statement, circle every charge that repeats, and ask, would I sign up for this again today?",
+    "cap": "Open your statement. *Circle repeats.* Would you *sign up again today?*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Open last month's statement",
+      "at": 0.15
+     },
+     {
+      "step": "Circle every repeat charge",
+      "on": "circle"
+     },
+     {
+      "step": "Would I sign up again today?",
+      "on": "sign"
+     }
+    ]
+   },
+   {
+    "say": "Send this to your roommate, and ask how many they pay for.",
+    "cap": "*Send this* and ask how many they pay for.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "round(12.99 * 12, 2) == 155.88",
+   "round(12.99 * 12 * 5, 2) == 779.40",
+   "round(155.88 * 5, 2) == 779.40"
+  ],
+  "facts": [
+   {
+    "claim": "Many subscriptions and free-trial offers automatically renew or convert to paid plans, charging you until you cancel.",
+    "source": "https://consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions"
+   },
+   {
+    "claim": "Reviewing bank and credit card statements helps you spot recurring charges.",
+    "source": "https://consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions"
+   },
+   {
+    "claim": "The $12.99 price is an example (arithmetic in checks); no service is named.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-08",
+   "notes": "Math right. Both dead links replaced with the FTC free-trials/auto-renewals page; title no longer implies one $12.99 costs $779.40."
+  }
+ },
+ {
+  "id": "split-09",
+  "format": "split",
+  "series": "ROOMMATE MATH #9",
+  "speed": 0.92,
+  "for": "anyone sharing bills with a partner",
+  "title": "Yours, mine, ours: splitting by share of pay",
+  "hook": "You take home $3,000. Your partner takes home $2,000. Shared bills: $2,500.",
+  "send": "Send this to your partner before you open a joint account.",
+  "ask": "50/50, or same share of pay? 👇",
+  "caption": [
+   "Example: you take home $3,000 a month, your partner $2,000. Shared bills: $2,500.",
+   "50/50: $1,250 each. You keep $1,750; your partner keeps $750.",
+   "Same share of pay (often with three accounts: yours, mine, ours): each puts the same share of pay, here half, into the shared account: $1,500 and $1,000. Each keeps the other half: $1,500 and $1,000.",
+   "Neither is the rule. It's a choice couples make together.",
+   "Money in a joint account is usually available to both owners: either one can typically withdraw it.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Shared bills: *$2,500.* Who puts in what?",
+    "people": [
+     {
+      "name": "You",
+      "sub": "take home $3,000",
+      "num": "?"
+     },
+     {
+      "name": "Partner",
+      "sub": "takes home $2,000",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you open a joint account.",
+    "who": [
+     "Partner",
+     "Best friend",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You take home three thousand a month. Your partner, two thousand. Shared bills are twenty-five hundred.",
+    "cap": "You: *$3,000.* Partner: *$2,000.* Shared bills: *$2,500.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split it fifty fifty: twelve fifty each. You keep seventeen fifty. Your partner keeps seven fifty.",
+    "cap": "50/50: *$1,250* each. You keep *$1,750.* They keep *$750.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$1,250",
+      "sub": "keeps $1,750",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$1,250",
+      "sub": "keeps $750",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Some couples split by share of pay instead, often with three accounts: yours, mine, and ours.",
+    "cap": "Or split by share of pay, often with three accounts: *yours, mine, ours.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Same share of pay: **yours, mine, ours.**",
+      "at": 0.2
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "sub": "take home $3,000",
+      "at": 0.2
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "sub": "takes home $2,000",
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Bills are half your combined pay, so each of you puts half your pay into ours. That's fifteen hundred and one thousand.",
+    "cap": "Same share of pay, *half,* into ours: *$1,500* and *$1,000.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$1,500",
+      "sub": "half of pay",
+      "at": 0.5
+     },
+     {
+      "who": 1,
+      "num": "$1,000",
+      "sub": "half of pay",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "The other half is each person's own. Fifteen hundred and one thousand, to spend without asking.",
+    "cap": "The other half is yours: *$1,500* and *$1,000.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "sub": "keeps $1,500",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "sub": "keeps $1,000",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Neither way is the rule. It's a choice couples make together.",
+    "cap": "Neither is the rule. *It's a choice you make together.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to your partner before you open a joint account.",
+    "cap": "*Send this* to your partner before you open a joint account.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "3000 + 2000 == 5000",
+   "2500 / 2 == 1250",
+   "3000 - 1250 == 1750",
+   "2000 - 1250 == 750",
+   "2500 / 5000 == 0.5",
+   "3000 * 0.5 == 1500",
+   "2000 * 0.5 == 1000",
+   "1500 + 1000 == 2500",
+   "3000 - 1500 == 1500",
+   "2000 - 1000 == 1000"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts for the split: every amount is a stated example and each split is presented as one option couples use, not a rule.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "In most circumstances, either person on a joint checking account can withdraw money from and close the account.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/a-joint-checking-account-owner-took-all-the-money-out-and-then-closed-the-account-without-my-agreement-can-they-do-that-en-1099/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-08",
+   "notes": "Math and every tag right. CFPB joint-account source replaced (old URL redirected); removed the check marks on the share-of-pay tags; beat 2 now frames 50/50 vs same share of pay (three accounts is how, not the split) and resets the tags; beat 3 says why it's half; send card drops Roommate."
+  }
  }
 ]

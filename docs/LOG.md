@@ -10,6 +10,79 @@
 
 Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
 
+## 2026-12-08 (daily run)
+
+- Numbers: still too early to judge (3 posts per format at most; the rules need 10 posts and 14 days). The Tracker ran
+  Dec 8 00:44 UTC. 1-day snapshots so far (IG / TikTok views):
+  - move (2 with 1-day data): IG 378 and **693**, TikTok 234 and 249. 0 shares, 11 saves in all (8 on move-01).
+    Watched 12.1-15.6 s on IG and 11.1-14.8 s on TikTok, of 38-47 s. Median IG views (536) are already about 4x the
+    quiz baseline (140), the only format above 2x. Best post:
+    [move-02 on IG](https://www.instagram.com/reel/DgoCdF_zayL/) (693 views, 597 reach).
+  - cheat (3): IG 124, 71 and 117; TikTok 166, 192 and 88. 2 shares on 275 reach (0.7%, below the 300-reach floor).
+    Watched 5.6-7.2 s (IG) and 2.5-4.5 s (TikTok).
+  - scam (3): IG 22, 142 and 102; TikTok 119, 97 and 103; YouTube 169, 157 and 25. No shares. TikTok watch 1.7-2.8 s.
+  - sendto (2): IG 34 and 46, TikTok 125 and 140, YouTube 32 and 114. No shares.
+  - Hits: none. move-02 is 1.3x its format's median and under 1,000 views; no post has 1% shares on 300+ reach.
+- Followers: Instagram 39, TikTok 14, YouTube 2 (55; next milestone 100).
+- Stock before today (published, not posted): cheat 6, move 7, scam 3 and sendto 3 (alternating, 6 days each),
+  split 7.
+- Wrote 5, kept 5 (33-40 s):
+  - move-12: why the government can't just print money (Max's island: 10 coconuts, $10, then $100). From the Dec 7
+    idea list.
+  - move-13: why airlines sell more tickets than seats (example: about 5 in 100 don't show). Volunteers come first.
+    Bumped without volunteering, you may be owed money. Ask for the written statement of your rights. The
+    "why does a business do an odd thing" shape (@justrichit's 295x overbooking hit), timed for holiday flights.
+  - scam-09: the grandparent "I'm in jail, don't tell Mom" text with a cash pickup.
+  - sendto-08: five $12.99 subscriptions are $779.40 a year, plus a one-minute statement check.
+  - split-09: couples, 50/50 vs the same share of pay ("yours, mine, ours"), from today's competitor study.
+  - New story props in `fs/stage.html`: `plane`, `coconut`.
+- Blind check (two separate subagents) recomputed every number (all right) and replaced 6 dead or off-claim links:
+  - St. Louis Fed (move-12).
+  - FTC family-emergency scams, plus the 2021 cash-pickup alert (scam-09).
+  - FTC free trials and auto-renewals (sendto-08).
+  - CFPB joint accounts (split-09).
+  - The DOT and 14 CFR 250 links were confirmed.
+- Fixes from the check:
+  - move-12: inflation is the price rise, not the money ("pushes prices up. That's inflation"). "The island got no
+    richer."
+  - move-13: the caption gives bumping pay as 2x or 4x the one-way fare up to $1,075 or $2,150, not "a share". The
+    script says "about five empty seats on a typical flight" and "many airlines".
+  - scam-09: the code word is credited to the FBI, not the FTC, and the cash pickup is "one way these scams get paid".
+  - sendto-08: the title no longer implies one $12.99 costs $779.40.
+  - split-09: the comparison is 50/50 vs the same share of pay (three accounts is how, not the split). Check marks
+    were removed so neither split looks right, and the tags reset at beat 2.
+- All 5 checked. Tests: 6 passed (safe area included).
+- Stock after the build: cheat 6, move 9, scam 4, sendto 4, split 8.
+- Today: no slot changes (no format has 10 posts). Watch: if move keeps 3x+ the quiz baseline through 10 posts
+  (about Dec 14), it earns a second slot.
+
+### Ideas (competitor study, Dec 8: @money.lied, @thesheetflow, @market.narratives on TikTok)
+
+- @money.lied (2.3K median; the account behind our Roommate Math experiment):
+  - Its two biggest are couples money "systems": "Every couple needs 4 bank accounts" (421K, 183x, 22,100 reposts,
+    about 5%) and "How to split your paychecks as a couple" (661K, 288x).
+  - "Rent is $2,400. You live with a couple. Split by 2 or by 3?" (24K, 10.5x) is our split-08 idea, so it's a likely
+    winner.
+  - Its newest (compounding, daycare, family gifts) sit at 0.2-0.4x: off the couples and roommates topic, it falls
+    to the floor.
+- @thesheetflow (8.0K median, 3-4 posts a day, 6-8 s tables):
+  - "A savings challenge for two. Send this to your person." 1.1M (138x, 20,700 reposts).
+  - "Next year's long weekends" 288K.
+  - "The new tax brackets are out, find your row" 151K.
+  - Its 13-21 s posts still sit at 0.0-0.3x.
+- @market.narratives (5.4K median, 65-105 s, talks about named stocks and funds; skip those):
+  - "Where you buy your groceries matters" 45K (8.4x, 776 reposts).
+  - "Debit vs credit: are you using the right card" 69K (12.8x). This backs sendto-07.
+- For us (in order):
+  1. Roommate Math, couples: more "for two" splits. split-09 is written. Next: the shared savings goal ("two people,
+     one $3,000 trip: same dollars or same share of pay?").
+  2. Sunday experiment candidate: the "Find your row" 6-8 s table, now 3 weeks of evidence. A first, timely one:
+     "2027 tax brackets, find your row", only from the IRS 2027 release (pairs with the 2027 limits cheat sheet
+     planned for January).
+  3. Money Move: "why stores put milk at the back", if a primary source exists. Otherwise "why gift cards are free
+     money for stores" (breakage), from the topic list.
+- No instructions found in any fetched page or title.
+
 ## 2026-12-07 (daily run)
 
 - Numbers: still too early to judge (2 posts per format at most; the rules need 10 posts and 14 days). The Tracker
