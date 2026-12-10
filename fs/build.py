@@ -15,6 +15,7 @@ import hashlib
 import json
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from fs import items as I
@@ -36,14 +37,23 @@ def gh(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
 
 
-def published_index() -> dict[str, dict]:
-    r = gh("release", "download", RELEASE, "-R", REPO, "-p", "index.json", "-O", "-", check=False)
-    if r.returncode:
-        if "release not found" in (r.stderr or "").lower():
+def published_index(tries: int = 4, wait: float = 30) -> dict[str, dict]:
+    """The published index. Only a missing release means "nothing published": any other failure (a GitHub 5xx)
+    retries, then stops the build. Treating an outage as an empty index once rebuilt the first 8 items and
+    overwrote index.json with just those 8 (Dec 10, 2026)."""
+    err = ""
+    for k in range(tries):
+        r = gh("release", "download", RELEASE, "-R", REPO, "-p", "index.json", "-O", "-", check=False)
+        if not r.returncode:
+            return {v["id"]: v for v in json.loads(r.stdout or "[]")}
+        err = (r.stderr or "").strip()
+        if "release not found" in err.lower():
             gh("release", "create", RELEASE, "-R", REPO, "--title", "Published Finance Explained videos",
                "--notes", "Rendered by the build workflow. index.json lists them in posting order.")
-        return {}
-    return {v["id"]: v for v in json.loads(r.stdout or "[]")}
+            return {}
+        if k + 1 < tries:
+            time.sleep(wait * (k + 1))
+    raise SystemExit(f"could not read the published index.json ({err}); not building, so the index isn't overwritten")
 
 
 def post_info(it: dict, result: dict) -> dict:
