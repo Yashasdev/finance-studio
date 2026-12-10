@@ -55,6 +55,7 @@ Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 dire
   - `published_index()` now retries 4 times and then stops the build. Only "release not found" means empty. New
     `tests/test_build.py` covers it (3 tests).
   - The fixed build then rendered the 4 new items.
+- Stock after the build (index has 54): cheat 6, move 8, scam 3, sendto 3 (alternating: 6 days each), split 7.
 - Today: no slot changes (no format has 10 posts). What to watch:
   - cheat reaches 10 posts about Dec 13 and is judged Dec 18. It's trending below the quiz baseline (IG 96 vs 140),
     so if that holds, 12:30 goes to the best format (move or split) or the next experiment.
