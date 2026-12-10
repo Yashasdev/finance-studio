@@ -4,11 +4,80 @@
 
 | Experiment | Since | Compared with | Verdict |
 |---|---|---|---|
-| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | after 10 posts / 14 days each |
-| The Money Move at 18:30 (new slot) | Dec 5 | the scam/sendto slots and the quiz baseline | after 10 posts / 14 days |
-| Roommate Math (`split`) at 20:30, daily | Dec 8 | what 20:30 posted Dec 4-7 (sendto/scam) and the sendto format | after 10 posts / 14 days (about Dec 21) |
+| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | after 10 posts / 14 days each (Dec 10: cheat 5 posts, IG median 96; scam 5, 88; sendto 4, 62; all below the baseline so far) |
+| The Money Move at 18:30 (new slot) | Dec 5 | the scam/sendto slots and the quiz baseline | after 10 posts / 14 days (Dec 10: 4 posts, IG median 245, TikTok 209; best watch time) |
+| Roommate Math (`split`) at 20:30, daily | Dec 8 | what 20:30 posted Dec 4-7 (sendto/scam) and the sendto format | after 10 posts / 14 days (about Dec 21; Dec 10: 1 post, TikTok 793) |
 
 Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-10 (daily run)
+
+- Numbers: still too early to judge (5 posts per format at most; the rules need 10 posts and 14 days). The Tracker ran
+  Dec 10 01:42 UTC. No Dec 9 run happened, so this covers Dec 4-8 posts at 1 day. Medians at 1 day (IG / TikTok views;
+  YouTube where posted):
+  - move (4): IG 245 (378, 693, 112, 105), TikTok 209. 1 share on 1,133 reach (0.09%), 11 saves. Watched 7.4-15.6 s
+    (IG) and 8.6-14.8 s (TikTok), still the best of any format, but move-03 and move-04 fell to about 110 IG. IG median
+    1.75x the quiz baseline. Best post: [move-02 on IG](https://www.instagram.com/reel/DgoCdF_zayL/) (693; its TikTok
+    has since grown to 781).
+  - split (1): **TikTok 793** (4x the quiz's 190 baseline and our best TikTok at 1 day), IG 133, YouTube 203. Watched
+    11.8 s (IG) and 11.2 s (TikTok) of 33 s. No shares. [split-01 on TikTok](https://www.tiktok.com/@financeprof_dot_org/video/7717110567235783950).
+  - cheat (5): IG 96, TikTok 88. 2 shares on 413 reach (0.48%). Falling: IG 124 → 56 and TikTok watch 2.0-4.5 s.
+  - scam (5): IG 88, TikTok 119, YouTube 157 (scam-04 366). No shares on 349 IG reach.
+  - sendto (4): IG 62, TikTok 132, YouTube 74. No shares.
+  - Hits: none. No post is at 3x a median of 1,000+, and none has 1% shares on 300+ reach.
+- Followers: Instagram 39, TikTok 16 (+2), YouTube 2 (57; next milestone 100).
+- Stock before today (published, not posted; today's scheduled posts counted): cheat 4, move 7, scam 3 and sendto 3
+  (alternating, 6 days each), split 6.
+- Wrote 4, kept 4 (about 30-36 s):
+  - cheat-12: credit freeze in one page (free by law, no hit to the score, each of the 3 bureaus, lift it to apply).
+    Send to your parents.
+  - cheat-13: APR vs APY in one page (an example 4% added monthly is 4.07% APY; loan APR can include fees).
+  - split-10: one $3,600 trip, two paychecks ($4,000 and $2,000): 50/50 is $300 each (7.5% vs 15% of pay); the
+    same share of pay is 10% each ($400 and $200). The "for two" idea from Dec 8.
+  - move-14: why a store pays a fee so you can pay later (a $200 order, 4 × $50, an example 4% fee, so the store gets
+    $192; the pitch is more sales, bigger orders; late fees). Timed for holiday shopping.
+- Blind check (a separate subagent) recomputed every number (all right). split-10 passed as written. Fixes:
+  - cheat-12: "most new lenders" can't see a frozen report, since existing creditors still can. Beat 3 now says
+    "doesn't lower your credit score", because a score can still change during a freeze. Added the FTC 2018
+    law FAQ and CFPB sources.
+  - cheat-13: APY is what you'd earn in a year "at that rate", since savings rates vary.
+  - move-14: what's on screen was right. Sources: the CFPB 2022 report (merchant fee 3.1-3.8%), plus the
+    St. Louis Fed and Richmond Fed for "paid up front, minus fees". The caption now credits the CFPB and the
+    Federal Reserve.
+- Before the check, three audience banners came near or over move-12's 52-character overflow, so I shortened them
+  to 33-35 characters.
+- All 4 checked. Tests: 6 passed (safe area included).
+- Today: no slot changes (no format has 10 posts). What to watch:
+  - cheat reaches 10 posts about Dec 13 and is judged Dec 18. It's trending below the quiz baseline (IG 96 vs 140),
+    so if that holds, 12:30 goes to the best format (move or split) or the next experiment.
+  - split's TikTok start (793) needs more posts before it means anything.
+
+### Ideas (competitor study, Dec 10: @smarterchoicevs, @whatifplus, @how.money.thinks on TikTok)
+
+- @smarterchoicevs (15.8K median, about 3 a day, 15 of its last 30 posts 3x+):
+  - "Parked all year, the car still costs the most" (car vs ride-hail, yearly total) 1.1M, 70x, 623 shares.
+  - Rent vs buy, "watch the renter win" 481K (30x).
+  - Hard braking costs gas 481K (30x).
+  - The thermostat left on for nobody 467K (30x).
+  - Its new comment-driven series, where viewers pick two ages and an amount, works: 232K (15x) and 170K (11x).
+  - All its hits are 10-13 s: two figures doing the same task, a dollar total at the end, and a caption that says
+    "Send this to the friend who says...".
+  - What flops (0.1-0.6x): metaphors, fee topics (delivery app, free shipping) and anything over 20 s.
+- @whatifplus (92K median): it switched around Nov 28 from yard-engineering videos (0.1-0.5x) to 3D luxury
+  "How X is made" (65-86 s): gold bar 3.5M, saffron 3.2M (6.3K shares), wagyu 2.6M, matcha 1.2M (14.1K shares).
+- @how.money.thinks (2.2K median, posting less): "X vs Y explained simply" comparisons are saved more than liked.
+  "Stocks vs ETFs vs Bonds" got 21.6K (10x). An older post on splitting cash between emergency savings and
+  retirement got 171K (79x, 12.4K saves). Its posts naming funds are off limits for us.
+- For us (in order):
+  1. Money Move: "Why does a spice cost more than silver?" Hand labor per gram, low yield, scarcity: the economics
+     side of the luxury "how it's made" wave. Invented numbers and primary sources only (USDA/BLS if any).
+     Send to the coffee or matcha snob.
+  2. Cheat Sheet: "Stocks vs funds vs bonds, one page", with categories only and no tickers (Investor.gov). It
+     aims at the save-heavy comparison demand.
+  3. Sunday candidate: a "true yearly cost" two-paths race at 11-13 s (car vs no car, the thermostat). This joins
+     the 6-8 s "find your row" candidate. Both bet on very short. Our 30-47 s TikTok watch time is 2-15 s, so a
+     short-length test is due.
+- No instructions found in any fetched page or title.
 
 ## 2026-12-08 (daily run)
 

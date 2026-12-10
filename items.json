@@ -7891,5 +7891,641 @@
    "date": "2026-12-08",
    "notes": "Math and every tag right. CFPB joint-account source replaced (old URL redirected); removed the check marks on the share-of-pay tags; beat 2 now frames 50/50 vs same share of pay (three accounts is how, not the split) and resets the tags; beat 3 says why it's half; send card drops Roommate."
   }
+ },
+ {
+  "id": "cheat-12",
+  "format": "cheat",
+  "series": "CHEAT SHEET #12",
+  "for": "anyone whose data was in a breach",
+  "title": "Freezing your credit, in one page",
+  "hook": "A credit freeze is free, and it doesn't hurt your credit score.",
+  "send": "Send this to your parents. Freezing their credit is free.",
+  "ask": "Have you frozen your credit yet? 👇",
+  "caption": [
+   "A credit freeze stops most new lenders from seeing your credit report, which makes it harder for someone to open new credit in your name.",
+   "Placing and lifting a freeze is free by federal law, and it doesn't affect your credit score.",
+   "Freeze at each of the three nationwide credit bureaus (Equifax, Experian and TransUnion). One doesn't cover the others.",
+   "Applying for credit yourself? Lift the freeze first, then freeze again.",
+   "Your existing accounts keep working.",
+   "",
+   "General info from the FTC. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Freezing your credit",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Freeze or unfreeze → **$0**",
+     "Your credit score → **not affected**",
+     "Where → **each of the 3 bureaus**",
+     "Most new lenders → **can't see your report**",
+     "Applying yourself? → **lift it first**",
+     "Your current cards → **keep working**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A credit freeze is free, and it doesn't hurt your credit score.",
+    "cap": "A credit freeze: *free,* and *no hit to your score.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Freezing and unfreezing your credit costs nothing, by federal law.",
+    "cap": "Freeze or unfreeze: *$0,* by law.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Freezing doesn't lower your credit score.",
+    "cap": "Your score: *not lowered.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Do it at each of the three big credit bureaus. One freeze doesn't cover the others.",
+    "cap": "Do it at *each of the 3 bureaus.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Then most new lenders can't see your report, so opening credit in your name gets harder.",
+    "cap": "New lenders *can't see your report.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Applying for credit yourself? Lift the freeze first, then freeze it again.",
+    "cap": "Applying yourself? *Lift it first.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Your current cards keep working.",
+    "cap": "Your current cards *keep working.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to your parents. Freezing their credit is free.",
+    "cap": "*Send this* to your parents. A freeze is *free.*",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "free!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1 + 1 + 1 == 3",
+   "0 == 0"
+  ],
+  "facts": [
+   {
+    "claim": "Placing and lifting a credit freeze is free (federal law since September 21, 2018).",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2018/10/new-credit-law-faqs"
+   },
+   {
+    "claim": "A credit freeze does not affect your credit score.",
+    "source": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts"
+   },
+   {
+    "claim": "To freeze your credit you contact each of the three nationwide credit bureaus (Equifax, Experian, TransUnion) separately.",
+    "source": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts"
+   },
+   {
+    "claim": "A freeze restricts access to your credit report, making it harder for identity thieves to open new accounts in your name; you can temporarily lift it to apply for credit.",
+    "source": "https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts"
+   },
+   {
+    "claim": "A freeze doesn't stop you from using your existing credit accounts.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2018/10/new-credit-law-faqs"
+   },
+   {
+    "claim": "Credit freezes are free by law and do not affect credit scores; existing creditors and some others can still access a frozen file.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-freeze-en-1341/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-10",
+   "notes": "All claims right. 'most new lenders' (existing creditors can still see a frozen file); beat 3 'doesn't lower' (score can still change); FTC 2018 law FAQ and CFPB en-1341 sources added."
+  }
+ },
+ {
+  "id": "cheat-13",
+  "format": "cheat",
+  "series": "CHEAT SHEET #13",
+  "for": "anyone comparing loans or savings",
+  "title": "APR vs APY, in one page",
+  "hook": "APR is what borrowing costs you. APY is what saving earns you.",
+  "send": "Send this to the friend who mixes up APR and APY.",
+  "ask": "Did you know the difference? 👇",
+  "caption": [
+   "APR (annual percentage rate): the yearly cost of borrowing on a card or loan. On a loan it can include some fees, so it can be higher than the interest rate.",
+   "APY (annual percentage yield): what a savings account or CD would earn in a year at that rate, counting interest on interest (compounding).",
+   "Example: 4% a year, added monthly, is an APY of about 4.07%.",
+   "Compare like with like: APR with APR, APY with APY.",
+   "",
+   "Example rate. General info from the CFPB. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "APR vs APY",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Borrowing (cards, loans) → **APR**",
+     "Saving (accounts, CDs) → **APY**",
+     "APY counts → **interest on interest**",
+     "Example 4%, added monthly → **4.07% APY**",
+     "Loan APR → **can include some fees**",
+     "Comparing? → **APR to APR, APY to APY**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "APR is what borrowing costs you. APY is what saving earns you.",
+    "cap": "*APR:* what borrowing costs. *APY:* what saving earns.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Cards and loans show the APR: the yearly rate you pay to borrow.",
+    "cap": "Cards and loans: *APR,* the yearly cost.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Savings accounts and CDs show the APY: what you'd earn in a year at that rate.",
+    "cap": "Savings and CDs: *APY,* what you earn.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "APY counts interest on your interest.",
+    "cap": "APY counts *interest on interest.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "At an example four percent, added monthly, the APY is four point zero seven percent.",
+    "cap": "Example *4%,* added monthly: *4.07% APY.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "On a loan, the APR can include some fees, so it can be higher than the interest rate.",
+    "cap": "Loan APR can *include some fees.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "So compare APR with APR, and APY with APY.",
+    "cap": "Compare *APR to APR,* *APY to APY.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who mixes up APR and APY.",
+    "cap": "*Send this* to the friend who mixes them up.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       2,
+       "compounding"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "round(((1 + 0.04/12) ** 12 - 1) * 100, 2) == 4.07"
+  ],
+  "facts": [
+   {
+    "claim": "APR is the annual cost of borrowing; for a mortgage or other loan it can include the interest rate plus certain fees, so it is usually higher than the interest rate.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/"
+   },
+   {
+    "claim": "For credit cards, the APR is the yearly interest rate charged on balances.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-card-interest-rate-what-does-apr-mean-en-44/"
+   },
+   {
+    "claim": "APY (annual percentage yield) is the rate of return on a deposit account over a year, reflecting the interest rate and how often interest is compounded (Truth in Savings, Regulation DD).",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1030/2/"
+   },
+   {
+    "claim": "4% compounded monthly gives an APY of about 4.07% (computed in checks; Reg DD Appendix A formula).",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1030/a/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-10",
+   "notes": "4.0742% -> 4.07% APY right (Reg DD App. A); CFPB en-135, en-44, 1030.2 load and support; APY 'would earn in a year at that rate' (variable rates)."
+  }
+ },
+ {
+  "id": "split-10",
+  "format": "split",
+  "series": "ROOMMATE MATH #10",
+  "speed": 0.92,
+  "for": "anyone saving for a trip with a partner",
+  "title": "One trip, two paychecks: who saves what?",
+  "hook": "A $3,600 trip in six months. You take home $4,000 a month. Your partner, $2,000.",
+  "send": "Send this to your partner before you book the trip.",
+  "ask": "Same dollars, or same share of pay? 👇",
+  "caption": [
+   "Example: a $3,600 trip in six months is $600 a month to save. You take home $4,000 a month, your partner $2,000.",
+   "50/50: $300 each. That's 7.5% of your pay and 15% of your partner's.",
+   "Same share of pay: $600 is 10% of $6,000 combined, so 10% each: $400 and $200.",
+   "Neither is the rule. It's a choice you make together.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Trip fund: *$600 a month.* Who puts in what?",
+    "people": [
+     {
+      "name": "You",
+      "sub": "take home $4,000",
+      "num": "?"
+     },
+     {
+      "name": "Partner",
+      "sub": "takes home $2,000",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you book the trip.",
+    "who": [
+     "Partner",
+     "Travel buddy",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A thirty-six hundred dollar trip, six months away. You take home four thousand a month. Your partner, two thousand.",
+    "cap": "Trip: *$3,600* in 6 months. You: *$4,000.* Partner: *$2,000.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "That's six hundred a month to save together.",
+    "cap": "That's *$600 a month* to save together.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split it fifty fifty: three hundred each. That's seven and a half percent of your pay, and fifteen percent of theirs.",
+    "cap": "50/50: *$300* each. *7.5%* of your pay. *15%* of theirs.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$300",
+      "sub": "7.5% of pay",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$300",
+      "sub": "15% of pay",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Or each saves the same share of pay. Six hundred is ten percent of your six thousand combined.",
+    "cap": "Or the *same share of pay:* $600 is *10%* of $6,000.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Same share of pay: **10% each.**",
+      "at": 0.2
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "sub": "take home $4,000",
+      "at": 0.2
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "sub": "takes home $2,000",
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Ten percent each: four hundred from you, two hundred from your partner.",
+    "cap": "10% each: *$400* and *$200.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$400",
+      "sub": "10% of pay",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "num": "$200",
+      "sub": "10% of pay",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Neither way is the rule. Pick one together before you book.",
+    "cap": "Neither is the rule. *Pick one together.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to your partner before you book the trip.",
+    "cap": "*Send this* to your partner before you book.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "3600 / 6 == 600",
+   "600 / 2 == 300",
+   "300 / 4000 == 0.075",
+   "300 / 2000 == 0.15",
+   "4000 + 2000 == 6000",
+   "600 / 6000 == 0.1",
+   "4000 * 0.1 == 400",
+   "2000 * 0.1 == 200",
+   "400 + 200 == 600"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option couples use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-10",
+   "notes": "PASS: every number and tag recomputed; both splits framed as choices."
+  }
+ },
+ {
+  "id": "move-14",
+  "format": "move",
+  "series": "THE MONEY MOVE #14",
+  "for": "anyone splitting an order into four",
+  "title": "Why a store pays a fee so you can pay later",
+  "hook": "Why would a store pay a fee just so you can pay later?",
+  "send": "Send this to the friend who splits every order into four.",
+  "ask": "Do you use pay-in-4 at checkout? 👇",
+  "caption": [
+   "Buy now, pay later (pay in 4): an order split into four payments, often every two weeks.",
+   "Example: a $200 order, four payments of $50.",
+   "The pay-later company pays the store up front, minus a fee the store pays. At an example 4%, the store gets $192.",
+   "Why stores pay it: pay-later companies pitch them on more sales and bigger orders.",
+   "Many pay-in-4 plans charge no interest. Miss a payment and there can be a late fee.",
+   "",
+   "Example numbers. No company named. General info from the CFPB and the Federal Reserve. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "store",
+    "label": "Pay later? *The store pays a fee*",
+    "num": "Why?",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "card",
+    "label": "A $200 order, *in 4 payments*",
+    "num": "4 × $50",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "cash",
+    "label": "Paid now, *minus an example 4% fee*",
+    "num": "$192",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "store",
+    "label": "The pitch: *more sales, bigger orders*",
+    "num": "More carts",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "clock",
+    "label": "Miss a payment?",
+    "num": "A late fee",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "f": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "The move: *add them all up*",
+    "num": "Due this month?",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "g": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their next split order.",
+    "who": [
+     "Online shopper",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Why would a store pay a fee just so you can pay later?",
+    "cap": "Why would a store *pay a fee* so you can *pay later?*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say a two hundred dollar order, split into four payments of fifty.",
+    "cap": "A *$200* order: *4 payments of $50.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "The pay-later company pays the store right away, minus a fee. At an example four percent, the store gets one hundred ninety-two dollars.",
+    "cap": "The store gets paid now, *minus a fee.* Example 4%: *$192.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "So why pay it? Pay-later companies pitch stores on more sales and bigger orders.",
+    "cap": "Why? The pitch: *more sales, bigger orders.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "For you, many pay-in-four plans charge no interest. But miss a payment, and there can be a late fee.",
+    "cap": "Many charge *no interest.* Miss a payment? *A late fee.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "The move some people use: add up every pay-later payment due this month before adding another.",
+    "cap": "The move: *add up every payment due* before adding another.",
+    "scene": "f",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who splits every order into four.",
+    "cap": "*Send this* to the friend who splits every order into four.",
+    "scene": "g",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "200 / 4 == 50",
+   "200 * 0.04 == 8",
+   "200 - 8 == 192"
+  ],
+  "facts": [
+   {
+    "claim": "Pay-in-4 buy now, pay later loans split a purchase into four payments, typically every two weeks, often with no interest; late fees can apply.",
+    "source": "https://files.consumerfinance.gov/f/documents/cfpb_buy-now-pay-later-market-trends-consumer-impacts_report_2022-09.pdf"
+   },
+   {
+    "claim": "The BNPL lender pays the retailer up front for the purchase minus fees; usually no interest; late fees possible.",
+    "source": "https://www.stlouisfed.org/publications/page-one-economics/2026/jan/buy-now-pay-later-a-credit-alternative"
+   },
+   {
+    "claim": "BNPL lenders pay the merchant up front and charge the merchant a fee (merchant discount), a percent of the purchase; merchant fees are the lenders' main revenue. 4% is an example rate.",
+    "source": "https://files.consumerfinance.gov/f/documents/cfpb_buy-now-pay-later-market-trends-consumer-impacts_report_2022-09.pdf"
+   },
+   {
+    "claim": "BNPL revenue comes primarily from fees charged to merchants; BNPL increases retail conversion rates and average ticket sizes.",
+    "source": "https://www.richmondfed.org/publications/research/economic_brief/2025/eb_25-03"
+   },
+   {
+    "claim": "BNPL lenders market to merchants on increased sales conversion and larger order sizes.",
+    "source": "https://files.consumerfinance.gov/f/documents/cfpb_buy-now-pay-later-market-trends-consumer-impacts_report_2022-09.pdf"
+   },
+   {
+    "claim": "Order amount and fee rate are invented examples (arithmetic in checks); no company is named.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-10",
+   "notes": "Numbers right; 4% realistic (CFPB: effective merchant rate 3.84% 2019, 3.08% 2021). Sources: CFPB 2022 report (biweekly, merchant fees, pitch), St. Louis Fed (paid up front minus fees), Richmond Fed; caption credits CFPB and Fed."
+  }
  }
 ]
