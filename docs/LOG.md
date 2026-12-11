@@ -4,11 +4,72 @@
 
 | Experiment | Since | Compared with | Verdict |
 |---|---|---|---|
-| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | after 10 posts / 14 days each (Dec 10: cheat 5 posts, IG median 96; scam 5, 88; sendto 4, 62; all below the baseline so far) |
-| The Money Move at 18:30 (new slot) | Dec 5 | the scam/sendto slots and the quiz baseline | after 10 posts / 14 days (Dec 10: 4 posts, IG median 245, TikTok 209; best watch time) |
-| Roommate Math (`split`) at 20:30, daily | Dec 8 | what 20:30 posted Dec 4-7 (sendto/scam) and the sendto format | after 10 posts / 14 days (about Dec 21; Dec 10: 1 post, TikTok 793) |
+| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | after 10 posts / 14 days each (Dec 11: cheat 6 posts, IG median 84; scam 5, 88; sendto 5, 46; all below the baseline so far) |
+| The Money Move at 18:30 (new slot) | Dec 5 | the scam/sendto slots and the quiz baseline | after 10 posts / 14 days (Dec 11: 5 posts, IG median 112, TikTok 183; sliding after move-02) |
+| Roommate Math (`split`) at 20:30, daily | Dec 8 | what 20:30 posted Dec 4-7 (sendto/scam) and the sendto format | after 10 posts / 14 days (about Dec 21; Dec 11: 2 posts with 1-day data, TikTok 793 and 605, IG 133 and 142) |
 
 Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-11 (daily run)
+
+- Numbers: still too early to judge (7 posts per format at most; the rules need 10 posts and 14 days). The Tracker ran
+  Dec 11 04:41 UTC. 1-day snapshots for Dec 4-9 posts (IG / TikTok views; YouTube where posted):
+  - split (2): **TikTok 793 and 605** (median 699, about 3.7x the quiz's 190), IG 133 and 142, YouTube 203 and 0.
+    Watched 11.3-11.8 s (IG) and 10.1-11.2 s (TikTok) of 32-33 s, level with move. No shares on 243 IG reach.
+    Best post: [split-01 on TikTok](https://www.tiktok.com/@financeprof_dot_org/video/7717110567235783950).
+  - move (5): IG 112 (378, 693, 112, 105, 42), TikTok 183. 1 share on 1,176 reach (0.09%), 11 saves. Sliding:
+    move-05 (free trials) was 42 IG and 2.9 s watched on TikTok.
+  - cheat (6): IG 84, TikTok 98. 2 shares on 455 reach (0.44%). Still falling: IG 124 → 44 (cheat-06).
+  - scam (5): IG 88, TikTok 119, YouTube 157. No shares on 349 IG reach.
+  - sendto (5): IG 46, TikTok 125, YouTube 34. No shares on 281 IG reach. The weakest format.
+  - Dec 9 was low on IG for every format (cheat 44, move 42, sendto 31, split 142 the exception).
+  - Hits: none (nothing at 3x a median with 1,000+ views; no 1% shares on 300+ reach).
+- Followers: Instagram 40 (+1), TikTok 16, YouTube 2 (58; next milestone 100).
+- Stock before today (published, not posted; today's posts counted): cheat 5, move 7, split 6, scam 3 and sendto 2
+  (alternating at 16:30).
+- Wrote 4, kept 4 (about 35-41 s):
+  - sendto-09: a $5 coffee can cost $40 (an example $35 overdraft fee). The Reg E opt-in rule: no overdraft fee on
+    ATM or one-time debit buys unless you opted in; checks and autopay can still bring fees. "Ask: am I opted in?"
+    Send to the friend whose balance is always near zero.
+  - sendto-10: a 3% raise when prices rise an example 4% is a small pay cut ($1,500 vs $2,000 on $50,000; the pay
+    buys about 1% less). Look up the CPI (BLS) before the review. Send to a coworker before review season.
+  - cheat-14: stocks vs bonds vs funds in one page (the Dec 10 idea; categories only, no products, from Investor.gov).
+  - split-11: a $900 house, four beds and a couch. Evenly it's $180 each; if the couch is half a share, it's $200 a
+    bed and $100 for the couch. Send to the friend who always gets the couch.
+- Blind check (a separate subagent) recomputed every number (all right) and passed split-11 as written. Fixes:
+  - sendto-09: replaced a redirected CFPB link (now en-1037) and an off-claim one; the $35 fee is now sourced to the
+    CFPB's Jan 2024 release ("typically $35"). It's still labeled an example fee.
+  - sendto-10: the title now says "small pay cut" to match the hook, and the BLS real-earnings source was swapped.
+  - cheat-14: a fund "usually" charges a fee, since some have a 0% expense ratio. Added the expense-ratio and NAV
+    glossary sources. The historical risk and return claim is now cited to Investor.gov's asset allocation guide.
+- Layout: cheat-14's first sheet had 3 wrapped lines and pushed the last line off the card. It now has 7 one-line
+  rows and a one-line title. All 4 checked. Tests: 9 passed (safe area included).
+- Today: no slot changes (no format has 10 posts).
+  - cheat reaches 10 posts Dec 13 and is judged Dec 18. If its IG median stays under the quiz's 140, 12:30 goes to
+    split (TikTok median 699) or move.
+  - sendto (IG 46, 0 shares) is the likeliest to lose its half of 16:30 when judged.
+
+### Ideas (competitor study, Dec 11: @finance_with_stickman, @moneyideas30, @justrichit on TikTok)
+
+- @finance_with_stickman (3.9K median over its last 30 posts, slower lately: 1.2-3.8K since Nov 18). Its only 3x+
+  posts name an exact age plus a checklist or a term list, at 16-21 s:
+  - "If you're 17, understand these 5 financial terms before graduation" 40.9K (10.6x, 103 shares).
+  - "If you're exactly 17, here's your checklist" 36.3K (9.4x).
+  - "If you're 16, your checklist before 17" 31.8K (8.2x).
+  - "13 to 17: three ways to earn money (time, skills...)" 29.2K (7.6x).
+  - Motivation and habit posts sit at 0.3-0.7x.
+- @moneyideas30: its 15 s all-caps text lists spiked Nov 11-17 ("10 money laws before 40" 2.0M, 28.6K shares;
+  "Never forget these rules" 564K). It has gone quiet since (1 post in 2 weeks, 408 views at 82 s). The spike didn't
+  repeat, and its longer posts (60-400 s) flop.
+- @justrichit: nothing new since Nov 28 (734). Its "why does a business do X" hits (airlines 5.3M, insurance 994K)
+  were Nov 12-13, and the follow-ups (popcorn, supermarkets, refills) got 0.2-1.5x.
+- For us:
+  1. A cheat-sheet hook test: an exact age in the first line ("If you're 17: 5 money words before graduation") at
+     about 20 s instead of our 35-40 s. Cheat's TikTok watch time is 2-4.5 s, so the short length matters more.
+     Candidate for Sunday's experiment (in the 12:30 cheat slot, vs cheat's first 10 posts).
+  2. Business-explainer topics fade after the first big hit; keep move's topics varied, not sequels of one company
+     type.
+- No instructions found in any fetched page or title.
 
 ## 2026-12-10 (daily run)
 
