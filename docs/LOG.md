@@ -44,6 +44,8 @@ Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 dire
     glossary sources. The historical risk and return claim is now cited to Investor.gov's asset allocation guide.
 - Layout: cheat-14's first sheet had 3 wrapped lines and pushed the last line off the card. It now has 7 one-line
   rows and a one-line title. All 4 checked. Tests: 9 passed (safe area included).
+- The build published all 4 (index has 58). Stock: cheat 6, move 7, split 7, scam 3 and sendto 4 (alternating at
+  16:30: 7 days).
 - Today: no slot changes (no format has 10 posts).
   - cheat reaches 10 posts Dec 13 and is judged Dec 18. If its IG median stays under the quiz's 140, 12:30 goes to
     split (TikTok median 699) or move.
