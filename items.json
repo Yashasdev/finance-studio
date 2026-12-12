@@ -9138,5 +9138,680 @@
    "date": "2026-12-11",
    "notes": "PASS: every number recomputed; both splits framed as options."
   }
+ },
+ {
+  "id": "scam-10",
+  "format": "scam",
+  "series": "SPOT THE SCAM #10",
+  "for": "anyone with a boss who texts",
+  "title": "The boss who needs gift cards, fast",
+  "hook": "Your boss texts you to buy gift cards? It's a scam.",
+  "send": "Send this to the coworker who'd do anything the boss asks.",
+  "ask": "Has your work warned you about this one? 👇",
+  "caption": [
+   "🚩 \"I'm in a meeting, can't talk\": so you can't call and check",
+   "🚩 Gift cards, kept quiet, as a \"surprise\" for clients",
+   "🚩 \"Send me photos of the codes\": with the codes, they can spend the money",
+   "",
+   "What the FTC says: gift cards are for gifts, not payments. Before buying anything, call your boss on a number you already have.",
+   "Already sent the codes? Contact the company that issued the gift card right away, keep the card and receipt, and report it at ReportFraud.ftc.gov.",
+   "",
+   "Names, numbers and messages are invented examples."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 017-3308",
+    "initials": "?",
+    "meta": "Text Message · Today 8:47 AM",
+    "time": "8:49"
+   },
+   "b": {
+    "type": "title",
+    "text": "Call your boss *on a number you know.*",
+    "sub": "Not the one that texted you."
+   },
+   "c": {
+    "type": "steps",
+    "title": "If you already sent the codes"
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next \"quick favor.\"",
+    "who": [
+     "Coworker",
+     "New hire",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your boss texts you to buy gift cards? It's a scam.",
+    "cap": "Your \"boss\" wants gift cards? *It's a scam.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "Hi, it's Dana. I'm in a meeting and can't talk. I need a quick favor",
+      "flags": [
+       "can't talk"
+      ],
+      "at": 0,
+      "dur": 0.4
+     },
+     {
+      "msg": "Buy 5 $100 gift cards for our clients. Keep it quiet, it's a surprise. I'll pay you back today",
+      "flags": [
+       "gift cards",
+       "Keep it quiet"
+      ],
+      "at": 0.45
+     },
+     {
+      "msg": "Scratch the back and send me photos of the codes",
+      "flags": [
+       "send me photos of the codes"
+      ],
+      "at": 0.8
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: they can't talk. That's so you can't call and check.",
+    "cap": "Red flag 1: *they can't talk,* so you can't check.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 0,
+      "which": 0,
+      "on": "talk"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: gift cards. The F T C says gift cards are for gifts, not payments.",
+    "cap": "Red flag 2: *gift cards.* For gifts, not payments.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 1,
+      "which": 0,
+      "on": "gift"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: photos of the codes. With the codes, they can spend the money right away.",
+    "cap": "Red flag 3: *send the codes.* They spend it fast.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 2,
+      "which": 0,
+      "on": "codes"
+     }
+    ]
+   },
+   {
+    "say": "Before you buy anything, call your boss on a number you already have, or ask in person.",
+    "cap": "*Call your boss* on a number you already have.",
+    "scene": "b",
+    "add": [
+     {
+      "stamp": "SCAM",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Already sent the codes? Contact the gift card company right away, keep the receipt, and report it to the F T C.",
+    "cap": "Already sent them? *Call the card company.* Report it.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Contact the gift card company",
+      "at": 0.05
+     },
+     {
+      "step": "Keep the card and receipt",
+      "at": 0.4
+     },
+     {
+      "step": "Report: ReportFraud.ftc.gov",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "Send this to the coworker who'd do anything the boss asks.",
+    "cap": "*Send this* to the coworker who'd do anything the boss asks.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "5 * 100 == 500"
+  ],
+  "facts": [
+   {
+    "claim": "Scammers text, email or call pretending to be your boss and ask for an urgent favor: buy gift cards and send the numbers. Use a number you know is real to check.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2026/01/no-thats-not-your-boss-asking-you-buy-gift-cards"
+   },
+   {
+    "claim": "The FTC: gift cards are for gifts, not payments; anyone who demands payment by gift card is a scammer.",
+    "source": "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams"
+   },
+   {
+    "claim": "Once you hand over the gift card number and PIN, the money is gone; call your boss using a known number.",
+    "source": "https://www.consumer.ftc.gov/blog/2021/09/your-boss-isnt-emailing-you-about-gift-card"
+   },
+   {
+    "claim": "If you paid a scammer with a gift card, contact the company that issued the card right away, tell them it was used in a scam, and keep the gift card and receipt; report it at ReportFraud.ftc.gov.",
+    "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   },
+   {
+    "claim": "The name, phone number (555 range) and message text are invented for illustration.",
+    "source": "invented example"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-12",
+   "notes": "Boss-impersonation sourced to the FTC Jan 2026 alert; 'money is gone' to the FTC 2021 boss/gift-card post; 555-0XX numbers can't be real."
+  }
+ },
+ {
+  "id": "scam-11",
+  "format": "scam",
+  "series": "SPOT THE SCAM #11",
+  "for": "anyone with a Social Security number",
+  "title": "The 'your Social Security number is suspended' text",
+  "hook": "A text says your Social Security number is suspended. It's a scam.",
+  "send": "Send this to your parents, before the next scary text.",
+  "ask": "Has anyone in your family gotten this one? 👇",
+  "caption": [
+   "🚩 \"Your Social Security number has been suspended\"",
+   "🚩 A threat of arrest, with a deadline",
+   "🚩 Payment by gift card or wire",
+   "",
+   "What Social Security says: it will never suspend your number, threaten you with arrest, or ask for payment by gift card or wire.",
+   "Don't reply or call the number in the message. Report it at oig.ssa.gov. Already paid? Contact the gift card or wire transfer company you paid through right away, and report it at ReportFraud.ftc.gov.",
+   "",
+   "Numbers and messages are invented examples."
+  ],
+  "scenes": {
+   "a": {
+    "type": "phone",
+    "app": "messages",
+    "contact": "+1 (555) 013-7720",
+    "initials": "#",
+    "meta": "Text Message · Today 2:16 PM",
+    "time": "2:18"
+   },
+   "b": {
+    "type": "title",
+    "text": "Don't reply. *Don't call back.*",
+    "sub": "Look up Social Security's number yourself."
+   },
+   "c": {
+    "type": "steps",
+    "title": "Report it"
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next scary text.",
+    "who": [
+     "Mom",
+     "Dad",
+     "Grandma"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A text says your Social Security number is suspended. It's a scam.",
+    "cap": "Your Social Security number is *\"suspended\"?* *It's a scam.*",
+    "scene": "a",
+    "add": [
+     {
+      "msg": "SOCIAL SECURITY ALERT: Your Social Security number has been suspended due to suspicious activity.",
+      "flags": [
+       "has been suspended"
+      ],
+      "at": 0,
+      "dur": 0.4
+     },
+     {
+      "msg": "Call (555) 014-3388 within 1 hour or a warrant will be issued for your arrest.",
+      "flags": [
+       "a warrant will be issued for your arrest"
+      ],
+      "at": 0.45
+     },
+     {
+      "msg": "To protect your benefits, payment is required by gift card or wire transfer.",
+      "flags": [
+       "gift card or wire transfer"
+      ],
+      "at": 0.8
+     }
+    ]
+   },
+   {
+    "say": "Red flag one: Social Security says it will never suspend your Social Security number.",
+    "cap": "Red flag 1: they *never suspend* your number.",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 1,
+      "bubble": 0,
+      "which": 0,
+      "on": "suspend"
+     }
+    ]
+   },
+   {
+    "say": "Red flag two: a threat of arrest. Social Security says it won't threaten you.",
+    "cap": "Red flag 2: *a threat of arrest.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 2,
+      "bubble": 1,
+      "which": 0,
+      "on": "arrest"
+     }
+    ]
+   },
+   {
+    "say": "Red flag three: pay by gift card or wire. Social Security won't ask for that.",
+    "cap": "Red flag 3: *gift card or wire.*",
+    "scene": "a",
+    "add": [
+     {
+      "flag": 3,
+      "bubble": 2,
+      "which": 0,
+      "on": "gift"
+     }
+    ]
+   },
+   {
+    "say": "Don't reply, and don't call that number. Look up Social Security's number yourself.",
+    "cap": "*Don't call back.* Look up the real number yourself.",
+    "scene": "b",
+    "add": [
+     {
+      "stamp": "SCAM",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Report it at O I G dot S S A dot gov. Already paid? Contact the company you paid through right away.",
+    "cap": "Report it. Already paid? *Contact the company you paid through.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Report: oig.ssa.gov",
+      "at": 0.05
+     },
+     {
+      "step": "Already paid? Call the gift card or wire company",
+      "at": 0.45
+     },
+     {
+      "step": "Report: ReportFraud.ftc.gov",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "Send this to your parents, before the next scary text.",
+    "cap": "*Send this* to your parents before the next scary text.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1 == 1"
+  ],
+  "facts": [
+   {
+    "claim": "Social Security will never suspend your Social Security number, threaten you with arrest or legal action, or require payment by gift card, prepaid debit card, wire transfer, internet currency or cash by mail.",
+    "source": "https://www.ssa.gov/scam/ ; https://oig.ssa.gov/scam-alerts/2025-07-17-widespread-social-security-scam-texts/ ; https://oig.ssa.gov/scam-alerts/2026-08-31-protect-your-social-security-number/"
+   },
+   {
+    "claim": "Social Security numbers do not get suspended.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2018/09/your-social-security-number-isnt-suspended-ever"
+   },
+   {
+    "claim": "Scammers pretend to be from Social Security by phone, text, email or letter and use fear (suspension, arrest) to get money or personal information.",
+    "source": "https://oig.ssa.gov/scam-alerts/2025-07-17-widespread-social-security-scam-texts/"
+   },
+   {
+    "claim": "Report Social Security impersonation scams to the SSA Office of the Inspector General at oig.ssa.gov.",
+    "source": "https://oig.ssa.gov/report/"
+   },
+   {
+    "claim": "If you paid a scammer with a gift card or wire transfer, contact the gift card issuer or the wire transfer company right away; report scams at ReportFraud.ftc.gov.",
+    "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   },
+   {
+    "claim": "The phone numbers (555 range) and message text are invented for illustration.",
+    "source": "invented example"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-12",
+   "notes": "Beat 5 now says contact the company you paid through (gift card or wire), not just your bank; dead OIG link replaced with the 2025-07-17 and 2026-08-31 OIG alerts; FTC 'SSNs don't get suspended' added."
+  }
+ },
+ {
+  "id": "split-12",
+  "format": "split",
+  "series": "ROOMMATE MATH #12",
+  "speed": 0.92,
+  "for": "anyone chipping in on a group gift",
+  "title": "One friend can only chip in $20. Who covers the rest?",
+  "hook": "A $200 group gift. Five friends. One of them can only chip in $20.",
+  "send": "Send this to the group chat planning the gift.",
+  "ask": "Cover the gap, or buy a cheaper gift? 👇",
+  "caption": [
+   "Example: a $200 group gift, five friends, and one friend who can chip in $20.",
+   "Split evenly: $200 ÷ 5 = $40 each.",
+   "That friend puts in $20, which leaves $180. $180 ÷ 4 = $45 each for the other four: $5 more.",
+   "Or keep everyone else at $40 and buy a $180 gift: 4 × $40 + $20 = $180.",
+   "Neither way is the rule. Ask before anyone buys.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Split it *evenly?*",
+    "people": [
+     {
+      "name": "Each friend",
+      "sub": "4 friends",
+      "num": "?"
+     },
+     {
+      "name": "Short on cash",
+      "sub": "1 friend",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before anyone buys the gift.",
+    "who": [
+     "Group chat",
+     "Gift planner",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A two hundred dollar group gift. Five friends. One of them can only chip in twenty dollars.",
+    "cap": "*$200* gift. *5 friends.* One can only chip in *$20.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split it evenly: two hundred divided by five is forty dollars each.",
+    "cap": "Evenly: *$40 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$40",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "num": "$40",
+      "red": true,
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "That friend puts in twenty. That leaves a hundred eighty for the other four.",
+    "cap": "They put in *$20.* That leaves *$180.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$20",
+      "ok": true,
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "A hundred eighty divided by four is forty-five each. Five dollars more for everyone else.",
+    "cap": "*$45 each* for the other four. *$5 more.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$45",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "Or keep everyone else at forty, and buy a gift that costs a hundred eighty instead.",
+    "cap": "Or a *$180 gift:* 4 × $40 + $20.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Or a *$180* gift?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$40",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Neither way is the rule. Ask before anyone buys, not after.",
+    "cap": "Neither is the rule. *Ask before anyone buys.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the group chat planning the gift.",
+    "cap": "*Send this* to the group chat planning the gift.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "200 / 5 == 40",
+   "200 - 20 == 180",
+   "180 / 4 == 45",
+   "45 - 40 == 5",
+   "4 * 40 + 20 == 180",
+   "45 * 4 + 20 == 200"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and both options are presented as choices, not rules.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-12",
+   "notes": "PASS: every number recomputed; both options framed as choices."
+  }
+ },
+ {
+  "id": "split-13",
+  "format": "split",
+  "series": "ROOMMATE MATH #13",
+  "speed": 0.92,
+  "for": "roommates splitting a winter bill",
+  "title": "One roommate works from home. Same electric bill?",
+  "hook": "A $180 electric bill. You're out all day. Your roommate works from home.",
+  "send": "Send this to the roommate who works from home.",
+  "ask": "Split it evenly, or not? 👇",
+  "caption": [
+   "Example: a $180 winter electric bill. One roommate is out all day; the other works from home.",
+   "Split evenly: $180 ÷ 2 = $90 each.",
+   "Say $60 of it comes from being home all day (heat, lights, cooking). Split the other $120 evenly: $60 each.",
+   "Then the roommate at home adds the $60: $60 for you, $120 for them.",
+   "Neither way is the rule. Agree before the winter bills come.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Split it *evenly?*",
+    "people": [
+     {
+      "name": "You",
+      "sub": "out all day",
+      "num": "?"
+     },
+     {
+      "name": "Roommate",
+      "sub": "works from home",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the winter bills come.",
+    "who": [
+     "Roommate",
+     "Group chat",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A one hundred eighty dollar electric bill. You're out all day. Your roommate works from home.",
+    "cap": "*$180* bill. You're out all day. *They work from home.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split it evenly, and that's ninety dollars each.",
+    "cap": "Evenly: *$90 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$90",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "num": "$90",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Now say sixty dollars of it comes from being home all day: the heat, the lights, the cooking.",
+    "cap": "Say *$60* of it is from being home all day.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Who pays the *extra $60?*",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0.1
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "Split the other hundred twenty evenly: sixty each. Then the roommate at home adds the sixty.",
+    "cap": "Split *$120:* $60 each. *+$60* for the one at home.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$60",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "That's sixty dollars for you, and a hundred twenty for your roommate.",
+    "cap": "*$60* for you. *$120* for them.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$120",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Neither way is the rule. Agree before the winter bills come.",
+    "cap": "Neither is the rule. *Agree before the winter bills come.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the roommate who works from home.",
+    "cap": "*Send this* to the roommate who works from home.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "180 / 2 == 90",
+   "180 - 60 == 120",
+   "120 / 2 == 60",
+   "60 + 60 == 120",
+   "60 + 120 == 180"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: the $180 bill and the $60 daytime share are assumed examples, not measured figures; both splits are presented as options, not rules.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-12",
+   "notes": "PASS: every number recomputed; $60 framed as an assumption. 'laptop' swapped for 'cooking' (optional note)."
+  }
  }
 ]
