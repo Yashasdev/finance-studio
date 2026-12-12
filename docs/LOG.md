@@ -45,6 +45,8 @@ Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 dire
   - split-13: "the laptop" became "the cooking" (a laptop uses little power).
 - Layout: scam-11's red flag 3 marker pointed at a word not in the caption (preview error); fixed. Checked stills of
   all 4. Tests: 9 passed (safe area included).
+- The build published all 4 (index has 62). Stock: cheat 6, move 7, split 9, scam 5 and sendto 4 (alternating at
+  16:30: 9 days).
 - Today: no slot changes (no format has 10 posts). cheat reaches 10 posts Dec 13 and is judged Dec 18 (IG median 71
   vs the quiz's 140 so far; if it holds, 12:30 goes to split or move). Tomorrow is Sunday: weekly research and one
   experiment (lead candidate: the exact-age cheat-sheet hook at about 20 s, Dec 11 idea 1).
