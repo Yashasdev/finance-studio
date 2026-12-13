@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ITEMS = ROOT / "items.json"
-SCENES = {"title", "phone", "sheet", "receipt", "big", "bars", "steps", "compare", "send", "story", "split"}
+SCENES = {"title", "phone", "sheet", "receipt", "big", "bars", "steps", "compare", "send", "story", "split", "race"}
 BANNED = ["guaranteed", "risk-free", "risk free", "you will have", "get rich", "financial advice"]
 
 

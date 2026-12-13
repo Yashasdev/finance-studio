@@ -10433,5 +10433,821 @@
    "date": "2026-12-13",
    "notes": "Script right (IRS Pub 550: account-opening gifts are interest, 1099-INT). Off-claim sources replaced: St. Louis Fed, IRS Pub 550, CFPB monthly fees, Reg DD 1030.8."
   }
+ },
+ {
+  "id": "race-01",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #1",
+  "for": "anyone saving up in 2027",
+  "title": "$20 a week vs $100 a month: who gets to $1,000 first?",
+  "hook": "Race your friend in 2027. First to $1,000 wins.",
+  "send": "Send this to the friend you'd race in 2027.",
+  "ask": "Weekly or monthly: which one are you? 👇",
+  "caption": [
+   "Example race from January 1, 2027: you save $20 every week, your friend saves $100 on the 1st of every month.",
+   "End of March: you have $260 (13 weeks), your friend has $300 (3 months).",
+   "October 1: your friend's 10th deposit makes $1,000. You have $800 (40 weeks).",
+   "December 10: your 50th deposit makes $1,000.",
+   "Why: $100 a month is $1,200 a year. $20 a week is $1,040 over 52 weeks.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First to *$1,000* wins.",
+    "clock": "JAN 1, 2027",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$20 every week",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$100 every month",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before January 1.",
+    "who": [
+     "Best friend",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Race your friend in twenty twenty-seven. First to a thousand dollars wins.",
+    "cap": "Race your friend in 2027. *First to $1,000 wins.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You save twenty dollars every week. Your friend saves a hundred dollars once a month.",
+    "cap": "You: *$20 a week.* Your friend: *$100 a month.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "By the end of March, you have two hundred sixty. Your friend has three hundred.",
+    "cap": "End of March: *$260* vs *$300.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 260,
+      "clock": "END OF MARCH",
+      "at": 0.15,
+      "dur": 1.4
+     },
+     {
+      "lane": 1,
+      "to": 300,
+      "at": 0.15,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "say": "On October first, your friend's tenth deposit makes a thousand. You're at eight hundred.",
+    "cap": "October 1: your friend hits *$1,000.* You: *$800.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 800,
+      "clock": "OCT 1",
+      "at": 0.1,
+      "dur": 1.6
+     },
+     {
+      "lane": 1,
+      "to": 1000,
+      "at": 0.1,
+      "dur": 1.6
+     },
+     {
+      "win": 1,
+      "tag": "FIRST TO $1,000",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "You get there on December tenth, with your fiftieth deposit.",
+    "cap": "You get there *December 10,* deposit #50.",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1000,
+      "clock": "DEC 10",
+      "at": 0.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "say": "Why? A hundred a month is twelve hundred a year. Twenty a week is ten forty over fifty-two weeks.",
+    "cap": "$100 a month: *$1,200 a year.* $20 a week: *$1,040* over 52 weeks.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "$1,200 a year *beats* $1,040.",
+      "at": 0.1
+     }
+    ]
+   },
+   {
+    "say": "So compare yearly totals, not the size of each deposit.",
+    "cap": "Compare *yearly totals,* not each deposit.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend you'd race in twenty twenty-seven.",
+    "cap": "*Send this* to the friend you'd race in 2027.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "13 * 20 == 260",
+   "3 * 100 == 300",
+   "31 + 28 + 31 == 90",
+   "1 + 12 * 7 == 85",
+   "1 + 13 * 7 > 90",
+   "31+28+31+30+31+30+31+31+30 + 1 == 274",
+   "(274 - 1) // 7 + 1 == 40",
+   "40 * 20 == 800",
+   "10 * 100 == 1000",
+   "1 + 49 * 7 == 344",
+   "334 + 10 == 344",
+   "50 * 20 == 1000",
+   "12 * 100 == 1200",
+   "52 * 20 == 1040"
+  ],
+  "facts": [
+   {
+    "claim": "Calendar: 2027 is not a leap year; March 31 is day 90, October 1 is day 274, December 10 is day 344. Weekly deposits on days 1, 8, 15...; monthly deposits on the 1st.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "PASS: every total and 2027 date recomputed (Jan 1 a Friday; 13/3, 40/10, 50th deposit Dec 10). Applied: 'fiftieth deposit' (not 'fifty weeks'); $1,040 'over 52 weeks' (2027 has 53 Fridays)."
+  }
+ },
+ {
+  "id": "race-02",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #2",
+  "for": "anyone who feels behind on saving",
+  "title": "A $400 head start vs saving more each week",
+  "hook": "Your friend has a $400 head start. You have $0. First to $1,000 wins.",
+  "send": "Send this to the friend who's ahead of you right now.",
+  "ask": "Head start or bigger steps: which one are you? 👇",
+  "caption": [
+   "Example race: your friend starts with $400 and adds $20 a week. You start at $0 and add $40 a week.",
+   "Week 10: your friend $600, you $400.",
+   "Week 20: $800 each.",
+   "Week 25: you hit $1,000. Your friend gets there at week 30.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "A *$400* head start. First to *$1,000.*",
+    "clock": "WEEK 0",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "starts at $0, +$40 a week",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "starts at $400, +$20 a week",
+      "from": 400
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they get too comfortable.",
+    "who": [
+     "Best friend",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your friend has a four hundred dollar head start. You have zero. First to a thousand wins.",
+    "cap": "Your friend: *$400 head start.* You: *$0.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Your friend adds twenty dollars a week. You add forty.",
+    "cap": "Your friend adds *$20 a week.* You add *$40.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "After ten weeks, your friend has six hundred. You have four hundred.",
+    "cap": "Week 10: *$600* vs *$400.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 400,
+      "clock": "WEEK 10",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 600,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "At week twenty, you catch up. Eight hundred each.",
+    "cap": "Week 20: *$800 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 800,
+      "clock": "WEEK 20",
+      "at": 0.15,
+      "dur": 1.2
+     },
+     {
+      "lane": 1,
+      "to": 800,
+      "at": 0.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "say": "At week twenty-five, you hit a thousand. Your friend gets there at week thirty.",
+    "cap": "Week 25: *you hit $1,000.* Your friend: *week 30.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1000,
+      "clock": "WEEK 25",
+      "at": 0.1,
+      "dur": 1.2
+     },
+     {
+      "lane": 1,
+      "to": 900,
+      "at": 0.1,
+      "dur": 1.2
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $1,000",
+      "at": 0.45
+     }
+    ]
+   },
+   {
+    "say": "A head start helps. But keep going, and the bigger weekly amount catches up.",
+    "cap": "A head start helps. *The bigger weekly amount catches up.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who's ahead of you right now.",
+    "cap": "*Send this* to the friend who's ahead of you right now.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "10 * 40 == 400",
+   "400 + 10 * 20 == 600",
+   "20 * 40 == 800",
+   "400 + 20 * 20 == 800",
+   "25 * 40 == 1000",
+   "400 + 25 * 20 == 900",
+   "400 + 30 * 20 == 1000"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "PASS: lane totals at weeks 10/20/25/30 recomputed."
+  }
+ },
+ {
+  "id": "race-03",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #3",
+  "for": "anyone getting a paycheck",
+  "title": "Save first vs save what's left",
+  "hook": "Same paycheck. You save first. Your friend saves what's left. First to $1,000 wins.",
+  "send": "Send this to the friend who saves whatever's left.",
+  "ask": "Do you save first or save what's left? 👇",
+  "caption": [
+   "Example race, paid every two weeks: you move $50 to savings on payday, before spending. Your friend saves what's left at the end, $20 a payday in this example.",
+   "Payday 10: you $500, your friend $200.",
+   "Payday 20 (about 9 months): you hit $1,000. Your friend has $400.",
+   "Your friend needs 50 paydays, about two years.",
+   "Some people set up an automatic transfer on payday so saving happens first (CFPB).",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "Save first, or *save what's left?*",
+    "clock": "PAYDAY 0",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "save $50 first, every payday",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "save what's left: $20",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their next payday.",
+    "who": [
+     "Coworker",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Same paycheck. You save first. Your friend saves what's left. First to a thousand dollars wins.",
+    "cap": "You save *first.* Your friend saves *what's left.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Every payday, you move fifty dollars to savings before spending anything.",
+    "cap": "Every payday: *$50 to savings first.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Your friend saves whatever's left at the end. In this example, that's twenty dollars a payday.",
+    "cap": "Your friend: whatever's left. *Here, $20.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "After ten paydays, you have five hundred. Your friend has two hundred.",
+    "cap": "Payday 10: *$500* vs *$200.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 500,
+      "clock": "PAYDAY 10",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 200,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "You hit a thousand at payday twenty, about nine months in. Your friend has four hundred.",
+    "cap": "Payday 20: *you hit $1,000.* Your friend: *$400.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1000,
+      "clock": "PAYDAY 20",
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 400,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $1,000",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Your friend needs fifty paydays. That's about two years.",
+    "cap": "Your friend needs *50 paydays: about two years.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1000,
+      "clock": "PAYDAY 50",
+      "at": 0.15,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "say": "Some people set up an automatic transfer on payday, so saving happens first.",
+    "cap": "Some people set an *automatic transfer* on payday.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who saves whatever's left.",
+    "cap": "*Send this* to the friend who saves whatever's left.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "10 * 50 == 500",
+   "10 * 20 == 200",
+   "20 * 50 == 1000",
+   "20 * 20 == 400",
+   "round(20 * 2 * 7 / 30.44, 1) == 9.2",
+   "50 * 20 == 1000",
+   "round(50 * 2 / 52, 2) == 1.92"
+  ],
+  "facts": [
+   {
+    "claim": "Setting up automatic transfers to savings (for example on payday) is a common way to save first.",
+    "source": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
+   },
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "PASS: 20 paydays about 9 months, 50 about two years; CFPB emergency-fund guide supports automatic transfers."
+  }
+ },
+ {
+  "id": "race-04",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #4",
+  "for": "anyone who buys lunch most days",
+  "title": "Packing lunch 3 days a week vs $20 a week",
+  "hook": "Race to $600. You pack lunch three days a week. Your friend saves $20 a week.",
+  "send": "Send this to the friend who buys lunch every day.",
+  "ask": "Pack or buy: what's your lunch? 👇",
+  "caption": [
+   "Example race: buying lunch costs an example $14, packing it about $4, so each packed lunch saves $10.",
+   "Three packed lunches a week: $30 saved. Your friend saves $20 a week.",
+   "Week 10: you $300, your friend $200.",
+   "Week 20: you hit $600. Your friend gets there at week 30.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "Packed lunch vs *$20 a week.*",
+    "clock": "WEEK 0",
+    "goal": 600,
+    "goal_label": "Goal: *$600*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "pack lunch 3 days a week",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$20 a week",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their next lunch order.",
+    "who": [
+     "Coworker",
+     "Roommate",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Race to six hundred dollars. You pack lunch three days a week. Your friend saves twenty dollars a week.",
+    "cap": "Race to *$600.* Packed lunch vs *$20 a week.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Buying lunch costs an example fourteen dollars. Packing it, about four. That's ten dollars saved each time.",
+    "cap": "Bought: *$14.* Packed: *about $4.* Saved: *$10.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Three packed lunches a week is thirty dollars saved.",
+    "cap": "3 packed lunches: *$30 a week.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "At week ten, you have three hundred. Your friend has two hundred.",
+    "cap": "Week 10: *$300* vs *$200.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 300,
+      "clock": "WEEK 10",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 200,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "You hit six hundred at week twenty. Your friend gets there at week thirty.",
+    "cap": "Week 20: *you hit $600.* Your friend: *week 30.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 600,
+      "clock": "WEEK 20",
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 400,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $600",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Small swaps add up when they happen every week.",
+    "cap": "Small swaps add up *every week.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who buys lunch every day.",
+    "cap": "*Send this* to the friend who buys lunch every day.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "14 - 4 == 10",
+   "3 * 10 == 30",
+   "10 * 30 == 300",
+   "10 * 20 == 200",
+   "20 * 30 == 600",
+   "20 * 20 == 400",
+   "30 * 20 == 600"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "PASS: $10 per packed lunch, totals at weeks 10/20/30 recomputed."
+  }
+ },
+ {
+  "id": "race-05",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #5",
+  "for": "anyone starting a savings challenge",
+  "title": "$20 every week vs $1 more each week",
+  "hook": "Race to $1,000: $20 every week, or $1 more each week?",
+  "send": "Send this to the friend starting a savings challenge in 2027.",
+  "ask": "Which plan would you pick? 👇",
+  "caption": [
+   "Example race: you save $20 every week. Your friend saves $1 in week 1, $2 in week 2, $3 in week 3, and so on.",
+   "Week 10: you $200, your friend $55.",
+   "Week 39: $780 each.",
+   "Week 45: your friend passes $1,000 ($1,035). You get there at week 50.",
+   "The catch: the last weeks are big. Week 52 alone is $52.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "$20 a week, or *$1 more each week?*",
+    "clock": "WEEK 0",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$20 every week",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$1, then $2, then $3...",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before January 1.",
+    "who": [
+     "Best friend",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Race to a thousand dollars. Twenty dollars every week, or one dollar more each week?",
+    "cap": "Race to *$1,000:* $20 a week, or *$1 more each week?*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You save twenty every week. Your friend saves one dollar in week one, two in week two, three in week three, and so on.",
+    "cap": "Your friend: *$1, then $2, then $3,* and so on.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "At week ten, you have two hundred. Your friend has fifty-five.",
+    "cap": "Week 10: *$200* vs *$55.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 200,
+      "clock": "WEEK 10",
+      "at": 0.15,
+      "dur": 1.2
+     },
+     {
+      "lane": 1,
+      "to": 55,
+      "at": 0.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "say": "At week thirty-nine, your friend catches up. Seven hundred eighty each.",
+    "cap": "Week 39: *$780 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 780,
+      "clock": "WEEK 39",
+      "at": 0.15,
+      "dur": 1.4
+     },
+     {
+      "lane": 1,
+      "to": 780,
+      "at": 0.15,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "say": "At week forty-five, your friend passes a thousand. You get there at week fifty.",
+    "cap": "Week 45: *your friend passes $1,000.* You: *week 50.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 900,
+      "clock": "WEEK 45",
+      "at": 0.1,
+      "dur": 1.2
+     },
+     {
+      "lane": 1,
+      "to": 1035,
+      "at": 0.1,
+      "dur": 1.2
+     },
+     {
+      "win": 1,
+      "tag": "FIRST TO $1,000",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "The catch: those last weeks are big. Week fifty-two alone is fifty-two dollars.",
+    "cap": "The catch: *week 52 alone is $52.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend starting a savings challenge in twenty twenty-seven.",
+    "cap": "*Send this* to the friend starting a savings challenge in 2027.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "10 * 20 == 200",
+   "10 * 11 // 2 == 55",
+   "39 * 20 == 780",
+   "39 * 40 // 2 == 780",
+   "45 * 46 // 2 == 1035",
+   "44 * 45 // 2 == 990",
+   "45 * 20 == 900",
+   "50 * 20 == 1000",
+   "52 * 53 // 2 == 1378"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "PASS: 1+...+n totals (55, 780 tie at week 39, 1,035 at week 45) recomputed; bar is clamped at the goal."
+  }
  }
 ]

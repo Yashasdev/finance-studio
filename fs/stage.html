@@ -182,6 +182,31 @@
   .split .tg.ok { border-color: var(--lime-d); background: var(--lime); }
   .split .fine { position: absolute; left: 44px; right: 44px; bottom: 20px; font-size: 24px; color: var(--muted); text-align: center; }
 
+  /* race (Race Your Friend, from the Dec 13, 2026 weekly research): a cream card, a serif headline, a clock line, two lanes
+     with a running total and a bar toward a goal flag; elements {lane, to, dur?} run a total up, {clock} and {head} swap
+     text, {win, tag} marks the winner */
+  .race { position: absolute; left: 20px; right: 20px; top: 60px; height: 860px; background: #f6efe0; border-radius: 30px; padding: 46px 44px 0;
+          box-sizing: border-box; box-shadow: 0 30px 60px rgba(40,30,20,.2); }
+  .race h1 { margin: 0; font-family: Serif; font-weight: normal; font-size: 70px; line-height: 1.08; min-height: 160px; }
+  .race h1 em { font-style: normal; color: var(--red); }
+  .race h1 b { font-weight: normal; color: #2a62c9; }
+  .race .clock { position: absolute; left: 44px; right: 44px; top: 262px; text-align: center; font-family: Mono; font-weight: 800; font-size: 34px;
+                 letter-spacing: 4px; color: var(--muted); }
+  .race .lane { position: absolute; left: 44px; right: 44px; height: 200px; }
+  .race .lane svg.fg { position: absolute; left: 0; top: 4px; width: 96px; height: 140px; }
+  .race .lane .nm { position: absolute; left: 116px; top: 4px; font-weight: 800; font-size: 34px; white-space: nowrap; }
+  .race .lane .sb { position: absolute; left: 116px; top: 48px; font-size: 26px; color: var(--muted); white-space: nowrap; }
+  .race .lane .ct { position: absolute; right: 0; top: -4px; font-family: Mono; font-weight: 800; font-size: 60px; white-space: nowrap; }
+  .race .lane .trk { position: absolute; left: 116px; right: 74px; top: 100px; height: 40px; background: #e6dcc6; border: 5px solid var(--ink);
+                     border-radius: 22px; overflow: hidden; }
+  .race .lane .fill { height: 100%; width: 0; background: var(--lime); }
+  .race .lane.b .fill { background: #93c5fd; }
+  .race .lane svg.flag { position: absolute; right: 0; top: 66px; width: 64px; height: 90px; }
+  .race .lane .won { position: absolute; left: 116px; top: 154px; background: var(--lime); border-radius: 30px; padding: 4px 20px; font-weight: 900;
+                     font-size: 28px; letter-spacing: 2px; white-space: nowrap; opacity: 0; transform-origin: 0 50%; }
+  .race .goal { position: absolute; left: 44px; right: 44px; top: 752px; text-align: center; font-family: Serif; font-size: 40px; }
+  .race .fine { position: absolute; left: 44px; right: 44px; bottom: 20px; font-size: 24px; color: var(--muted); text-align: center; }
+
   /* send card (the ending) */
   .send { position: absolute; left: 30px; right: 30px; top: 200px; background: var(--paper); border-radius: 34px; padding: 50px 46px;
           box-shadow: 0 30px 60px rgba(40,30,20,.22); text-align: center; }
@@ -401,6 +426,33 @@ B.split = (c, els) => {
   el.reset = () => { h1.innerHTML = rich(c.head || '');
     pps.forEach((d, k) => { const q = c.people[k], tg = d.querySelector('.tg'); tg.textContent = q.num || ''; d.querySelector('.sb').textContent = q.sub || '';
       tg.classList.toggle('red', !!q.red); tg.classList.toggle('ok', !!q.ok); tg.style.transform = 'none'; }); };
+  return el;
+};
+B.race = (c, els) => {
+  const fig = (k) => `<svg class="fg" viewBox="0 0 130 190"><circle cx="65" cy="48" r="40" fill="#efc9a0" stroke="#15171c" stroke-width="6"/>
+    <rect x="17" y="98" width="96" height="88" rx="40" fill="${k ? '#93c5fd' : '#a6e22e'}" stroke="#15171c" stroke-width="6"/>
+    <circle cx="52" cy="46" r="5" fill="#15171c"/><circle cx="78" cy="46" r="5" fill="#15171c"/></svg>`;
+  const flag = `<svg class="flag" viewBox="0 0 64 90"><rect x="6" y="4" width="6" height="84" fill="#15171c"/>
+    <path d="M12 6 H58 V36 H12 Z" fill="#fff" stroke="#15171c" stroke-width="4"/><path d="M12 6 H35 V21 H12 Z M35 21 H58 V36 H35 Z" fill="#15171c"/></svg>`;
+  const goal = c.goal, lanes = (c.lanes || []).slice(0, 2);
+  const L = lanes.map((q, k) => `<div class="lane ${k ? 'b' : 'a'}" style="top:${k ? 528 : 322}px">${fig(k)}<div class="nm">${esc(q.name)}</div>
+    <div class="sb">${esc(q.sub || '')}</div><div class="ct"></div><div class="trk"><div class="fill"></div></div>${flag}<div class="won"></div></div>`).join('');
+  const el = $(`<div class="scene"><div class="race" data-safe="box"><h1>${rich(c.head || '')}</h1><div class="clock"></div>${L}
+    <div class="goal">${rich(c.goal_label || '')}</div><div class="fine">${esc(c.fine || 'Example numbers. Not advice.')}</div></div></div>`);
+  const h1 = el.querySelector('h1'), clock = el.querySelector('.clock'), ls = [...el.querySelectorAll('.lane')];
+  const show = (k, v) => { const d = ls[k]; if (!d) return; d.querySelector('.ct').textContent = money(v, 0);
+    d.querySelector('.fill').style.width = (100 * clamp(v / goal)) + '%'; };
+  const cur = lanes.map((q) => q.from || 0);
+  for (const e of els) {
+    if (e.lane !== undefined && e.to !== undefined) { const k = e.lane, from = cur[k], to = e.to; cur[k] = to;
+      e.draw = (p) => { if (p > 0) show(k, from + (to - from) * ease(p)); if (p > 0 && e.clock) clock.textContent = e.clock; }; }
+    else if (e.clock) e.draw = (p) => { if (p > 0) clock.textContent = e.clock; };
+    if (e.head) e.draw = (p) => { if (p > 0) h1.innerHTML = rich(e.head); };
+    if (e.win !== undefined) { const d = ls[e.win]; const w = d && d.querySelector('.won');
+      e.draw = (p) => { if (!w || p <= 0) return; w.textContent = e.tag || 'WINNER'; w.style.opacity = 1; w.style.transform = `scale(${back(p * 2.5)})`; }; }
+  }
+  el.reset = () => { h1.innerHTML = rich(c.head || ''); clock.textContent = c.clock || '';
+    lanes.forEach((q, k) => { show(k, q.from || 0); const w = ls[k].querySelector('.won'); w.style.opacity = 0; w.style.transform = 'none'; }); };
   return el;
 };
 B.send = (c) => {
