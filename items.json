@@ -9813,5 +9813,625 @@
    "date": "2026-12-12",
    "notes": "PASS: every number recomputed; $60 framed as an assumption. 'laptop' swapped for 'cooking' (optional note)."
   }
+ },
+ {
+  "id": "split-14",
+  "format": "split",
+  "series": "ROOMMATE MATH #14",
+  "speed": 0.92,
+  "priority": true,
+  "for": "anyone going on a road trip with a friend",
+  "title": "Gas vs snacks: are you even?",
+  "hook": "Road trip for two. Your friend paid $80 of gas. You bought $30 of snacks. Are you even?",
+  "send": "Send this to the friend who thinks snacks count as gas money.",
+  "ask": "Do snacks count as gas money? 👇",
+  "caption": [
+   "Example: a road trip for two. One friend paid $80 of gas, the other paid $30 of snacks.",
+   "Whole trip: $80 + $30 = $110. Split two ways: $55 each.",
+   "The snack friend paid $30, so they still owe $25. The driver paid $80, so they get $25 back.",
+   "Or take turns paying. Agree before you leave.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Gas vs snacks. *Even?*",
+    "people": [
+     {
+      "name": "Driver",
+      "sub": "paid the gas",
+      "num": "$80",
+      "red": true
+     },
+     {
+      "name": "You",
+      "sub": "paid the snacks",
+      "num": "$30"
+     }
+    ]
+   },
+   "b": {
+    "type": "steps",
+    "title": "The trip math"
+   },
+   "c": {
+    "type": "split",
+    "frame": "table",
+    "head": "$55 each. **You owe $25.**",
+    "people": [
+     {
+      "name": "Driver",
+      "sub": "gets $25 back",
+      "num": "$55",
+      "ok": true
+     },
+     {
+      "name": "You",
+      "sub": "owe $25 more",
+      "num": "$55",
+      "ok": true
+     }
+    ]
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next road trip.",
+    "who": [
+     "Driver friend",
+     "Snack friend",
+     "Group chat"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Road trip for two. Your friend paid eighty dollars of gas. You bought thirty dollars of snacks. Are you even?",
+    "cap": "Your friend: *$80 of gas.* You: *$30 of snacks.* Even?",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Add it up. Eighty plus thirty is a hundred ten dollars for the whole trip.",
+    "cap": "Whole trip: *$110.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "$80 + $30 = *$110*",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Split two ways, that's fifty-five dollars each.",
+    "cap": "Split two ways: *$55 each.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "$110 ÷ 2 = *$55 each*",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "You paid thirty, so you still owe twenty-five. Your friend paid eighty, so they get twenty-five back.",
+    "cap": "You paid $30: *you owe $25.* They get *$25 back.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Snacks count. They just don't cancel out the gas.",
+    "cap": "Snacks count. *They don't cancel out the gas.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Some friends just take turns paying instead. Agree before you leave.",
+    "cap": "Or take turns paying. *Agree before you leave.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who thinks snacks count as gas money.",
+    "cap": "*Send this* to the friend who thinks snacks count as gas money.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "80 + 30 == 110",
+   "110 / 2 == 55",
+   "55 - 30 == 25",
+   "80 - 55 == 25",
+   "55 * 2 == 110"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and the equal split is presented as one option (taking turns is another), not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "PASS: every number recomputed; equal split and taking turns presented as options."
+  }
+ },
+ {
+  "id": "split-15",
+  "format": "split",
+  "series": "ROOMMATE MATH #15",
+  "speed": 0.92,
+  "priority": true,
+  "for": "anyone booking a group trip",
+  "title": "One friend drops out of the cabin. Who pays their share?",
+  "hook": "Four friends, a $1,200 cabin, all on one friend's card. A week before, one friend drops out.",
+  "send": "Send this to the friend who always books the trip.",
+  "ask": "Should the friend who drops out still pay? 👇",
+  "caption": [
+   "Example: a $1,200 cabin for four friends, booked on one friend's card, and the booking can't be refunded.",
+   "Split four ways: $1,200 ÷ 4 = $300 each.",
+   "One friend drops out. Option 1: they still pay their $300, since the spot was held.",
+   "Option 2: the other three cover it. $1,200 ÷ 3 = $400 each, $100 more.",
+   "Option 3: find someone to take the spot.",
+   "None of these is the rule. Agree on what happens before anyone books.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "One friend drops out. *Who pays?*",
+    "people": [
+     {
+      "name": "3 friends",
+      "sub": "still going",
+      "num": "$300 each"
+     },
+     {
+      "name": "Dropout",
+      "sub": "1 friend",
+      "num": "$300?",
+      "red": true
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before anyone books.",
+    "who": [
+     "Trip planner",
+     "Group chat",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Four friends, a twelve hundred dollar cabin, all on one friend's card. A week before, one friend drops out.",
+    "cap": "*$1,200* cabin. *4 friends.* One drops out.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split four ways, it was three hundred dollars each. And the booking can't be refunded.",
+    "cap": "Four ways: *$300 each.* No refunds.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$300 each",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "One option: the friend who dropped out still pays three hundred, because their spot was held.",
+    "cap": "Option 1: they still pay *$300.* The spot was held.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$300",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Another: the other three cover it. Twelve hundred divided by three is four hundred each, a hundred dollars more.",
+    "cap": "Option 2: the three cover it. *$400 each,* $100 more.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Or the three *cover it?*",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$400 each",
+      "at": 0.45
+     },
+     {
+      "who": 1,
+      "num": "$0",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Or find someone else to take the spot.",
+    "cap": "Option 3: *find someone to take the spot.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "None of these is the rule. Agree on what happens before anyone books.",
+    "cap": "None is the rule. *Agree before anyone books.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who always books the trip.",
+    "cap": "*Send this* to the friend who always books the trip.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1200 / 4 == 300",
+   "1200 / 3 == 400",
+   "400 - 300 == 100",
+   "300 * 4 == 1200",
+   "400 * 3 == 1200"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example, the non-refundable booking is part of the example, and the options are presented as choices, not rules.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "Math right. 'Neither' became 'None of these' (three options)."
+  }
+ },
+ {
+  "id": "move-15",
+  "format": "move",
+  "series": "THE MONEY MOVE #15",
+  "for": "anyone giving or getting gift cards this month",
+  "title": "Why stores love selling gift cards",
+  "hook": "Why do stores love selling you gift cards?",
+  "send": "Send this to the friend with a drawer full of gift cards.",
+  "ask": "How many half-used gift cards do you have? 👇",
+  "caption": [
+   "A store gets paid the day a gift card is sold, even if nothing is bought for months.",
+   "Some cards never get fully spent. Example: a $50 card with $8 left on it that never gets used.",
+   "Some shoppers end up spending more than the card's value.",
+   "Federal rules: most store gift cards can't expire for at least five years from when money was loaded, and an inactivity fee is only allowed after a year of no use.",
+   "The move: use them, or check the balance before they get forgotten.",
+   "",
+   "Example numbers. No company named. General info from the CFPB and the FDIC. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "gift",
+    "label": "Why stores *love gift cards*",
+    "num": "Why?",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Paid *the day it's sold*",
+    "num": "$50 now",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "gift",
+    "label": "Some cards *never get fully spent*",
+    "num": "$8 left",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "store",
+    "label": "Some shoppers *spend more than the card*",
+    "num": "$50 + more",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "clock",
+    "label": "Most store cards: *good for 5+ years*",
+    "num": "5 years",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "gift",
+    "label": "The move: *spend it or check the balance*",
+    "num": "Use it",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "g": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before those cards get forgotten.",
+    "who": [
+     "Gift card friend",
+     "Sibling",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Why do stores love selling you gift cards?",
+    "cap": "Why do stores *love* selling you *gift cards?*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "First, the store gets paid the day the card is sold, even if nothing is bought for months.",
+    "cap": "The store gets paid *the day it's sold.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Second, some cards never get fully spent. Eight dollars left on a fifty dollar card can just sit there.",
+    "cap": "Some cards *never get fully spent.* $8 left on a $50 card.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Third, when people do use them, some end up spending more than the card is worth.",
+    "cap": "And some people *spend more than the card is worth.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "For you, federal rules say most store gift cards can't expire for at least five years.",
+    "cap": "Most store gift cards *can't expire for at least 5 years.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "The move: use them, or check the balance before they get forgotten.",
+    "cap": "The move: *use them,* or check the balance.",
+    "scene": "f",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend with a drawer full of gift cards.",
+    "cap": "*Send this* to the friend with a drawer full of gift cards.",
+    "scene": "g",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "50 - 8 == 42"
+  ],
+  "facts": [
+   {
+    "claim": "Under the CARD Act (Regulation E, 12 CFR 1005.20), money on a store gift card generally can't expire within five years of issue or the last load; an inactivity fee only after 12 months of no use, and only if disclosed.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/20/"
+   },
+   {
+    "claim": "Gift cards: at least 5 years before expiration; no dormancy fee unless a year of no activity and disclosed.",
+    "source": "https://www.fdic.gov/consumer-resource-center/2024-12/what-you-should-know-about-gift-cards"
+   },
+   {
+    "claim": "CFPB: 5-year minimum, 12-month fee limit, free replacement card if it expires with money left.",
+    "source": "https://www.consumerfinance.gov/archive/blog/giving-or-receiving-gift-cards-know-the-terms-and-avoid-surprises/"
+   },
+   {
+    "claim": "The store is paid when the card is sold, and some cards never get fully spent: general observations, not statistics. 'Some shoppers spend more than the card' is a softened general observation (only industry surveys measure it).",
+    "source": "general observation"
+   },
+   {
+    "claim": "The $50 card and $8 balance are invented examples; no company is named.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "Reg E claims right. 'Many shoppers spend more' softened to 'some' (no primary source). Dead FTC link and redirected CFPB link replaced with Reg E text, FDIC 2024 and CFPB blog; caption credits CFPB and FDIC."
+  }
+ },
+ {
+  "id": "move-16",
+  "format": "move",
+  "series": "THE MONEY MOVE #16",
+  "for": "anyone offered cash to open a bank account",
+  "title": "Why a bank pays you $200 to open an account",
+  "hook": "Why would a bank pay you $200 just to open an account?",
+  "send": "Send this to the friend who's about to open their first bank account.",
+  "ask": "Have you ever gotten a bank bonus? 👇",
+  "caption": [
+   "Banks earn on the gap: they pay depositors less than they charge borrowers.",
+   "A customer whose paycheck lands there every month can stay for years, so a bonus can be worth it to the bank.",
+   "The fine print: many bonuses need a direct deposit, a minimum balance, or the account kept open for a while. Some accounts have monthly fees.",
+   "A bank bonus usually counts as income: it's often reported to the IRS on a 1099-INT.",
+   "The move: read the requirements and the fees before you sign up.",
+   "",
+   "Example numbers. No bank named. General info from the IRS, the FDIC and the CFPB. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "bank",
+    "label": "$200 *just to open an account?*",
+    "num": "$200",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "bank",
+    "label": "Banks earn *the gap*",
+    "num": "Pay less, charge more",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Your paycheck, *every month, for years*",
+    "num": "Years",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "clock",
+    "label": "The fine print",
+    "num": "Deposit · Balance · Time",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "tax",
+    "label": "Usually *counts as income*",
+    "num": "1099-INT",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "bank",
+    "label": "The move: *read the rules and the fees*",
+    "num": "Read first",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "g": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they sign up for a bonus.",
+    "who": [
+     "New grad",
+     "Sibling",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Why would a bank pay you two hundred dollars just to open an account?",
+    "cap": "Why would a bank pay you *$200* just to open an account?",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Banks earn on a gap. They pay people with deposits less than they charge people who borrow.",
+    "cap": "Banks earn on *the gap:* pay depositors less, *charge borrowers more.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "So a customer whose paycheck lands there every month, for years, can be worth more to the bank than two hundred dollars.",
+    "cap": "A paycheck that lands there *every month, for years.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "That's why the fine print often asks for a direct deposit, a minimum balance, or keeping the account open for a while.",
+    "cap": "The fine print: *direct deposit, a minimum balance, time.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "And the bonus usually counts as income, so it can show up on your taxes.",
+    "cap": "The bonus usually *counts as income.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "The move: read the requirements and any monthly fees before you sign up.",
+    "cap": "The move: read the *requirements* and the *fees* first.",
+    "scene": "f",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who's about to open their first bank account.",
+    "cap": "*Send this* to the friend opening their first bank account.",
+    "scene": "g",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "200 > 0"
+  ],
+  "facts": [
+   {
+    "claim": "Banks charge borrowers more interest than they pay depositors; that difference is how they earn.",
+    "source": "https://www.stlouisfed.org/publications/page-one-economics/2021/09/17/teaching-the-linkage-between-banks-and-the-fed-r-i-p-money-multiplier"
+   },
+   {
+    "claim": "A gift or bonus for opening an account is treated as interest income and reported on Form 1099-INT (some banks use 1099-MISC, so 'often').",
+    "source": "https://www.irs.gov/publications/p550"
+   },
+   {
+    "claim": "Banks may charge monthly maintenance fees, often waived for a minimum balance or direct deposit.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/why-am-i-being-charged-a-monthly-maintenance-fee-for-my-bank-or-credit-union-account-en-2151/"
+   },
+   {
+    "claim": "Reg DD: bonus ads must state the time and minimum-balance requirements.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1030/8/"
+   },
+   {
+    "claim": "$200 is an example bonus amount; no bank is named.",
+    "source": "example"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-13",
+   "notes": "Script right (IRS Pub 550: account-opening gifts are interest, 1099-INT). Off-claim sources replaced: St. Louis Fed, IRS Pub 550, CFPB monthly fees, Reg DD 1030.8."
+  }
  }
 ]
