@@ -4,6 +4,13 @@ The routine "Finance Explained: daily breakout run" runs this on Yashas's Mac on
 (standing authorization, Dec 3, 2026): write, fact-check, publish, post, measure and iterate without asking. Text him
 only for a win or a blocker only he can fix. Never send progress reports.
 
+**Review policy (Yashas, Dec 16, 2026; overrides "hands-off" above where they disagree):** established formats run on
+their own (new items, iterations of one variable, retiring losers on data). A genuinely new format or series, a new
+slot, account or platform, or a visual redesign or new voice needs Yashas's review first: render a sample, open the PR
+(or hold the post) with it, and don't merge or post until he approves that exact version. That includes a weekly
+experiment that would be a new format or a new slot. Full rule: act-reels `CLAUDE.md`, "What runs on its own and what
+Yashas reviews".
+
 Repos (absolute paths; `git pull --rebase` both first):
 - `/Users/yashasdev/finance-studio` (public, `main`): makes the videos. `items.json`, `fs/`, this file, `docs/LOG.md`.
 - `/Users/yashasdev/act-reels-finance` (private, `main`): posts them. Brand `brands/money` (config.json slots/subjects,
