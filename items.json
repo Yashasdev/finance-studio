@@ -11249,5 +11249,1459 @@
    "date": "2026-12-13",
    "notes": "PASS: 1+...+n totals (55, 780 tie at week 39, 1,035 at week 45) recomputed; bar is clamped at the goal."
   }
+ },
+ {
+  "id": "split-16",
+  "format": "split",
+  "series": "ROOMMATE MATH #16",
+  "speed": 0.92,
+  "priority": true,
+  "for": "anyone going to a birthday dinner",
+  "title": "The birthday dinner costs more than the menu says",
+  "hook": "A $150 birthday dinner, five friends. You planned on $30. You'll pay $48.",
+  "send": "Send this to the friend who always says \"it's like thirty each.\"",
+  "ask": "Does your group cover the birthday person? 👇",
+  "caption": [
+   "Example: $150 of food, five friends, and the group covers the birthday person.",
+   "Tax at an example 8%: $12. A 20% tip on the food: $30. Real total: $192.",
+   "Four people pay: $192 ÷ 4 = $48 each, not the $30 you planned.",
+   "Tax rates and tips vary. Check the total before you split.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Birthday dinner. *Not $30 each.*",
+    "people": [
+     {
+      "name": "Birthday friend",
+      "sub": "the group covers them",
+      "num": "$30"
+     },
+     {
+      "name": "Everyone else",
+      "sub": "4 friends",
+      "num": "$30 each"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next birthday dinner.",
+    "who": [
+     "Party planner",
+     "Group chat",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A hundred fifty dollar birthday dinner, five friends. You planned on thirty. You'll pay forty-eight.",
+    "cap": "*$150* dinner. *5 friends.* You planned *$30.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "First, the group covers the birthday person. So four people split it.",
+    "cap": "The group covers the birthday person. *4 people pay.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0.4,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "say": "And a hundred fifty is just the food. Add tax at an example eight percent: twelve dollars.",
+    "cap": "$150 is just the food. Tax at an example 8%: *$12.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Food $150 + tax *$12*",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Then a twenty percent tip on the food: thirty more. The real total is a hundred ninety-two.",
+    "cap": "20% tip on the food: *$30.* Real total: *$192.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Food + tax + tip: **$192**",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "A hundred ninety-two divided by four is forty-eight dollars each.",
+    "cap": "$192 ÷ 4 = *$48 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Food + tax + tip: **$192**",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$48 each",
+      "at": 0.4,
+      "red": true
+     }
+    ]
+   },
+   {
+    "say": "Eighteen dollars more than you planned. Check the real total before anyone splits it.",
+    "cap": "*$18 more* than you planned. Check the real total.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Food + tax + tip: **$192**",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$48 each",
+      "at": 0,
+      "red": true
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who always says it's like thirty each.",
+    "cap": "*Send this* to the friend who says \"it's like $30 each.\"",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "150 / 5 == 30",
+   "round(150 * 0.08, 2) == 12",
+   "round(150 * 0.20, 2) == 30",
+   "150 + 12 + 30 == 192",
+   "192 / 4 == 48",
+   "48 - 30 == 18",
+   "48 * 4 == 192"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "Sales tax rates and tipping customs vary by place; 8% and 20% are stated examples, not rates or rules.",
+    "source": "arithmetic in checks (stated examples)"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "Math recomputed (right). 'not the $30 most people plan for' became 'not the $30 you planned'."
+  }
+ },
+ {
+  "id": "split-17",
+  "format": "split",
+  "series": "ROOMMATE MATH #17",
+  "speed": 0.92,
+  "priority": true,
+  "for": "anyone in a friend group",
+  "title": "Covering every birthday dinner: does it even out?",
+  "hook": "Your group covers every birthday dinner. Five friends, five dinners. Who comes out ahead?",
+  "send": "Send this to the group chat that covers every birthday.",
+  "ask": "Does your group cover birthdays? 👇",
+  "caption": [
+   "Example: five friends, five birthday dinners a year, $150 each, and the group covers the birthday person.",
+   "At each friend's dinner you pay $150 ÷ 4 = $37.50. Four dinners: $150. Your own: $0.",
+   "Split evenly every time instead: $30 × 5 dinners = $150. Same total.",
+   "It only evens out when every birthday gets about the same dinner. One $300 dinner is $75 each for the other four.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Five birthdays. *Who comes out ahead?*",
+    "people": [
+     {
+      "name": "Your birthday",
+      "sub": "the group covers you",
+      "num": "?"
+     },
+     {
+      "name": "4 friends' birthdays",
+      "sub": "$150 dinner each",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next birthday.",
+    "who": [
+     "Group chat",
+     "Party planner",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your group covers every birthday dinner. Five friends, five dinners. Who comes out ahead?",
+    "cap": "Your group covers *every birthday.* Who comes out ahead?",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say every dinner is a hundred fifty dollars. At your friends' dinners, four people pay. Thirty-seven fifty each.",
+    "cap": "Each dinner *$150.* Four people pay: *$37.50 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$37.50 each",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Four friends' birthdays at thirty-seven fifty: a hundred fifty dollars a year.",
+    "cap": "4 birthdays × $37.50 = *$150 a year.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$150 a year",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "On your birthday, you pay zero.",
+    "cap": "Your birthday: *you pay $0.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$150 a year",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0.3,
+      "ok": true
+     }
+    ]
+   },
+   {
+    "say": "Split every dinner evenly instead: thirty dollars, five times. Also a hundred fifty. It evens out.",
+    "cap": "Even split: $30 × 5 = *$150.* Same total.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$150 a year",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Either way: **$150 a year.**",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "But only if every birthday gets about the same dinner. One three hundred dollar dinner is seventy-five each for the other four.",
+    "cap": "Only if the dinners match. One *$300 dinner = $75 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "One $300 dinner? **$75 each.**",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "num": "$75 each",
+      "at": 0.6,
+      "red": true,
+      "sub": "one $300 dinner"
+     }
+    ]
+   },
+   {
+    "say": "Send this to the group chat that covers every birthday.",
+    "cap": "*Send this* to the group chat that covers every birthday.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "150 / 4 == 37.5",
+   "37.5 * 4 == 150",
+   "30 * 5 == 150",
+   "150 / 5 == 30",
+   "300 / 4 == 75"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "PASS. Math right; beat 5 lane label now 'one $300 dinner' to match $75 each."
+  }
+ },
+ {
+  "id": "split-18",
+  "format": "split",
+  "series": "ROOMMATE MATH #18",
+  "speed": 0.92,
+  "for": "anyone hosting with a roommate",
+  "title": "Hosting New Year's Eve on two different paychecks",
+  "hook": "You take home $3,000. Your roommate takes home $2,000. New Year's Eve food: $100.",
+  "send": "Send this to your roommate before the New Year's Eve shopping trip.",
+  "ask": "50/50, or same share of pay? 👇",
+  "caption": [
+   "Example: you take home $3,000 a month, your roommate $2,000. You're hosting New Year's Eve: $100 of food.",
+   "50/50: $50 each. That's about 1.7% of your pay and 2.5% of theirs.",
+   "Same share of pay: you earn 60% of the total, so $60 and $40. That's 2% of each paycheck.",
+   "Neither is the rule. Decide before the shopping trip.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "New Year's Eve food: *$100.* Who pays what?",
+    "people": [
+     {
+      "name": "You",
+      "sub": "take home $3,000",
+      "num": "?"
+     },
+     {
+      "name": "Roommate",
+      "sub": "takes home $2,000",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the shopping trip.",
+    "who": [
+     "Roommate",
+     "Partner",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You take home three thousand a month. Your roommate, two thousand. New Year's Eve food: a hundred dollars.",
+    "cap": "You: *$3,000.* Roommate: *$2,000.* Party food: *$100.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split it fifty fifty: fifty dollars each.",
+    "cap": "50/50: *$50 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$50",
+      "at": 0.2
+     },
+     {
+      "who": 1,
+      "num": "$50",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "That's about one point seven percent of your pay, and two and a half percent of theirs.",
+    "cap": "That's about *1.7%* of your pay, *2.5%* of theirs.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$50",
+      "sub": "~1.7% of pay",
+      "at": 0.2
+     },
+     {
+      "who": 1,
+      "num": "$50",
+      "sub": "2.5% of pay",
+      "red": true,
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Some roommates split by share of pay instead. You earn sixty percent of the total, so you put in sixty.",
+    "cap": "Or by share of pay: you earn *60%,* so you put in *$60.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Same share of pay?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$60",
+      "sub": "2% of pay",
+      "at": 0.6
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "sub": "takes home $2,000",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Your roommate puts in forty. That's two percent of each paycheck.",
+    "cap": "Roommate: *$40.* *2% of each paycheck.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$60",
+      "sub": "2% of pay",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$40",
+      "sub": "2% of pay",
+      "ok": true,
+      "at": 0.3
+     },
+     {
+      "head": "Same share of pay: **2% each.**",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Neither is the rule. Decide before the shopping trip.",
+    "cap": "Neither is the rule. *Decide before you shop.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to your roommate before the New Year's Eve shopping trip.",
+    "cap": "*Send this* to your roommate before you shop.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "100 / 2 == 50",
+   "round(50 / 3000 * 100, 1) == 1.7",
+   "50 / 2000 * 100 == 2.5",
+   "3000 / (3000 + 2000) == 0.6",
+   "100 * 0.6 == 60",
+   "100 - 60 == 40",
+   "60 / 3000 * 100 == 2",
+   "40 / 2000 * 100 == 2"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "PASS. 'about 1.7%' kept on screen (~1.7%)."
+  }
+ },
+ {
+  "id": "move-17",
+  "format": "move",
+  "series": "THE MONEY MOVE #17",
+  "for": "anyone with a credit card",
+  "title": "Why a small card payment keeps you paying for years",
+  "hook": "Max pays $30 a month on a $1,000 card balance. $20 of the first payment is just interest.",
+  "send": "Send this to the friend who just got their first credit card.",
+  "ask": "Have you seen the minimum-payment warning on your statement? 👇",
+  "caption": [
+   "Example: a $1,000 card balance at an example 24% APR, no new purchases.",
+   "Month one's interest: $1,000 × 24% ÷ 12 = $20. So a $30 payment pays down only $10.",
+   "At $30 a month: 56 months, about $664 in interest. At $100 a month: 12 months, about $127.",
+   "Most card statements must show how long paying only the minimum would take, and the total cost (Truth in Lending rules). That estimate uses your card's actual minimum, so it won't match a fixed $30.",
+   "",
+   "Example rate and payments. Your card's terms differ. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "card",
+    "label": "Balance: *$1,000*",
+    "num": "$30 a month",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "cash",
+    "label": "Interest first",
+    "num": "$20 of $30",
+    "pose": "think",
+    "red": true,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "clock",
+    "label": "At $30 a month",
+    "num": "56 months",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "clock",
+    "label": "At $100 a month",
+    "num": "12 months",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "tax",
+    "label": "Your statement *estimates it*",
+    "num": "Minimum warning",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their first statement.",
+    "who": [
+     "New card friend",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max pays thirty dollars a month on a thousand dollar card balance. Twenty dollars of the first payment is just interest.",
+    "cap": "$30 a month on *$1,000.* *$20* of it is interest.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "At an example twenty-four percent a year, the first month's interest is twenty dollars.",
+    "cap": "Example 24% a year: *$20 interest* the first month.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "So his thirty dollar payment only pays down ten dollars of what he owes.",
+    "cap": "So *$30* pays down only *$10.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Keep paying thirty, with no new purchases, and it takes fifty-six months. About six hundred sixty-four dollars in interest.",
+    "cap": "At $30: *56 months.* About *$664 in interest.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Pay a hundred a month instead: twelve months, and about a hundred twenty-seven in interest.",
+    "cap": "At $100: *12 months,* about *$127 interest.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "Most card statements show how long paying only the minimum would take, and what it would cost.",
+    "cap": "Your statement estimates *how long the minimum takes.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who just got their first credit card.",
+    "cap": "*Send this* to the friend with a new card.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1000 * 0.24 / 12 == 20",
+   "30 - 20 == 10",
+   "card_months(1000, 0.24, 30) == (56, 664.43)",
+   "round(card_months(1000, 0.24, 30)[1]) == 664",
+   "card_months(1000, 0.24, 100) == (12, 127.04)",
+   "round(card_months(1000, 0.24, 100)[1]) == 127"
+  ],
+  "facts": [
+   {
+    "claim": "Credit card periodic statements must include a minimum payment warning and repayment disclosures: how long it would take to pay off the balance making only minimum payments and the total cost (Regulation Z, 12 CFR 1026.7(b)(12)).",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1026/7/"
+   },
+   {
+    "claim": "The interest and payoff figures are arithmetic on a stated example ($1,000, an example 24% APR computed monthly as APR/12, fixed payments, no new purchases), not any card's actual terms.",
+    "source": "arithmetic in checks (card_months)"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "Payoff math (56 mo/$664.43, 12 mo/$127.04) right. Statement line softened: 'most statements', the estimate uses the card's real minimum (Reg Z 1026.7(b)(12) exceptions)."
+  }
+ },
+ {
+  "id": "move-18",
+  "format": "move",
+  "series": "THE MONEY MOVE #18",
+  "for": "anyone getting a holiday bonus",
+  "title": "Why Max's $1,000 bonus came out as $703.50",
+  "hook": "Max got a $1,000 bonus. His paycheck shows $703.50. Where did the rest go?",
+  "send": "Send this to the friend counting on their holiday bonus.",
+  "ask": "Ever been surprised by a bonus check? 👇",
+  "caption": [
+   "Example: a $1,000 bonus. Employers often withhold federal income tax on bonuses at a flat 22% (IRS Publication 15): $220.",
+   "Social Security 6.2% ($62) and Medicare 1.45% ($14.50) come out too.",
+   "$1,000 − $220 − $62 − $14.50 = $703.50, before any state tax.",
+   "The 22% is withholding, not the final tax. When you file, the bonus counts with the rest of your pay; if too much was withheld, the extra comes back as a refund.",
+   "",
+   "Example numbers. Your withholding depends on your employer, your W-4 and your state. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "gift",
+    "label": "Bonus: *$1,000*",
+    "num": "$703.50?",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "tax",
+    "label": "Federal, flat *22%*",
+    "num": "−$220",
+    "pose": "point",
+    "red": true,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "tax",
+    "label": "Social Security + Medicare",
+    "num": "−$76.50",
+    "pose": "talk",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "cash",
+    "label": "What lands",
+    "num": "$703.50",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "clock",
+    "label": "Settled *when you file*",
+    "num": "Refund?",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they spend the whole $1,000.",
+    "who": [
+     "Coworker",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max got a thousand dollar bonus. His paycheck shows seven hundred three fifty. Where did the rest go?",
+    "cap": "A *$1,000* bonus. The paycheck shows *$703.50.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Employers often withhold federal income tax on a bonus at a flat twenty-two percent. That's two hundred twenty dollars.",
+    "cap": "Bonuses are often withheld at a flat *22%: $220.*",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Then Social Security and Medicare: sixty-two dollars and fourteen fifty.",
+    "cap": "Social Security *$62.* Medicare *$14.50.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "What lands is seven hundred three fifty, before any state tax.",
+    "cap": "What lands: *$703.50,* before any state tax.",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "But the twenty-two percent is withholding, not the final tax.",
+    "cap": "The 22% is *withholding,* not the final tax.",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "When Max files, the bonus counts with the rest of his pay. If too much was withheld, the extra comes back as a refund.",
+    "cap": "When he files, it's settled. *Too much withheld? It comes back.*",
+    "scene": "e",
+    "add": [
+     {
+      "pose": "cheer",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend counting on their holiday bonus.",
+    "cap": "*Send this* to the friend counting on their bonus.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1000 * 0.22 == 220",
+   "round(1000 * 0.062, 2) == 62",
+   "round(1000 * 0.0145, 2) == 14.5",
+   "62 + 14.5 == 76.5",
+   "1000 - 220 - 62 - 14.5 == 703.5"
+  ],
+  "facts": [
+   {
+    "claim": "Employers may withhold federal income tax on supplemental wages such as bonuses at a flat 22% (the optional flat-rate method, for supplemental wages up to $1 million in a year).",
+    "source": "https://www.irs.gov/publications/p15"
+   },
+   {
+    "claim": "Social Security tax is withheld from wages at 6.2% and Medicare tax at 1.45% (employee share).",
+    "source": "https://www.irs.gov/taxtopics/tc751"
+   },
+   {
+    "claim": "Withholding is a prepayment: on the tax return, total income tax is figured on all income, and any excess withholding is refunded.",
+    "source": "https://www.irs.gov/individuals/check-if-you-need-to-file-a-tax-return"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "PASS. Pub 15 22% supplemental rate; tc751 6.2%/1.45%."
+  }
+ },
+ {
+  "id": "move-19",
+  "format": "move",
+  "series": "THE MONEY MOVE #19",
+  "for": "anyone with a part-time job",
+  "title": "Why Max can get back tax from a summer job",
+  "hook": "Max earned $4,000 at a summer job. $250 of federal income tax was taken out. He might get it all back.",
+  "send": "Send this to your little brother or sister with a part-time job.",
+  "ask": "Did you file for your first job? 👇",
+  "caption": [
+   "Example: $4,000 earned at a summer job, $250 of federal income tax withheld.",
+   "If your income for the year is low enough, you may owe no federal income tax at all. Then the $250 withheld can come back as a refund.",
+   "But only if you file a return. The IRS says you may want to file to get withheld tax back, even if you don't have to.",
+   "Social Security and Medicare taxes (7.65% of pay here, $306) usually don't come back.",
+   "",
+   "Example numbers. Your situation depends on your income and your state. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "store",
+    "label": "Summer job: *$4,000*",
+    "num": "$250 withheld",
+    "pose": "talk",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "tax",
+    "label": "Owes no income tax?",
+    "num": "$0",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Then it can *come back*",
+    "num": "+$250",
+    "pose": "cheer",
+    "red": false,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "tax",
+    "label": "Only if he *files*",
+    "num": "Tax return",
+    "pose": "point",
+    "red": true,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "lock",
+    "label": "Social Security + Medicare",
+    "num": "$306 stays",
+    "pose": "shrug",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before tax season.",
+    "who": [
+     "Little brother",
+     "Little sister",
+     "Cousin"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max earned four thousand dollars at a summer job. Two hundred fifty of federal income tax was taken out. He might get it all back.",
+    "cap": "*$4,000* summer job. *$250* federal tax taken out.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Taking tax out of each paycheck is called withholding. It's a prepayment, not the final bill.",
+    "cap": "That's *withholding:* a prepayment, not the final bill.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "If his income for the year is low enough, he may owe no federal income tax at all.",
+    "cap": "Income low enough? He may owe *$0* in income tax.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Then the two hundred fifty withheld can come back as a refund.",
+    "cap": "Then the *$250 can come back.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "But only if he files a tax return. The I R S says you may want to file to get it back, even if you don't have to.",
+    "cap": "Only if he *files a return.* Even if he doesn't have to.",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "Social Security and Medicare taxes are different. Here that's three hundred six dollars, and it usually doesn't come back.",
+    "cap": "Social Security and Medicare: *$306,* usually not refunded.",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Send this to your little brother or sister with a part-time job.",
+    "cap": "*Send this* to your sibling with a part-time job.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "round(4000 * 0.0765, 2) == 306",
+   "round(0.062 + 0.0145, 4) == 0.0765"
+  ],
+  "facts": [
+   {
+    "claim": "Even if you aren't required to file, you may want to file a return to get a refund of federal income tax withheld.",
+    "source": "https://www.irs.gov/individuals/check-if-you-need-to-file-a-tax-return"
+   },
+   {
+    "claim": "Social Security (6.2%) and Medicare (1.45%) taxes are withheld from wages; 6.2% + 1.45% = 7.65%.",
+    "source": "https://www.irs.gov/taxtopics/tc751"
+   },
+   {
+    "claim": "Whether someone with $4,000 of wages owes federal income tax depends on their whole situation (for example, the standard deduction, including the dependent rules); the video says 'may' and 'if low enough' and gives no threshold.",
+    "source": "https://www.irs.gov/publications/p501"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "Claims hold (dependent standard deduction). 'IRS says to file' became 'you may want to file'; deduction source now Pub 501."
+  }
+ },
+ {
+  "id": "race-06",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #6",
+  "for": "anyone getting holiday cash",
+  "title": "Holiday cash: save it or spend it?",
+  "hook": "You both get $300 in holiday cash. You save $250 of it. Your friend spends it all. First to $1,000 wins.",
+  "send": "Send this to the friend who already spent their holiday cash.",
+  "ask": "What did you do with your holiday cash? 👇",
+  "caption": [
+   "Example race: you both get $300 in holiday gift money.",
+   "You save $250 of it (and spend $50). Your friend spends all $300. Then you both save $25 a week.",
+   "Week 10: you $500, your friend $250. You hit $1,000 at week 30. Your friend gets there at week 40.",
+   "Saving the gift money first was a ten-week head start.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "Holiday cash: *save it or spend it?*",
+    "clock": "WEEK 0",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "saves $250, +$25 a week",
+      "from": 250
+     },
+     {
+      "name": "Your friend",
+      "sub": "spends it all, +$25 a week",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the gift money's gone.",
+    "who": [
+     "Best friend",
+     "Sibling",
+     "Cousin"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You both get three hundred dollars in holiday cash. You save two fifty. Your friend spends it all. First to a thousand wins.",
+    "cap": "*$300* holiday cash each. You save *$250.* They spend it all.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You still keep fifty to spend. Then you both save twenty-five dollars a week.",
+    "cap": "You keep $50 to spend. Then both save *$25 a week.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "After ten weeks, you have five hundred. Your friend has two fifty.",
+    "cap": "Week 10: *$500* vs *$250.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 500,
+      "clock": "WEEK 10",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 250,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "At week thirty, you hit a thousand. Your friend has seven fifty.",
+    "cap": "Week 30: *you hit $1,000.* Your friend: *$750.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1000,
+      "clock": "WEEK 30",
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 750,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $1,000",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Your friend gets there at week forty. Same weekly amount, ten weeks later.",
+    "cap": "Your friend: *week 40.* Same weekly amount, *10 weeks later.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1000,
+      "clock": "WEEK 40",
+      "at": 0.15,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "say": "Saving the gift money first was a ten-week head start.",
+    "cap": "Saving the gift money first: *a 10-week head start.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who already spent their holiday cash.",
+    "cap": "*Send this* to the friend who already spent theirs.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "300 - 250 == 50",
+   "250 + 10 * 25 == 500",
+   "10 * 25 == 250",
+   "250 + 30 * 25 == 1000",
+   "30 * 25 == 750",
+   "40 * 25 == 1000",
+   "40 - 30 == 10",
+   "250 / 25 == 10"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "PASS. Week totals and the 10-week head start right."
+  }
+ },
+ {
+  "id": "race-07",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #7",
+  "for": "anyone saving up for something",
+  "title": "One no-spend weekend every 4 weeks vs none",
+  "hook": "You both save $20 a week. You also do one no-spend weekend every four weeks. First to $1,000 wins.",
+  "send": "Send this to the friend who'd try a no-spend weekend with you.",
+  "ask": "Could you do a no-spend weekend? 👇",
+  "caption": [
+   "Example race: you both save $20 a week.",
+   "Every four weeks you also do one no-spend weekend, and save the $40 you'd usually spend that weekend.",
+   "Week 20: you $600, your friend $400. You hit $1,000 at week 34. Your friend gets there at week 50.",
+   "One weekend every four weeks got you there 16 weeks sooner.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "One *no-spend weekend* every 4 weeks. Worth it?",
+    "clock": "WEEK 0",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$20 a week + weekend $40",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$20 a week",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their next weekend.",
+    "who": [
+     "Best friend",
+     "Roommate",
+     "Partner"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You both save twenty dollars a week. You also do one no-spend weekend every four weeks. First to a thousand wins.",
+    "cap": "Both save *$20 a week.* You add *one no-spend weekend every 4 weeks.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Every four weeks, you skip spending for a weekend and save the forty dollars you'd usually spend.",
+    "cap": "Every 4 weeks: *one weekend off,* $40 saved.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "At week twenty, you have six hundred. Your friend has four hundred.",
+    "cap": "Week 20: *$600* vs *$400.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 600,
+      "clock": "WEEK 20",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 400,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "At week thirty-four, you hit a thousand. Your friend has six eighty.",
+    "cap": "Week 34: *you hit $1,000.* Your friend: *$680.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1000,
+      "clock": "WEEK 34",
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 680,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $1,000",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Your friend gets there at week fifty. Sixteen weeks later.",
+    "cap": "Your friend: *week 50.* *16 weeks later.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1000,
+      "clock": "WEEK 50",
+      "at": 0.15,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "say": "One weekend every four weeks. Sixteen weeks sooner.",
+    "cap": "One weekend every 4 weeks: *16 weeks sooner.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who'd try a no-spend weekend with you.",
+    "cap": "*Send this* to the friend who'd try one with you.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "20 * 20 + (20 // 4) * 40 == 600",
+   "20 * 20 == 400",
+   "34 * 20 + (34 // 4) * 40 == 1000",
+   "33 * 20 + (33 // 4) * 40 < 1000",
+   "34 * 20 == 680",
+   "50 * 20 == 1000",
+   "50 - 34 == 16"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "'a month' became 'every four weeks' everywhere (the math uses 4-week blocks); send line softened."
+  }
+ },
+ {
+  "id": "race-08",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #8",
+  "for": "anyone with a New Year's goal",
+  "title": "Start now vs start in February",
+  "hook": "You start saving $40 a week now. Your friend waits four weeks, then saves $50. First to $600 wins.",
+  "send": "Send this to the friend who says they'll start next month.",
+  "ask": "Starting now or next month? 👇",
+  "caption": [
+   "Example race to $600: you save $40 a week starting this week.",
+   "Your friend waits four weeks, then saves $50 a week.",
+   "Week 10: you $400, your friend $300. You hit $600 at week 15. Your friend gets there at week 16.",
+   "Your friend saved more each week and still finished later. For a goal of $600, the four-week wait cost more than the extra $10 a week made up. At week 20 you'd both have $800, and after that the bigger weekly amount pulls ahead.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "Start now, or *start in February?*",
+    "clock": "WEEK 0",
+    "goal": 600,
+    "goal_label": "Goal: *$600*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$40 a week, starting now",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "waits 4 weeks, then $50",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before next month.",
+    "who": [
+     "Best friend",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You start saving forty dollars a week now. Your friend waits four weeks, then saves fifty. First to six hundred wins.",
+    "cap": "You: *$40 a week, now.* Your friend: *waits 4 weeks,* then $50.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "For four weeks, your friend saves nothing. You have a hundred sixty.",
+    "cap": "Week 4: *$160* vs *$0.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 160,
+      "clock": "WEEK 4",
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "At week ten, you have four hundred. Your friend has three hundred.",
+    "cap": "Week 10: *$400* vs *$300.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 400,
+      "clock": "WEEK 10",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 300,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "At week fifteen, you hit six hundred. Your friend has five fifty.",
+    "cap": "Week 15: *you hit $600.* Your friend: *$550.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 600,
+      "clock": "WEEK 15",
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 550,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $600",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Your friend gets there at week sixteen. Ten dollars more a week, and still later.",
+    "cap": "Your friend: *week 16.* $10 more a week, *still later.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 600,
+      "clock": "WEEK 16",
+      "at": 0.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "say": "For a six hundred dollar goal, waiting a month cost more than the extra ten a week made up.",
+    "cap": "For $600, the wait cost *more than the extra $10 made up.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who says they'll start next month.",
+    "cap": "*Send this* to the friend who'll \"start next month.\"",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "4 * 40 == 160",
+   "10 * 40 == 400",
+   "(10 - 4) * 50 == 300",
+   "15 * 40 == 600",
+   "(15 - 4) * 50 == 550",
+   "(16 - 4) * 50 == 600",
+   "14 * 40 < 600",
+   "50 - 40 == 10",
+   "20 * 40 == 800",
+   "(20 - 4) * 50 == 800"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-17",
+   "notes": "Takeaway limited to the $600 goal (lines tie at $800, week 20); 'waits a month' became 'waits four weeks'."
+  }
  }
 ]
