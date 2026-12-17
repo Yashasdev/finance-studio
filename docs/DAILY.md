@@ -31,7 +31,10 @@ Local dry run of what a day will post (renders only, posts nothing):
   shares, saves, averageTimeWatched / video_seconds. Instagram and TikTok first; YouTube views only.
 - `followers.json` in act-reels (brand `money`): followers per platform per day.
 - Write one dated entry at the top of `docs/LOG.md`: per format, posts so far, median views, shares per reach,
-  saves per reach, watched share, best post (link); followers; what you'll do today and why. Short.
+  saves per reach, watched share, best post (link); followers; what you'll do today and why. Short. Then keep the log
+  short: `cd /Users/yashasdev/act-reels-finance && python3 -m reels.logs archive /Users/yashasdev/finance-studio/docs/LOG.md
+  --keep-days 10` (older dated entries move, unchanged, to `docs/archive/LOG-<year>.md`; undated sections such as
+  "Live experiments" stay; grep the archive for older experiments).
 
 ## 2. Decide (the rules)
 
@@ -71,7 +74,8 @@ Local dry run of what a day will post (renders only, posts nothing):
   - Scripts read clearly to a first-time viewer: no vague "it", jargon glossed, numbers written so the voice
     says them right (check `fs/voice.py spoken()`; write years and odd numbers in words in `say`).
   - 25-40 s (6-8 beats). The last beat is the send line.
-- **Blind fact check (required)**: start a separate subagent with the Agent tool, give it only the new items' ids
+- **Blind fact check (required)**: start a separate subagent with the Agent tool (`model: opus`: fact checks stay on
+  the strongest model, whatever model this run is on), give it only the new items' ids
   and the path to items.json, and ask it to verify every claim and number independently against primary sources
   and flag anything misleading, overstated or advice-like (copy the brief from the first check in `docs/LOG.md`).
   Fix or drop everything it disputes; if it disputes after one fix, drop the item. Only then set
@@ -94,7 +98,9 @@ Local dry run of what a day will post (renders only, posts nothing):
 Standing direction from Yashas (Dec 5, 2026): "keep learning and conducting. Weekly research on other channels doing
 well and similar things, and keep iterating with experiments, and make changes that are fully automated."
 
-- On Sundays, before step 5, start a **separate subagent** (Agent tool) for a fresh research pass: 8-15 money / finance
+- On Sundays, before step 5, start a **separate subagent** (Agent tool, `model: sonnet`: scouting is searching and
+  note-taking; you, the main run, choose the lesson and the experiment. Give it the channels already covered in the
+  last `finance-weekly-*.md` with their dates and ask only for what's new since then) for a fresh research pass: 8-15 money / finance
   Shorts, Reels and TikTok channels growing fastest right now, especially ones like ours (faceless, animated
   characters, real-interface explainers, scam warnings, cheat sheets, "how money really works", career and
   interview puzzles, two-paths comparisons). Sources: yt-dlp (`--flat-playlist -J`, one request at a time), WebSearch
