@@ -25,6 +25,9 @@ Local dry run of what a day will post (renders only, posts nothing):
 
 ## 1. Read the numbers (5 min)
 
+- Start with `cd /Users/yashasdev/act-reels-finance && python3 -m reels.brief --brand money` (about 3 KB: last 14 days
+  of posts by format, medians, hits, misses, followers, schedule). Open the files below only for a specific number;
+  don't write throwaway parsing scripts for what the brief already shows.
 - act-reels `brands/money/metrics.json` (the Tracker refreshes it daily at 11:41 UTC from Buffer) and
   `brands/money/history.json`. A post's subject is its format: `scam`, `cheat`, `sendto`, `move` (and any newer ones);
   `money` is the old quiz fallback (the baseline). Compare at the 1-day snapshot (`snapshots["1d"]`): views, reach,
