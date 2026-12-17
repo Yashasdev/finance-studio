@@ -56,7 +56,9 @@ Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 dire
 - Layout: checked stills of split-16, race-06, race-07, move-18 (and the dropped cheat sheets). race-07's lane
   label overlapped its total; shortened. Sheet lines over ~38 characters wrap to two rows and push the page off the
   card, and the safe-area test does not catch it: keep cheat lines short. Tests: 11 passed.
-- Stock after the build: split 8 (the 2 sequels first), move 6, race 5, cheat 1, scam 2 and sendto 1 (3 days).
+- Build: published 8 of 9 (the build caps at 8 a run); race-08 goes out with the next scheduled build. move-19
+  rendered 40.7 s (at the limit). Stock: split 8 (the 2 sequels first), move 6, race 4 (5 after the next build),
+  cheat 1, scam 2 and sendto 1 (3 days). Tomorrow: judge cheat/scam/sendto and write for whichever formats stay.
 - Noted: today's 20:30 split was skipped on YouTube ("skipped": ["youtube"] in history); not investigated.
 
 ### Ideas (competitor study, Dec 17: @primateeconomics, @jimmydnp1ob, @clearthinkingclub on TikTok)
