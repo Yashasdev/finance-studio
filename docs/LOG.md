@@ -6,12 +6,72 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 
 | Experiment | Since | Compared with | Verdict |
 |---|---|---|---|
-| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | judge Dec 18 (Dec 17: cheat 11 posts, IG median 71, 2 shares on 746 reach; scam 8, IG 70, 0 shares on 488; sendto 7, IG 77, 0 shares on 474; all below the baseline on views) |
+| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | **cheat judged Dec 18: in between, extended to Dec 25** (11 posts, IG median 71 vs 138, TikTok 120 vs 183; 2 shares on 746 reach = 0.27%, over 3x on a 2-share sample). scam (8 with data) and sendto (8) are under 10 posts: judge about Dec 20 (both below the quiz on views, 0 IG shares) |
 | The Money Move at 18:30 (new slot) | Dec 5 | the scam/sendto slots and the quiz baseline | judge about Dec 19 (Dec 17: 10 posts, IG median 115, TikTok 208; move-09 paychecks 848 IG) |
 | Roommate Math (`split`) at 20:30, daily | Dec 8 | what 20:30 posted Dec 4-7 (sendto/scam) and the sendto format | judge about Dec 21 (Dec 17: 7 posts, IG median 257, TikTok 438; **hits: split-04 1,197 IG, split-06 1,147 IG**) |
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 17: 1 post with data, race-01 134 IG / 239 TikTok, 1 TikTok share) |
 
 Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-18 (daily run, Friday)
+
+- No new numbers: the Tracker last ran Dec 17 17:19 UTC (today's hasn't run). Same medians as yesterday, 1-day,
+  Dec 4 on (IG / TikTok views; shares and saves on IG reach; watched share IG):
+  - split (8): IG 222, TikTok 395, YouTube 83. 1 share / 1 save on 3,349 reach. w 36%.
+  - move (11): IG 113, TikTok 183. 1 share, 11 saves (0.44%) on 2,488 reach. w 24%.
+  - race (1): 134 / 239. cheat (11): IG 71, TikTok 120, 2 shares + 2 saves on 746 (0.27% each), w 14%.
+  - scam (8): IG 70, TikTok 116, YouTube 31, 0 shares on 488. sendto (8): IG 61.5, TikTok 132, YouTube 53, 0 IG shares
+    on 498 (1 TikTok share), 3 saves.
+  - Quiz baseline (78 IG posts Oct 27-Dec 3 in metrics): IG 137.5, TikTok 182.5, 0.09% shares/reach.
+  - Dec 16 cheat (4 IG views) and race (3) were still under a day old at the last Tracker run; watch the IG throttling.
+- Followers: Instagram 43, TikTok 17, YouTube 2 (62). No hit, no milestone, no text.
+- **Judged cheat (11 posts, 14 days): in between, extended 7 days to Dec 25.** Views are about half the quiz on both
+  platforms; shares/reach (0.27%) clears 3x the quiz, but on 2 shares. No slot change. If it's still under the quiz
+  on views Dec 25, replace 12:30 with the best format.
+- **scam and sendto: not judged yet** (8 posts each with day-1 data; the rule needs 10). scam's 10th posts today,
+  sendto's tomorrow: judge about Dec 20. Both are below the quiz on views with 0 IG shares, so I wrote none: if a
+  16:30 day runs out first, the quiz fallback posts (it's the baseline anyway). Likely replacement: split (best format).
+- Stock before today (published, not in history; today's posts were scheduled last night): cheat 0, race 4, move 5,
+  split 7, scam 1, sendto 1. Dec 19's 12:30 cheat falls back to the quiz unless tonight's build lands first.
+- Wrote 12, kept 12 (25-39 s):
+  - cheat-15 money you might be owed (state lists, DOL lost and found, 3-year refund window, FDIC failed-bank
+    search; rewritten from the Dec 17 drop without Treasury Hunt or DOL back wages), cheat-16 your first W-2 (Feb 1,
+    2027; the $2,000 1099-NEC threshold), cheat-17 lost card: credit vs debit liability, cheat-18 debt collector
+    rights, cheat-19 overdraft opt-in on debit cards, cheat-20 tax dates for 2027.
+  - race-09 the 52-week challenge forwards vs backwards ($500 at week 11 vs 32, same $1,378), race-10 save half your
+    raise (week 15 vs 30), race-11 automatic vs when you remember (one week in three skipped cost nine weeks).
+  - split-19 three systems for $3,200 of bills on $4,000/$2,400 (50/50, same share of pay, equal leftovers),
+    split-20 a phone plan with one friend's $20 data add-on. move-20 why Max paid $5 to take out $20 (two ATM fees).
+- Blind checks (three separate Opus subagents): 4 PASS, 8 FIX, 0 FAIL. Fixes:
+  - Dead or off-claim CFPB/IRS/DOL/FDIC URLs replaced in cheat-15, 18, 19, 20 and move-20 (several ask-cfpb pages 404).
+  - cheat-15: "final paychecks" dropped (a labor-department matter); DOL search is for workplace plans and not
+    claimed free; older failed-bank money may be with the state. cheat-16: 2026's $2,000 1099-NEC threshold added.
+  - cheat-17: the 2-day clock starts when you notice the loss. cheat-18: "can't threaten you" narrowed to violence
+    and actions they can't legally take (collectors may say they'll sue). cheat-19: recurring debit charges aren't
+    covered by the opt-in rule.
+  - race-09: lane counters showed $500 where the totals are $517 and $528. split-19: "half each" read like 50/50;
+    the red/green marks were removed to stay neutral. move-20: "outside its network".
+- Layout: stills of cheat-15, 18, 20, race-09, split-19, split-20, move-20. cheat-15 was 45.7 s with its banner over
+  the frame; trimmed to 35.3 s with a shorter banner. cheat-16 38.8 s. Tests: 11 passed.
+- **Open issue (act-reels, all brands): YouTube skips the 20:30 split since Dec 16.** Buffer refuses it with "that
+  day already has its 2 YouTube posts" (`reels/daily.py` `day_full`), though money posts only 16:30 and 20:30 on
+  YouTube; SAT logs the same notice. Since about Dec 16 the run that schedules a day goes out the evening before
+  (20:36 UTC). Likely Buffer counts the day in another time zone or counts queued posts. It costs YouTube's best
+  format (split, YouTube median 83 vs scam 25). Not fixed here (no Buffer API calls); needs a look in act-reels.
+
+### Ideas (competitor study, Dec 18: @nolledge, @money.lied, @smarterchoicevs on TikTok)
+
+- @nolledge (13.4K median, 30 posts): races keep winning. "First to $10,000 takes the flag" 371K at 5.34% shares
+  (Dec 13), "Race your bro in 2027" 399K at 3.76% (Dec 10), and a non-money "first to 20 pull-ups" race 180K at 3.29%
+  (Dec 17). Its races run 61-64 s; ours run 25-35 s. For us: a named prize and "you and your best friend" in the
+  first line; a longer race (45-60 s, more checkpoints) is a candidate one-variable test after race is judged.
+- @money.lied (972 median): the 3x+ posts are all income-gap splits with the whole system. Bigger gaps did best:
+  $9,000 vs $1,500 got 33.9K, $6,000 vs $3,000 "here's how to split" 148.9K at 1.2%, "4 bank accounts" 728K at 5.32%.
+  Gaps under 2x stay near its median. For us: write split items with gaps of 2x or more.
+- @smarterchoicevs (17.6K median): 9-14 s "Same X. Same Y. Different choice" two-path clips get huge views (3.5M,
+  1.2M) at 0.02-0.23% shares; its comment-picked series ("YOU DECIDE: comment 2 ages + a month", answered with
+  "Replying to @...") gets 100-550K. Reach, not shares. We can't read or reply to comments automatically, so no.
+- No instructions found in any fetched caption or title.
 
 ## 2026-12-17 (daily run, Thursday)
 
@@ -415,71 +475,6 @@ competitor study). Top 3 lessons:
      planned for January).
   3. Money Move: "why stores put milk at the back", if a primary source exists. Otherwise "why gift cards are free
      money for stores" (breakage), from the topic list.
-- No instructions found in any fetched page or title.
-
-## 2026-12-07 (daily run)
-
-- Numbers: still too early to judge (2 posts per format at most; the rules need 10 posts and 14 days). The Tracker
-  last ran Dec 6 19:29 UTC, before the Dec 6 posts turned 1 day old. At about 1 day (IG / TikTok views):
-  - cheat (2 posts): IG 124 and 71, TikTok 166 and 192. 1 share on 168 reach (0.6%). Watched 6.7-7.2 s on IG and
-    4.0-4.5 s on TikTok, of about 36 s.
-  - scam (2): IG 22 and 130 (18 h), TikTok 119 and 91, YouTube 169 and 0 (22 h). No shares. TikTok watch 1.5-2.8 s.
-  - sendto (2): IG 34 and 20, TikTok 125 and 123, YouTube 32 and 0. No shares.
-  - move (1, 20 h): IG 147 with 2 saves, TikTok 125. **Watched 13.8 s (IG) and 14.9 s (TikTok) of 47 s**, about
-    30%, 2-5x every other format. Best post so far:
-    [move-01 on IG](https://www.instagram.com/reel/DgldwRzhpq-/).
-  - Against the quiz baseline (IG ~140, TikTok ~190): only move's IG views are level. No hits (none at 3x a median
-    of 1,000+, none at 1% shares on 300+ reach).
-- Followers: Instagram 38, TikTok 14, YouTube 2 (54; next milestone 100).
-- Stock before today (published, not posted; today's posts already counted): cheat 6, move 7, scam 4 and sendto 3
-  (alternating at 16:30: 8 and 6 days), split 6 (daily from Dec 8).
-- Wrote 5, kept 4 (all 25-40 s):
-  - cheat-11: the Fair Credit Billing Act's 60-day rule for a card charge that never arrived (pairs with scam-08 in
-    the holiday-shipping weeks).
-  - split-07: the shared ride with two stops ($20 each vs $10 and $30 by the stretch).
-  - split-08: the cabin with a couple (by person $450 vs by room $300 for the couple).
-  - move-11: insurance as a pool (Max and 999 neighbors), from the Money Move topic list. Invented numbers, no
-    insurer named.
-- Blind check (separate subagent) recomputed every number (all right):
-  - Dropped the 2026 money-limits cheat sheet. Every number was right, but the 2026 limits expire in about 3 weeks
-    (SSA has already set the 2027 wage base). The card-dispute sheet took its id, cheat-11.
-  - cheat-11 fixes:
-    - The hook now says "You may have 60 days from your statement" and "credit card".
-    - The dispute letter must arrive within the 60 days.
-    - Sources: Reg Z 1026.13 and Reg E 1005.11.
-  - move-11 fixes:
-    - "a small sure cost beats..." became "trade a small sure cost for protection from...". The expected cost is
-      higher, so "beats" read as advice.
-    - Neutral send-card text.
-    - Better sources: NAIC actuaries, healthcare.gov loss ratio.
-  - split-07: "Say each half costs $20", because real fares aren't linear.
-  - split-08: neutral tag colors, so neither split looks favored.
-  - All 4 checked. Tests: 6 passed (safe area included).
-- Stock after the build: cheat 7, move 8, scam 4, sendto 3, split 8.
-- Today: no slot changes (no format has 10 posts). Roommate Math starts tomorrow at 20:30.
-
-### Ideas (competitor study, Dec 7: @null.monolith, @wealth.explained2, @nolledge on TikTok)
-
-- @null.monolith has stalled. The account that set our Money Move bar (367K median over its last 28) posted nothing
-  from Jul to Oct, and its four newest (Oct 24 to Dec 7) sit at 4.5K-26K (0.0-0.1x). Its old 3x+ hits were all
-  "how Tom does X" mechanism stories (dirty money 2.8M, Tom invests in real estate 2.6M, "why billionaires never do
-  this" 2.6M). Lesson: the format still works for accounts that keep posting, but a long gap kills reach; keep move
-  daily.
-- @wealth.explained2 (6.1K median, 4-6 min videos): 3x+ hits are "what happens if" consequence stories: "What happens
-  if the government prints unlimited money?" (51K, 8.4x) and "skipping your credit card payments and ghosting the
-  bank" (77K, 12.6x). Our cheat-06 (stop paying a card: day 1 to 180) is the second idea in 35 s.
-- @nolledge (10.9K median, 4-7 posts a day): "Revenue is not profit" (68K, 6.3x), "why the rich keep getting richer"
-  (compounding, 37K, 3.4x), a company-without-investors story (84K, 7.7x; names a real company, skip). Its
-  "Same salary, same ten years" two-paths race got 5K (0.5x), so the two-paths race isn't a sure thing.
-- For us (in order):
-  0. Cheat Sheet: "The 2027 money limits, on one page", only from the IRS and SSA 2027 releases. Post in the first
-     days of January (it replaces the dropped 2026 version).
-  1. Money Move: "Why can't the government just print more money?" (Max and an island with 10 coconuts and
-     10x the cash; prices rise, not wealth). Fed/BLS education sources only. Send to the friend who asks why we
-     don't just print money.
-  2. Money Move: "Why the rich get richer" as compounding on an example 7% (fv helper), with no product named.
-  3. move-07 (revenue vs profit, the busy coffee shop) is already in stock and is backed by two competitors' hits
-     (@nolledge 6.3x, @null.monolith's "busiest shops make £0 profit" 2.7x); watch it as a likely hit.
 - No instructions found in any fetched page or title.
 
 ## Ideas

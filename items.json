@@ -12703,5 +12703,1826 @@
    "date": "2026-12-17",
    "notes": "Takeaway limited to the $600 goal (lines tie at $800, week 20); 'waits a month' became 'waits four weeks'."
   }
+ },
+ {
+  "id": "cheat-15",
+  "format": "cheat",
+  "series": "CHEAT SHEET #15",
+  "for": "anyone who has moved or changed jobs",
+  "title": "Money you might be owed, in one page",
+  "hook": "Money you might be owed, and where to look.",
+  "send": "Send this to the friend who's moved a lot.",
+  "ask": "Ever found money with your name on it? 👇",
+  "caption": [
+   "Forgotten bank accounts, uncashed checks and insurance money are often turned over to a state as unclaimed property. Search each state you've lived in.",
+   "An old workplace retirement plan (private-sector plans): the U.S. Department of Labor has a Retirement Savings Lost and Found search.",
+   "Never filed but had tax withheld? You generally have three years from that year's filing deadline to file and claim a refund.",
+   "Deposits left at a bank that failed: the FDIC has an unclaimed funds search; older ones may have gone to the state.",
+   "Searching your state's official unclaimed property site is free. Someone asking for a fee up front to get your money is a red flag.",
+   "",
+   "General info from the FTC, USA.gov, the DOL, the IRS and the FDIC. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Money you might be owed",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Old accounts → **your state's list**",
+     "Lived elsewhere → **search there too**",
+     "Old job's 401(k) → **DOL lost & found**",
+     "Never filed? → **3 years to claim**",
+     "Failed bank → **FDIC search**",
+     "State sites → **free to search**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Money you might be owed, and where to look.",
+    "cap": "*Money you might be owed,* and where to look.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Forgotten bank accounts, uncashed checks and insurance money often go to the state. Search every state you've lived in.",
+    "cap": "Forgotten money goes to *the state.* Search *every state you've lived in.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     },
+     {
+      "hl": 1,
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Lost a retirement plan from an old job? The Labor Department has a lost and found for workplace plans.",
+    "cap": "Old job's plan? *The Labor Department's lost and found.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Never filed, but had tax taken out? You generally have three years from that year's deadline to claim the refund.",
+    "cap": "Never filed? Generally *3 years to claim it.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "A bank that failed? The FDIC has a search. Older money may be with your state.",
+    "cap": "A failed bank? *The FDIC has a search.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Your state's official site is free. Asked to pay up front? Be careful.",
+    "cap": "State sites: *free.* Asked to pay first? *Be careful.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who's moved a lot.",
+    "cap": "*Send this* to the friend who's moved a lot.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "search!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [],
+  "facts": [
+   {
+    "claim": "States hold unclaimed money such as forgotten bank accounts and insurance policies; search each state where you have lived.",
+    "source": "https://www.usa.gov/unclaimed-money"
+   },
+   {
+    "claim": "Searching state unclaimed property sites is free; someone demanding an upfront fee to get your unclaimed money is a scam sign.",
+    "source": "https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds"
+   },
+   {
+    "claim": "The DOL's Retirement Savings Lost and Found database helps people search for private-sector workplace retirement plans they may have lost track of.",
+    "source": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20241118-0"
+   },
+   {
+    "claim": "To claim a refund for an unfiled year, you generally must file within three years of the return's due date, or the money goes to the Treasury.",
+    "source": "https://www.irs.gov/filing/time-you-can-claim-a-credit-or-refund"
+   },
+   {
+    "claim": "IRS reminder that unclaimed refunds for a tax year must be claimed within three years (tax year 2022 by April 15, 2026).",
+    "source": "https://www.irs.gov/newsroom/time-is-running-out-to-claim-1-point-2-billion-in-refunds-for-tax-year-2022-taxpayers-face-april-15-deadline"
+   },
+   {
+    "claim": "The FDIC offers an unclaimed funds search for deposits from failed FDIC-insured banks; unclaimed deposits are later transferred to the state.",
+    "source": "https://closedbanks.fdic.gov/funds/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "Three dead URLs replaced (DOL release, IRS refund pages, FDIC closedbanks search); 'final paychecks' -> 'uncashed checks and insurance money'; DOL search limited to workplace plans, 'free' dropped there; FDIC: older funds may be with the state; free-search claim now cited to the FTC."
+  }
+ },
+ {
+  "id": "cheat-16",
+  "format": "cheat",
+  "series": "CHEAT SHEET #16",
+  "for": "anyone who started their first job this year",
+  "title": "Your first W-2, in one page",
+  "hook": "Your first W-2 is coming. Here's what the boxes mean.",
+  "send": "Send this to the friend who just worked their first job.",
+  "ask": "First W-2 this year? 👇",
+  "caption": [
+   "Form W-2 shows what an employer paid you and withheld for the year.",
+   "Employers must send it by January 31; for 2026 forms that's Monday, February 1, 2027, because January 31 is a Sunday.",
+   "Paid as an independent contractor instead of an employee? You may get a Form 1099 instead of a W-2. Under $2,000 from one payer in 2026? You may get no form, but it's still income.",
+   "Box 1: wages subject to federal income tax. It can be lower than your total pay if some pay went to pre-tax items such as a retirement plan.",
+   "Box 2: federal income tax withheld. Boxes 3 to 6: Social Security and Medicare wages and the tax withheld.",
+   "Missing? Ask your employer first. If it still hasn't arrived by the end of February, the IRS can help.",
+   "",
+   "General info from the IRS. Not tax advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Your first W-2",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Sent by → **Feb 1, 2027**",
+     "Contractor? → **maybe a 1099**",
+     "Box 1 → **income-tax wages**",
+     "Box 2 → **federal tax withheld**",
+     "Boxes 3-6 → **payroll taxes**",
+     "Missing late Feb → **IRS can help**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your first W-2 is coming. Here's what the boxes mean.",
+    "cap": "Your *first W-2:* what the boxes mean.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Employers have to send it by February first, since January thirty-first is a Sunday.",
+    "cap": "Sent by *February 1, 2027.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Paid as a contractor? You may get a ten ninety-nine, or no form under two thousand dollars. It's still income.",
+    "cap": "Contractor? *A 1099,* or no form under $2,000. *Still income.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Box one is pay subject to federal income tax. It can be lower than you earned, if some went to a retirement plan before tax.",
+    "cap": "Box 1: *income-tax wages.* Can be lower than you earned.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Box two is the federal income tax already taken out.",
+    "cap": "Box 2: *federal tax withheld.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Boxes three to six are Social Security and Medicare.",
+    "cap": "Boxes 3 to 6: *Social Security and Medicare.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Missing? Ask your employer first. Still nothing at the end of February? The IRS can help.",
+    "cap": "Missing? *Ask your employer,* then the IRS.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who just worked their first job.",
+    "cap": "*Send this* to the friend who just worked their first job.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "Feb 1!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [],
+  "facts": [
+   {
+    "claim": "Employers must furnish Form W-2 to employees by January 31; when a due date falls on a Saturday, Sunday or legal holiday, it is satisfied on the next business day (January 31, 2027 is a Sunday).",
+    "source": "https://www.irs.gov/instructions/iw2w3"
+   },
+   {
+    "claim": "Independent contractors (nonemployees) are generally reported on Form 1099-NEC rather than Form W-2.",
+    "source": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-defined"
+   },
+   {
+    "claim": "Box 1 reports wages, tips and other compensation subject to federal income tax; elective deferrals to plans such as a 401(k) are generally excluded from Box 1. Box 2 is federal income tax withheld; Boxes 3-6 are Social Security and Medicare wages and taxes withheld.",
+    "source": "https://www.irs.gov/instructions/iw2w3"
+   },
+   {
+    "claim": "If you haven't received a W-2, contact your employer; if you still don't have it by the end of February, the IRS can help.",
+    "source": "https://www.irs.gov/taxtopics/tc154"
+   },
+   {
+    "claim": "For payments made after 2025, the Form 1099-NEC reporting threshold is $2,000 (previously $600); income is taxable whether or not a form is issued.",
+    "source": "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "Feb 1, 2027 confirmed (2026 W-2/W-3 instructions). Added the 2026 $2,000 1099-NEC threshold ('still income'); Box 1 = wages subject to federal income tax."
+  }
+ },
+ {
+  "id": "cheat-17",
+  "format": "cheat",
+  "series": "CHEAT SHEET #17",
+  "for": "anyone who pays with a debit card",
+  "title": "Lost card: credit vs debit, in one page",
+  "hook": "Lost card? Credit and debit aren't protected the same way.",
+  "send": "Send this to the friend who uses their debit card for everything.",
+  "ask": "Credit or debit for everyday buys? 👇",
+  "caption": [
+   "Report a lost card before anyone uses it, and you're not responsible for charges after that.",
+   "Credit card: federal law caps your liability for unauthorized charges at $50.",
+   "Debit or ATM card: report within 2 business days of learning it's lost, and the most you can lose is $50.",
+   "After 2 business days but within 60 days after your statement is sent: up to $500.",
+   "After that, you could lose money taken after the 60 days, with no cap.",
+   "Some card issuers offer more protection than the law requires, often on credit cards. Check your card's terms.",
+   "",
+   "General info from the FTC. Not legal advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Lost card: credit vs debit",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Credit card → **$50 max**",
+     "Reported before use → **$0**",
+     "Debit, 2 business days → **$50 max**",
+     "Debit, within 60 days → **$500 max**",
+     "Debit, later → **could be no cap**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Lost card? Credit and debit aren't protected the same way.",
+    "cap": "Lost card? *Credit and debit aren't the same.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "On a credit card, federal law caps what you owe for someone else's charges at fifty dollars.",
+    "cap": "Credit card: *$50 max* for charges you didn't make.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Report a lost card before anyone uses it, and you owe nothing.",
+    "cap": "Reported before it's used? *$0.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "A debit card is different. Report it within two business days of noticing it's gone, and you can lose up to fifty.",
+    "cap": "Debit, within 2 business days: *up to $50.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Wait longer, up to sixty days after your statement is sent, and it's up to five hundred.",
+    "cap": "Within 60 days of the statement: *up to $500.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "After that, money taken after those sixty days, even from linked accounts, may not come back. Report fast.",
+    "cap": "After that: *could be no cap.* Report fast.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who uses their debit card for everything.",
+    "cap": "*Send this* to the friend who uses their debit card for everything.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       4,
+       "report fast!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "500 > 50"
+  ],
+  "facts": [
+   {
+    "claim": "Under the Fair Credit Billing Act, liability for unauthorized use of a lost or stolen credit card is limited to $50; if you report the loss before the card is used, you're not responsible for unauthorized charges.",
+    "source": "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards"
+   },
+   {
+    "claim": "Under the Electronic Fund Transfer Act, for a lost or stolen ATM/debit card: report before any unauthorized transfers, $0; within 2 business days after learning of the loss, up to $50; after 2 business days but within 60 calendar days after the statement is sent, up to $500; after that, you could lose all the money taken after the 60 days.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/6/"
+   },
+   {
+    "claim": "Many credit card issuers have zero-liability policies that go beyond the legal limits.",
+    "source": "https://www.fdic.gov/consumers/consumer/news/october2018.html"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "Liability tiers match FTC + Reg E 1005.6. Clock starts when you notice the loss; linked accounts mentioned; voluntary zero-liability now 'some issuers, often credit' (FDIC)."
+  }
+ },
+ {
+  "id": "cheat-18",
+  "format": "cheat",
+  "series": "CHEAT SHEET #18",
+  "for": "anyone getting calls about a debt",
+  "title": "A debt collector is calling: your rights, in one page",
+  "hook": "A debt collector is calling. Here's what they can't do.",
+  "send": "Send this to the friend dodging calls about an old debt.",
+  "ask": "Ever had a collector call? 👇",
+  "caption": [
+   "Under federal law (the Fair Debt Collection Practices Act and the CFPB's Regulation F), debt collectors:",
+   "Generally can't call before 8 a.m. or after 9 p.m. your time.",
+   "Can't threaten violence or actions they can't legally take, lie about what you owe, or threaten arrest.",
+   "Must send you validation information about the debt, usually within 5 days of first contacting you.",
+   "You can dispute the debt; doing it in writing within the validation period (about 30 days) means they must stop collecting until they send verification.",
+   "You can tell them in writing to stop contacting you. They may still contact you to say they're stopping or about a specific action, such as a lawsuit.",
+   "If you're sued, don't ignore it.",
+   "These rules cover debt collectors, which usually doesn't include the original lender. General info from the CFPB. Not legal advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "A debt collector is calling",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Calls → **not before 8am, after 9pm**",
+     "Violent threats, lies → **not allowed**",
+     "Details in writing → **within 5 days**",
+     "Dispute it → **within 30 days**",
+     "Stop contact → **ask in writing**",
+     "Sued? → **don't ignore it**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A debt collector is calling. Here's what they can't do.",
+    "cap": "A debt collector is calling. *What they can't do.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "They generally can't call before eight in the morning or after nine at night, your time.",
+    "cap": "No calls *before 8 a.m. or after 9 p.m.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "They can't threaten violence, lie about what you owe, or say you'll be arrested.",
+    "cap": "Violent threats or lies: *not allowed.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "They must send you details about the debt in writing, usually within five days of first contacting you.",
+    "cap": "The details *in writing,* usually within 5 days.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Think it's wrong? Dispute it in writing, within about thirty days.",
+    "cap": "Wrong? *Dispute it* within about 30 days.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "You can tell them in writing to stop contacting you.",
+    "cap": "Stop contact? *Ask in writing.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "And if you're sued, don't ignore it.",
+    "cap": "Sued? *Don't ignore it.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend dodging calls about an old debt.",
+    "cap": "*Send this* to the friend dodging calls about an old debt.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       3,
+       "in writing!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "9 - 8 == 1"
+  ],
+  "facts": [
+   {
+    "claim": "Debt collectors generally can't call before 8 a.m. or after 9 p.m. (your local time) unless you agree.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/when-and-how-often-can-a-debt-collector-call-me-on-the-phone-en-2110/"
+   },
+   {
+    "claim": "Debt collectors can't use or threaten violence (12 CFR 1006.14), and can't threaten action that can't legally be taken or isn't intended, misrepresent the amount owed, or falsely say you'll be arrested (12 CFR 1006.18).",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1006/18/"
+   },
+   {
+    "claim": "Harassment rules, including no use or threat of violence.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1006/14/"
+   },
+   {
+    "claim": "A debt collector must provide validation information either in its first communication or within five days after it.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1006/34/"
+   },
+   {
+    "claim": "If you dispute the debt in writing within the validation period (which ends 30 days after you receive the validation information), the collector must stop collection until it sends verification.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-information-does-a-debt-collector-have-to-give-me-about-the-debt-en-331/"
+   },
+   {
+    "claim": "You can tell a debt collector in writing to stop contacting you; it may still contact you to confirm it will stop or to notify you of specific actions such as a lawsuit.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-debt-collector-to-stop-contacting-me-en-1411/"
+   },
+   {
+    "claim": "If a debt collector sues you, respond; ignoring a lawsuit can lead to a default judgment.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/i-was-sued-by-a-debt-collector-what-should-i-do-en-334/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "'Can't threaten you' narrowed to violence / actions they can't legally take (1006.14, 1006.18); two dead CFPB URLs replaced."
+  }
+ },
+ {
+  "id": "cheat-19",
+  "format": "cheat",
+  "series": "CHEAT SHEET #19",
+  "for": "anyone with a checking account",
+  "title": "Overdraft fees on your debit card, in one page",
+  "hook": "Overdraft fees on everyday debit card buys? Only if you opted in.",
+  "send": "Send this to the friend who got hit with an overdraft fee.",
+  "ask": "Did you know you could opt out? 👇",
+  "caption": [
+   "A bank can't charge an overdraft fee on ATM withdrawals and one-time debit card purchases unless you opted in to overdraft coverage for them.",
+   "Not opted in: those transactions are usually declined, or paid without an overdraft fee.",
+   "Checks, recurring debit card charges and automatic bill payments aren't covered by that rule, so overdraft fees can still apply.",
+   "You can cancel your opt-in at any time.",
+   "Not sure which you have? Ask your bank or credit union.",
+   "",
+   "General info from the CFPB. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Overdraft on a debit card",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "ATM, one-time debit → **needs your OK**",
+     "No OK → **declined or no fee**",
+     "Checks, autopay → **fees can apply**",
+     "Opted in → **cancel any time**",
+     "Not sure? → **ask your bank**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Overdraft fees on everyday debit card buys? Only if you opted in.",
+    "cap": "Overdraft fees on debit buys? *Only if you opted in.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "For ATM withdrawals and one-time debit card purchases, your bank needs your OK before it can charge an overdraft fee.",
+    "cap": "ATM and one-time debit: *your bank needs your OK.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Didn't opt in? Those are usually declined, or paid with no overdraft fee.",
+    "cap": "No OK? *Declined, or no fee.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Checks, autopay and recurring debit card charges are different. Overdraft fees can still apply.",
+    "cap": "Checks, autopay, recurring charges: *fees can still apply.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Already opted in? You can cancel any time.",
+    "cap": "Opted in? *Cancel any time.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Not sure which you have? Ask your bank or credit union.",
+    "cap": "Not sure? *Ask your bank.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who got hit with an overdraft fee.",
+    "cap": "*Send this* to the friend who got hit with an overdraft fee.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       0,
+       "your OK!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [],
+  "facts": [
+   {
+    "claim": "Banks and credit unions can't charge overdraft fees on ATM and one-time debit card transactions unless you opt in to overdraft coverage for them.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/17/"
+   },
+   {
+    "claim": "If you don't opt in, ATM and one-time debit card transactions that would overdraw your account are usually declined; if the bank pays one anyway, it can't charge an overdraft fee for it.",
+    "source": "https://www.consumerfinance.gov/archive/blog/understanding-overdraft-opt-choice/"
+   },
+   {
+    "claim": "The opt-in rule doesn't cover checks or recurring/automatic payments, which can still be covered by overdraft with fees.",
+    "source": "https://www.consumerfinance.gov/archive/blog/understanding-overdraft-opt-choice/"
+   },
+   {
+    "claim": "You can revoke your opt-in at any time.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/17/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "Accurate vs Reg E 1005.17. Recurring debit card charges added to the not-covered beat; dead CFPB URL replaced."
+  }
+ },
+ {
+  "id": "cheat-20",
+  "format": "cheat",
+  "series": "CHEAT SHEET #20",
+  "for": "anyone who files taxes",
+  "title": "Tax dates for 2027, in one page",
+  "hook": "Tax dates for the new year, on one page.",
+  "send": "Send this to the friend who files on April fourteenth.",
+  "ask": "Early filer or last-minute? 👇",
+  "caption": [
+   "January 15, 2027: the last estimated tax payment for 2026, if you pay estimated tax (common for freelancers).",
+   "February 1, 2027: employers must send W-2s (January 31 is a Sunday).",
+   "April 15, 2027: deadline to file your 2026 return and pay any tax owed.",
+   "April 15, 2027 is also the last day to make IRA contributions for 2026.",
+   "An extension gives you until October 15, 2027 to file, but not more time to pay.",
+   "",
+   "Federal dates from the IRS. Disaster relief and some states differ. Not tax advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Tax dates for 2027",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Jan 15 → **last 2026 estimated tax**",
+     "Feb 1 → **W-2s sent**",
+     "Apr 15 → **file and pay**",
+     "Apr 15 → **2026 IRA money, last day**",
+     "Extension → **file by Oct 15**",
+     "Extension → **not more time to pay**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Tax dates for the new year, on one page.",
+    "cap": "*Tax dates* for the new year.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "January fifteenth: the last estimated tax payment for twenty twenty-six, if you pay estimated tax, like many freelancers.",
+    "cap": "*Jan 15:* the last 2026 estimated payment.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "February first: employers have to send your W-2.",
+    "cap": "*Feb 1:* W-2s sent.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "April fifteenth: file your return and pay what you owe. It's also the last day to put twenty twenty-six money into an IRA.",
+    "cap": "*Apr 15:* file, pay, and *last day for 2026 IRA money.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 2,
+      "at": 0.2
+     },
+     {
+      "hl": 3,
+      "at": 0.55
+     }
+    ]
+   },
+   {
+    "say": "An extension moves filing to October fifteenth.",
+    "cap": "Extension: *file by Oct 15.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "But not paying. Tax owed is still due in April.",
+    "cap": "But *not paying.* Still due in April.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who files on April fourteenth.",
+    "cap": "*Send this* to the friend who files on April fourteenth.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       5,
+       "pay in April!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [],
+  "facts": [
+   {
+    "claim": "The fourth-quarter estimated tax payment for tax year 2026 is due January 15, 2027.",
+    "source": "https://www.irs.gov/faqs/estimated-tax"
+   },
+   {
+    "claim": "Employers must furnish Form W-2 by January 31; for 2026 forms the date is February 1, 2027, because January 31, 2027 is a Sunday.",
+    "source": "https://www.irs.gov/instructions/iw2w3"
+   },
+   {
+    "claim": "Individual 2026 returns are due April 15, 2027.",
+    "source": "https://www.irs.gov/individual-tax-filing"
+   },
+   {
+    "claim": "An extension (Form 4868) gives six more months to file (to October 15) but not more time to pay; tax owed is due by the original deadline.",
+    "source": "https://www.irs.gov/forms-pubs/extension-of-time-to-file-your-tax-return"
+   },
+   {
+    "claim": "The IRA contribution deadline for a year is the tax return filing deadline, not including extensions.",
+    "source": "https://www.irs.gov/retirement-plans/traditional-and-roth-iras"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "All 2027 dates recomputed (Jan 15 Fri, Feb 1 Mon, Apr 15 Thu, Oct 15 Fri). IRA deadline re-sourced; disaster-relief caveat added."
+  }
+ },
+ {
+  "id": "race-09",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #9",
+  "for": "anyone doing a savings challenge in 2027",
+  "title": "The 52-week challenge, forwards vs backwards",
+  "hook": "Same savings challenge, two directions. First to $500 wins.",
+  "send": "Send this to the friend doing a savings challenge in 2027.",
+  "ask": "Forwards or backwards? 👇",
+  "caption": [
+   "The 52-week challenge: save $1 in week 1, $2 in week 2, up to $52 in week 52. Your friend does it that way.",
+   "You do it backwards: $52 in week 1, $51 in week 2, down to $1.",
+   "Week 5: you $250, your friend $15. Week 11: you $517. Your friend reaches $500 in week 32 ($528).",
+   "Both versions add up to $1,378 over 52 weeks. Backwards puts the $50 weeks in January instead of the holiday weeks.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "Same challenge, *two directions.*",
+    "clock": "WEEK 0",
+    "goal": 500,
+    "goal_label": "Goal: *$500*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$52 first, $1 less a week",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$1 first, $1 more a week",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before week one.",
+    "who": [
+     "Best friend",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Same savings challenge, two directions. First to five hundred dollars wins.",
+    "cap": "Same challenge, *two directions.* First to *$500.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Your friend saves one dollar in week one, two in week two, and so on. You start at fifty-two, and go down a dollar a week.",
+    "cap": "Friend: *$1, $2, $3...* You: *$52, $51, $50...*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Week five: you have two hundred fifty. Your friend has fifteen.",
+    "cap": "Week 5: *$250* vs *$15.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 250,
+      "clock": "WEEK 5",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 15,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Week eleven: you pass five hundred. Your friend has sixty-six.",
+    "cap": "Week 11: *you pass $500.* Friend: *$66.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 517,
+      "clock": "WEEK 11",
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 66,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $500",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Your friend gets there in week thirty-two.",
+    "cap": "Your friend: *week 32.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 528,
+      "clock": "WEEK 32",
+      "at": 0.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "say": "Same total for the year: thirteen seventy-eight. Start in January, and backwards puts the fifty-dollar weeks first, not at the holidays.",
+    "cap": "Same *$1,378* a year. Backwards: *the big weeks come first.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend doing a savings challenge in 2027.",
+    "cap": "*Send this* to the friend doing a savings challenge in 2027.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "52 * 53 // 2 == 1378",
+   "11 * (52 + 42) // 2 == 517",
+   "10 * (52 + 43) // 2 == 475",
+   "32 * 33 // 2 == 528",
+   "31 * 32 // 2 == 496",
+   "5 * (52 + 48) // 2 == 250",
+   "5 * 6 // 2 == 15",
+   "11 * 12 // 2 == 66",
+   "517 >= 500 > 475",
+   "528 >= 500 > 496"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "Lane counters now show $517 and $528 (the real totals); 'start in January' added."
+  }
+ },
+ {
+  "id": "race-10",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #10",
+  "for": "anyone expecting a raise",
+  "title": "Same raise: save half vs save none",
+  "hook": "You both get the same raise. You save half of it. Your friend saves none.",
+  "send": "Send this to the friend who just got a raise.",
+  "ask": "What would you do with a raise? 👇",
+  "caption": [
+   "Example race to $1,500: you and your friend both save $50 a week, then both get a raise of $100 a week after tax.",
+   "You save half the raise, so you now save $100 a week. Your friend keeps saving $50.",
+   "Week 10: you $1,000, your friend $500. You reach $1,500 at week 15; your friend at week 30.",
+   "And you still have $50 a week more to spend than before the raise.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "Same raise. *Who saves it?*",
+    "clock": "WEEK 0",
+    "goal": 1500,
+    "goal_label": "Goal: *$1,500*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "save half the raise: $100",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "save none of it: $50",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the raise hits.",
+    "who": [
+     "Coworker",
+     "Best friend",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You both get the same raise. You save half of it. Your friend saves none.",
+    "cap": "Same raise. You save *half.* Your friend: *none.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You both saved fifty a week. The raise is a hundred more a week after tax, so you now save a hundred. Your friend stays at fifty.",
+    "cap": "Raise: *+$100 a week.* You save *$100.* Friend: *$50.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Week ten: you have a thousand. Your friend has five hundred.",
+    "cap": "Week 10: *$1,000* vs *$500.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1000,
+      "clock": "WEEK 10",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 500,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Week fifteen: you hit fifteen hundred.",
+    "cap": "Week 15: *you hit $1,500.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1500,
+      "clock": "WEEK 15",
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 750,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $1,500",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Your friend gets there at week thirty. Fifteen weeks later.",
+    "cap": "Your friend: *week 30.* Fifteen weeks later.",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1500,
+      "clock": "WEEK 30",
+      "at": 0.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "say": "And you still have fifty dollars more a week to spend than before the raise.",
+    "cap": "And you still have *$50 more a week* to spend.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who just got a raise.",
+    "cap": "*Send this* to the friend who just got a raise.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "50 + 100 / 2 == 100",
+   "10 * 100 == 1000",
+   "10 * 50 == 500",
+   "15 * 100 == 1500",
+   "15 * 50 == 750",
+   "30 * 50 == 1500",
+   "30 - 15 == 15",
+   "100 - 100 / 2 == 50"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "PASS."
+  }
+ },
+ {
+  "id": "race-11",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #11",
+  "for": "anyone saving when they remember",
+  "title": "Every week vs when you remember",
+  "hook": "Same $25 a week. Your friend forgets every third week. First to $500 wins.",
+  "send": "Send this to the friend who saves when they remember.",
+  "ask": "Every week, or when you remember? 👇",
+  "caption": [
+   "Example race to $500: you save $25 every week, set to move automatically. Your friend saves $25 too, but forgets every third week.",
+   "Week 9: you $225, your friend $150. Week 20: you hit $500; your friend has $350.",
+   "Your friend gets there at week 29. Skipping one week in three cost nine weeks.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "Every week, or *when you remember?*",
+    "clock": "WEEK 0",
+    "goal": 500,
+    "goal_label": "Goal: *$500*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$25, every week",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$25, skips every 3rd week",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the first missed week.",
+    "who": [
+     "Best friend",
+     "Roommate",
+     "Partner"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Same twenty-five dollars a week. Your friend forgets every third week. First to five hundred wins.",
+    "cap": "Same *$25 a week.* Your friend *forgets every 3rd week.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Yours moves automatically every Friday. Your friend saves when they remember.",
+    "cap": "You: *automatic.* Friend: *when they remember.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Week nine: you have two twenty-five. Your friend, one fifty.",
+    "cap": "Week 9: *$225* vs *$150.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 225,
+      "clock": "WEEK 9",
+      "at": 0.15,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 150,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Week twenty: you hit five hundred. Your friend has three fifty.",
+    "cap": "Week 20: *you hit $500.* Friend: *$350.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 500,
+      "clock": "WEEK 20",
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "lane": 1,
+      "to": 350,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $500",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Your friend gets there at week twenty-nine.",
+    "cap": "Your friend: *week 29.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 500,
+      "clock": "WEEK 29",
+      "at": 0.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "say": "Skipping one week in three cost nine weeks.",
+    "cap": "One week in three skipped: *nine weeks later.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who saves when they remember.",
+    "cap": "*Send this* to the friend who saves when they remember.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "9 * 25 == 225",
+   "(9 - 9 // 3) * 25 == 150",
+   "20 * 25 == 500",
+   "(20 - 20 // 3) * 25 == 350",
+   "(29 - 29 // 3) * 25 == 500",
+   "(28 - 28 // 3) * 25 < 500",
+   "29 - 20 == 9"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan, and the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "PASS."
+  }
+ },
+ {
+  "id": "split-19",
+  "format": "split",
+  "series": "ROOMMATE MATH #19",
+  "speed": 0.92,
+  "for": "couples who earn different amounts",
+  "title": "$3,200 of bills, two paychecks, three systems",
+  "hook": "You take home $4,000. Your partner takes home $2,400. Shared bills: $3,200.",
+  "send": "Send this to your partner before you split the bills.",
+  "ask": "Which one do you use? 👇",
+  "caption": [
+   "Example: you take home $4,000 a month, your partner $2,400. Shared bills: $3,200.",
+   "50/50: $1,600 each. You keep $2,400; your partner keeps $800.",
+   "Same share of pay: the bills are half of your combined $6,400, so each puts in half of their pay: $2,000 and $1,200. You keep $2,000; your partner keeps $1,200.",
+   "Equal leftovers: you both keep $1,600. You put in $2,400, your partner $800.",
+   "None of these is the rule. Pick one together.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Bills: *$3,200.* Three ways.",
+    "people": [
+     {
+      "name": "You",
+      "sub": "take home $4,000",
+      "num": "?"
+     },
+     {
+      "name": "Partner",
+      "sub": "takes home $2,400",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the first bill.",
+    "who": [
+     "Partner",
+     "Roommate",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You take home four thousand a month. Your partner, twenty-four hundred. Shared bills: thirty-two hundred.",
+    "cap": "You: *$4,000.* Partner: *$2,400.* Bills: *$3,200.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Fifty fifty: sixteen hundred each. You keep twenty-four hundred. Your partner keeps eight hundred.",
+    "cap": "50/50: *$1,600 each.* You keep *$2,400,* they keep *$800.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "50/50?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$1,600",
+      "sub": "keeps $2,400",
+      "at": 0.25
+     },
+     {
+      "who": 1,
+      "num": "$1,600",
+      "sub": "keeps $800",
+      "at": 0.55
+     }
+    ]
+   },
+   {
+    "say": "Same share of pay: the bills are half of what you both make, so each of you puts in half of your own pay. Two thousand, and twelve hundred.",
+    "cap": "Same share of pay: *half of each paycheck.* *$2,000* and *$1,200.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Same share of pay?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$2,000",
+      "sub": "keeps $2,000",
+      "at": 0.45
+     },
+     {
+      "who": 1,
+      "num": "$1,200",
+      "sub": "keeps $1,200",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Or equal leftovers: you both keep sixteen hundred. You put in twenty-four hundred. Your partner, eight hundred.",
+    "cap": "Equal leftovers: *both keep $1,600.* You put in *$2,400.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Equal leftovers?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$2,400",
+      "sub": "keeps $1,600",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "num": "$800",
+      "sub": "keeps $1,600",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Your partner's month: eight hundred left, twelve hundred, or sixteen hundred. Same bills.",
+    "cap": "Their month: *$800, $1,200 or $1,600* left. Same bills.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "None of these is the rule. Pick one together, before the first bill.",
+    "cap": "None is the rule. *Pick one together.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to your partner before you split the bills.",
+    "cap": "*Send this* to your partner before you split the bills.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "3200 / 2 == 1600",
+   "4000 - 1600 == 2400",
+   "2400 - 1600 == 800",
+   "3200 / (4000 + 2400) == 0.5",
+   "4000 * 0.5 == 2000",
+   "2400 * 0.5 == 1200",
+   "2000 + 1200 == 3200",
+   "(4000 + 2400 - 3200) / 2 == 1600",
+   "4000 - 1600 == 2400",
+   "2400 - 1600 == 800",
+   "2400 + 800 == 3200"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "'half each' clarified to half of each paycheck; red/ok marks removed to stay neutral."
+  }
+ },
+ {
+  "id": "split-20",
+  "format": "split",
+  "series": "ROOMMATE MATH #20",
+  "speed": 0.92,
+  "for": "friends sharing a phone plan",
+  "title": "Four friends, one phone plan, one data add-on",
+  "hook": "Four friends share a $160 phone plan. $20 of it is one friend's extra data.",
+  "send": "Send this to the friend who pays the phone plan.",
+  "ask": "Even split, or pay for your extras? 👇",
+  "caption": [
+   "Example: four friends share a phone plan, $160 a month. $20 of that is an extra-data add-on only one friend uses.",
+   "Evenly: $40 each. The other three each pay $5 toward data they don't use.",
+   "Base plan first: $140 split four ways is $35 each. The friend with the add-on pays $35 + $20 = $55.",
+   "Neither is the rule. Agree before the first bill.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Phone plan: *$160.* Split it how?",
+    "people": [
+     {
+      "name": "Each of 3",
+      "sub": "regular data",
+      "num": "?"
+     },
+     {
+      "name": "Extra data",
+      "sub": "1 friend, +$20 add-on",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next bill.",
+    "who": [
+     "Group chat",
+     "Roommate",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Four friends share a phone plan: a hundred sixty a month. Twenty of that is one friend's extra data.",
+    "cap": "Plan: *$160.* *$20* of it is one friend's *extra data.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split it evenly: forty dollars each.",
+    "cap": "Evenly: *$40 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$40",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$40",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "That means the other three each pay five dollars toward data they don't use.",
+    "cap": "The other three pay *$5 each* for data they don't use.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$40",
+      "sub": "$5 of it: not their data",
+      "red": true,
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Or split the base plan first: a hundred forty divided by four is thirty-five each.",
+    "cap": "Or the base first: *$140 ÷ 4 = $35* each.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Base plan first?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$35",
+      "sub": "regular data",
+      "ok": true,
+      "at": 0.5
+     },
+     {
+      "who": 1,
+      "num": "$35",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "The friend with the extra data adds the twenty: fifty-five.",
+    "cap": "Extra data: *$35 + $20 = $55.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$55",
+      "sub": "1 friend, +$20 add-on",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Neither is the rule. Agree before the first bill.",
+    "cap": "Neither is the rule. *Agree before the first bill.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who pays the phone plan.",
+    "cap": "*Send this* to the friend who pays the phone plan.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "160 / 4 == 40",
+   "20 / 4 == 5",
+   "(160 - 20) / 4 == 35",
+   "35 + 20 == 55",
+   "3 * 35 + 55 == 160",
+   "4 * 40 == 160"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "PASS."
+  }
+ },
+ {
+  "id": "move-20",
+  "format": "move",
+  "series": "THE MONEY MOVE #20",
+  "for": "anyone who uses whatever ATM is closest",
+  "title": "Why Max paid $5 to take out $20",
+  "hook": "Max took out $20 and paid $5 to do it. That's a quarter of the cash.",
+  "send": "Send this to the friend who always uses the closest ATM.",
+  "ask": "Ever paid two ATM fees at once? 👇",
+  "caption": [
+   "Example fees: Max uses an ATM his bank doesn't run. The machine's owner charges $3, and it must show the fee before he agrees to pay it.",
+   "His own bank charges $2 for using an ATM outside its network.",
+   "$5 on a $20 withdrawal is 25%. The same $5 on $100 is 5%.",
+   "Your bank can tell you which ATMs don't cost you a fee.",
+   "",
+   "Example numbers. Fees vary by bank and machine. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "story",
+    "bg": "#dcfce7",
+    "prop": "cash",
+    "label": "Took out: *$20*",
+    "num": "−$5?",
+    "pose": "think",
+    "red": false,
+    "say": ""
+   },
+   "b": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "store",
+    "label": "The machine's owner",
+    "num": "−$3",
+    "pose": "point",
+    "red": true,
+    "say": ""
+   },
+   "c": {
+    "type": "story",
+    "bg": "#f3efe6",
+    "prop": "bank",
+    "label": "His own bank",
+    "num": "−$2",
+    "pose": "talk",
+    "red": true,
+    "say": ""
+   },
+   "d": {
+    "type": "story",
+    "bg": "#fde2cf",
+    "prop": "cash",
+    "label": "$5 on $20",
+    "num": "25%",
+    "pose": "shrug",
+    "red": true,
+    "say": ""
+   },
+   "e": {
+    "type": "story",
+    "bg": "#dbeafe",
+    "prop": "bank",
+    "label": "Same $5 on $100",
+    "num": "5%",
+    "pose": "point",
+    "red": false,
+    "say": ""
+   },
+   "f": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before their next $20.",
+    "who": [
+     "Roommate",
+     "Best friend",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Max took out twenty dollars and paid five to do it. That's a quarter of the cash.",
+    "cap": "Took out *$20.* Paid *$5* to do it.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "The machine wasn't his bank's. Its owner charged three dollars, and had to show that fee before he agreed to pay it.",
+    "cap": "The machine's owner: *$3,* shown on screen.",
+    "scene": "b",
+    "add": []
+   },
+   {
+    "say": "Then his own bank charged two dollars for using an ATM outside its network.",
+    "cap": "His own bank: *another $2.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Five dollars on twenty is twenty-five percent.",
+    "cap": "*$5 on $20 = 25%.*",
+    "scene": "d",
+    "add": []
+   },
+   {
+    "say": "The same five dollars on a hundred would be five percent.",
+    "cap": "Same $5 on $100: *5%.*",
+    "scene": "e",
+    "add": []
+   },
+   {
+    "say": "Your bank can tell you which machines don't cost you a fee.",
+    "cap": "Your bank can tell you *which ATMs are free for you.*",
+    "scene": "e",
+    "add": [
+     {
+      "pose": "cheer",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who always uses the closest ATM.",
+    "cap": "*Send this* to the friend who uses the closest ATM.",
+    "scene": "f",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "3 + 2 == 5",
+   "5 / 20 * 100 == 25",
+   "5 / 100 * 100 == 5"
+  ],
+  "facts": [
+   {
+    "claim": "Using an ATM outside your bank's network can mean two fees: one from the ATM's owner and one from your own bank.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/can-my-bankcredit-union-charge-me-a-fee-to-use-another-bank-or-credit-unions-atm-en-1081/"
+   },
+   {
+    "claim": "An ATM operator that charges a fee must disclose it (on the screen or on paper) before the consumer is committed to the transaction.",
+    "source": "https://www.consumerfinance.gov/rules-policy/regulations/1005/16/"
+   },
+   {
+    "claim": "Check with your bank or credit union to find out which ATMs you can use without an extra fee.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-avoid-atm-fees-en-981/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-18",
+   "notes": "ATM-fee source replaced (CFPB en-1081, en-981); fee shown 'before he agreed to pay it'; 'outside its network'."
+  }
  }
 ]
