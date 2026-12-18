@@ -51,7 +51,7 @@ Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 dire
     covered by the opt-in rule.
   - race-09: lane counters showed $500 where the totals are $517 and $528. split-19: "half each" read like 50/50;
     the red/green marks were removed to stay neutral. move-20: "outside its network".
-- Build: published 7 (cheat-15 to 19, race-09, race-10). cheat-20 failed the voice check ("October fifteenth" heard as "15th" at the line end); reworded to end on "to file". The rest go out with the next build.
+- Build: published 7 (cheat-15 to 19, race-09, race-10). cheat-20 failed the voice check ("October fifteenth" heard as "15th" at the line end); reworded to end on "to file"; then its send line ("April fourteenth") failed the same way, now "the friend who files the night before the deadline". A second build published race-11, split-19, split-20, move-20.
 - Layout: stills of cheat-15, 18, 20, race-09, split-19, split-20, move-20. cheat-15 was 45.7 s with its banner over
   the frame; trimmed to 35.3 s with a shorter banner. cheat-16 38.8 s. Tests: 11 passed.
 - **Open issue (act-reels, all brands): YouTube skips the 20:30 split since Dec 16.** Buffer refuses it with "that

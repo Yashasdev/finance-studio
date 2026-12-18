@@ -13442,7 +13442,7 @@
   "for": "anyone who files taxes",
   "title": "Tax dates for 2027, in one page",
   "hook": "Tax dates for the new year, on one page.",
-  "send": "Send this to the friend who files on April fourteenth.",
+  "send": "Send this to the friend who files the night before the deadline.",
   "ask": "Early filer or last-minute? 👇",
   "caption": [
    "January 15, 2027: the last estimated tax payment for 2026, if you pay estimated tax (common for freelancers).",
@@ -13535,8 +13535,8 @@
     ]
    },
    {
-    "say": "Send this to the friend who files on April fourteenth.",
-    "cap": "*Send this* to the friend who files on April fourteenth.",
+    "say": "Send this to the friend who files the night before the deadline.",
+    "cap": "*Send this* to the friend who files the night before.",
     "scene": "a",
     "add": [
      {
