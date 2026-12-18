@@ -51,6 +51,7 @@ Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 dire
     covered by the opt-in rule.
   - race-09: lane counters showed $500 where the totals are $517 and $528. split-19: "half each" read like 50/50;
     the red/green marks were removed to stay neutral. move-20: "outside its network".
+- Build: published 7 (cheat-15 to 19, race-09, race-10). cheat-20 failed the voice check ("October fifteenth" heard as "15th" at the line end); reworded to end on "to file". The rest go out with the next build.
 - Layout: stills of cheat-15, 18, 20, race-09, split-19, split-20, move-20. cheat-15 was 45.7 s with its banner over
   the frame; trimmed to 35.3 s with a shorter banner. cheat-16 38.8 s. Tests: 11 passed.
 - **Open issue (act-reels, all brands): YouTube skips the 20:30 split since Dec 16.** Buffer refuses it with "that
@@ -58,6 +59,7 @@ Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 dire
   YouTube; SAT logs the same notice. Since about Dec 16 the run that schedules a day goes out the evening before
   (20:36 UTC). Likely Buffer counts the day in another time zone or counts queued posts. It costs YouTube's best
   format (split, YouTube median 83 vs scam 25). Not fixed here (no Buffer API calls); needs a look in act-reels.
+- Note: editing `~/.claude/GOALS.md` today, a date replace cut the old text after "Last updated:" on line 5 (only that line); rewritten as "2026-12-18 (Finance Explained daily run)".
 
 ### Ideas (competitor study, Dec 18: @nolledge, @money.lied, @smarterchoicevs on TikTok)
 

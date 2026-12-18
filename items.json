@@ -13513,7 +13513,7 @@
     ]
    },
    {
-    "say": "An extension moves filing to October fifteenth.",
+    "say": "An extension gives you until October fifteenth to file.",
     "cap": "Extension: *file by Oct 15.*",
     "scene": "a",
     "add": [
