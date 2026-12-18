@@ -96,12 +96,14 @@ Local dry run of what a day will post (renders only, posts nothing):
 - Copy formats and ideas only, and make them better and more original. Never copy their footage, audio, images,
   text or voice.
 
-## 4b. Weekly deep research and one automated experiment (Sundays)
+## 4b. Weekly deep research and one automated experiment (Thursdays)
+
+Thursdays (moved from Sundays on Dec 17, 2026: the subscription's weekly usage resets Wednesdays 14:00 UTC, so heavy research runs early in the week instead of when the allowance is nearly gone).
 
 Standing direction from Yashas (Dec 5, 2026): "keep learning and conducting. Weekly research on other channels doing
 well and similar things, and keep iterating with experiments, and make changes that are fully automated."
 
-- On Sundays, before step 5, start a **separate subagent** (Agent tool, `model: sonnet`: scouting is searching and
+- On Thursdays, before step 5, start a **separate subagent** (Agent tool, `model: sonnet`: scouting is searching and
   note-taking; you, the main run, choose the lesson and the experiment. Give it the channels already covered in the
   last `finance-weekly-*.md` with their dates and ask only for what's new since then) for a fresh research pass: 8-15 money / finance
   Shorts, Reels and TikTok channels growing fastest right now, especially ones like ours (faceless, animated

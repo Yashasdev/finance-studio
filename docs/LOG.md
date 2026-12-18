@@ -11,7 +11,7 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Roommate Math (`split`) at 20:30, daily | Dec 8 | what 20:30 posted Dec 4-7 (sendto/scam) and the sendto format | judge about Dec 21 (Dec 17: 7 posts, IG median 257, TikTok 438; **hits: split-04 1,197 IG, split-06 1,147 IG**) |
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 17: 1 post with data, race-01 134 IG / 239 TikTok, 1 TikTok share) |
 
-Weekly deep research runs on Sundays (DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
 
 ## 2026-12-18 (daily run, Friday)
 
