@@ -6,13 +6,76 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 
 | Experiment | Since | Compared with | Verdict |
 |---|---|---|---|
-| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | **cheat judged Dec 18: in between, extended to Dec 25** (11 posts, IG median 71 vs 138, TikTok 120 vs 183; 2 shares on 746 reach = 0.27%, over 3x on a 2-share sample). scam (8 with data) and sendto (8) are under 10 posts: judge about Dec 20 (both below the quiz on views, 0 IG shares) |
+| Studio formats (cheat, scam, sendto) replace the quiz | Dec 4 | the quiz in the same slots, Oct 27-Nov 19 (IG ~140 views, 0.08% shares/reach) | **cheat judged Dec 18: in between, extended to Dec 25** (Dec 22: 11 posts, IG median 78 vs 138, TikTok 114 vs 183). **scam and sendto judged Dec 20: below the quiz, retired**; 16:30 posts race from Dec 21 (act-reels `d0d91a1`) |
 | The Money Move at 18:30 (new slot) | Dec 5 | the scam/sendto slots and the quiz baseline | **judged Dec 19: below the quiz, retired** (11 posts, IG median 112 vs 138, TikTok 183 vs 183, 0.04% shares/reach). Last post Dec 20 |
 | Roommate Math (`split`) at 20:30, daily | Dec 8 | what 20:30 posted Dec 4-7 (sendto/scam) and the sendto format | judge about Dec 21 (Dec 19: 9 posts, IG median 257, TikTok 352; **hits: split-04 1,197 IG, split-06 1,147 IG, split-08 1.18% shares/reach**) |
 | split at 18:30 too (replaces move) | Dec 21 | what 18:30 posted Dec 5-20 (move: IG 112, TikTok 183) and the 20:30 split | after 10 posts / 14 days (about Jan 4) |
-| Race Your Friend (`race`) at 14:30, daily, IG + TikTok | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 17: 1 post with data, race-01 134 IG / 239 TikTok, 1 TikTok share) |
+| Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 22: 6 posts with data, IG 138, TikTok 190, level with the quiz) |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-22 (daily run, Tuesday)
+
+- No log entry or commit for Dec 20 or Dec 21. The Dec 20 run merged act-reels
+  `d0d91a1` (16:30 posts race from Dec 21: scam and sendto judged below the quiz baseline, both retired) and wrote
+  10 items (race-12 to 17, cheat-21, cheat-22, split-28, split-29) into items.json, but never checked, committed or
+  logged them. Dec 21: no run. Picked those 10 up today (below).
+- Numbers (Tracker Dec 21 20:24 UTC; today's not yet run). Day-1 medians, last 14 days (IG / TikTok views):
+  - split (11): IG 378, TikTok 274, YouTube 76. **Hit: split-16 (the birthday dinner that costs more than the menu,
+    Dec 18) 1.2K IG views** (3.2x the format's median); its sequels split-28 and split-29 are `priority`.
+    [split-16 on IG](https://www.instagram.com/reel/DhHJ0uKpTnW/). split-21 (Dec 20, under a day old): 317 IG.
+  - race (6): IG 138, TikTok 190 (level with the quiz on views). move (11, retired): IG 113, TikTok 254.
+  - scam (5): IG 110, TikTok 123. sendto (6): IG 106, TikTok 144. cheat (11): IG 78, TikTok 114.
+  - Quiz baseline: IG 137.5, TikTok 182.5.
+- Followers: Instagram 44, TikTok 17, YouTube 2 (63). No milestone, no text.
+- Schedule now (from Dec 21): 12:30 cheat, 14:30 race, 16:30 race (+YouTube), 18:30 split, 20:30 split (+YouTube).
+  race posts 2 a day, so it needs 10 in stock. Judge race about Dec 28 (10 posts / 14 days since Dec 15), cheat Dec 25
+  (if still under the quiz on views, replace 12:30 with the best format).
+- Stock before today (published, not in history): split 10, race 1, cheat 2, move 4 (bank). Race would have run out
+  on Dec 23.
+- Items: the Dec 20 ten plus 3 new race items written today (13 in all, 35-40 s):
+  - race-12 every payday vs once a month (26 paydays in 2027), race-13 4% interest vs $10 more a month, race-14
+    all-in for 7 weeks vs a little every week, race-15 same $1,000 card balance at $100 vs $40, race-16 a $5 monthly
+    fee, race-17 three forgotten subscriptions. New: race-18 save only the third paycheck (April and October 2027 have
+    three) vs $60 every payday, race-19 start at 18 with $100 vs at 28 with $200 (example 7%), race-20 the same $500
+    car repair from savings vs a card at an example 24% APR.
+  - cheat-21 2027's long weekends (OPM list: 6 days off, 18 away), cheat-22 when a tax refund comes.
+  - split-28 the friend who ordered the salad, split-29 six friends, one birthday, the real total (sequels of split-16).
+- Tests before the check: 2 failures in the Dec 20 items. race-13's goal ($15,000) was never reached (set to $14,000);
+  race-15's last check compared an unrounded fv with the cent-rounded card run (replaced with the card total).
+- Blind checks (three separate Opus subagents): first pass on the 10 Dec 20 items: 3 PASS, 7 FIX, 0 FAIL.
+  - race-12: the $2,600 counter at Dec 24 was never spoken; now said. race-15: the friend's counter showed $268 paid
+    off while the voice said "$732 owed" (now says both); "thirty-five payments plus thirteen cents" became "36
+    months, the last is 13 cents". race-16: "you pass it" named. race-17: "your friend keeps them" read like they
+    take your subscriptions; "apps nobody was using" overstated.
+  - cheat-21: "Eight of them" had no referent; New Year's Day 2028 named (Jan 1, 2027 is also on the sheet).
+    cheat-22: "the IRS only texts people who signed up".
+  - split-28: tilted to split-by-order (only the salad friend's cost was said); now both sides ($19.20 vs $6.40 each).
+    split-29: the hook blamed the whole $40 to $61 jump on covering the birthday friend; now tax, tip and covering.
+  - Second pass (the 3 new race items plus the 7 fixed ones): 6 PASS, 4 FIX, 0 FAIL. race-18: "your second third
+    paycheck" became "October's third paycheck" and the year totals ($1,600 vs $1,560) went in the caption. race-19:
+    the spoken risk line now adds "some years lose money". race-20: "made the repair cheaper and shorter to pay back"
+    reworded; the caption notes the few dollars of interest spent savings stop earning. race-15/20: "Real cards figure
+    interest daily" became "Many cards". All 13 marked checked.
+- Layout: stills of race-18, race-19, race-20, split-28. After the fixes race-18/19/20 ran 40.5-41.7 s; trimmed lines to 39.5-40.1 s. race-19's disclaimer ran into the goal label (shortened) and it ran
+  43.6 s (dropped the age-50 beat: 39.3 s). split-28 ran 41 s (send-up beat shortened: 39.1 s); its "$57.60 each" box
+  ran off the card, so the person label became "Each of the others". Tests: 11 passed.
+- BUILD_PLACEHOLDER
+- Open issue still open: YouTube skips the 20:30 split every day since Dec 16 (`"skipped": ["youtube"]` Dec 19-22).
+  act-reels side; not touched here (no Buffer API calls).
+
+### Ideas (competitor study, Dec 22: @jimmydnp1ob, @clearthinkingclub, @nodecash on TikTok)
+
+- @jimmydnp1ob (916 median, 13 posts): two couples posts far above the rest. "50/50 isn't fair if you don't make the
+  same. Send this to your partner" 403K at 2.6% shares (Dec 6), and **"Win quietly. Tag the person you would whisper
+  this to."** 127K at 3.6% shares (4,553, Dec 12, 36 s). The rest sit under 1K. For us: split items aimed at couples,
+  with a send line to "your partner" rather than a friend; a candidate send-line test inside split (one variable).
+- @clearthinkingclub (24K median, UK): 5-second holiday-spending posts ("What's your total? Be honest") get 150-550K
+  views on comments, but shares stay at 0.01-0.3%. The best share rate is a practical date tip ("do this on 31
+  December", 0.33%). Reach, not shares; supports a date-tied cheat page rather than a poll.
+- @nodecash (2.8K median): long (75-180 s) "X explained step by step" posts on AI and crypto, 10-280K. Off-topic for
+  us (no crypto); the "explained step by step" title pattern is the only takeaway.
+- No instructions found in any fetched caption or title.
 
 ## 2026-12-19 (daily run, Saturday)
 
@@ -315,147 +378,6 @@ competitor study). Top 3 lessons:
   templates. Its compound-interest posts ("wait one year → $83K less") sit at 0.7-1.0x.
   - For us: a warning. Our formats repeat the same layout daily; keep varying the first frame (scene type, colors,
     the first object) inside each format, and watch for 0-view posts as a sign of the same throttling.
-- No instructions found in any fetched page or title.
-
-## 2026-12-11 (daily run)
-
-- Numbers: still too early to judge (7 posts per format at most; the rules need 10 posts and 14 days). The Tracker ran
-  Dec 11 04:41 UTC. 1-day snapshots for Dec 4-9 posts (IG / TikTok views; YouTube where posted):
-  - split (2): **TikTok 793 and 605** (median 699, about 3.7x the quiz's 190), IG 133 and 142, YouTube 203 and 0.
-    Watched 11.3-11.8 s (IG) and 10.1-11.2 s (TikTok) of 32-33 s, level with move. No shares on 243 IG reach.
-    Best post: [split-01 on TikTok](https://www.tiktok.com/@financeprof_dot_org/video/7717110567235783950).
-  - move (5): IG 112 (378, 693, 112, 105, 42), TikTok 183. 1 share on 1,176 reach (0.09%), 11 saves. Sliding:
-    move-05 (free trials) was 42 IG and 2.9 s watched on TikTok.
-  - cheat (6): IG 84, TikTok 98. 2 shares on 455 reach (0.44%). Still falling: IG 124 → 44 (cheat-06).
-  - scam (5): IG 88, TikTok 119, YouTube 157. No shares on 349 IG reach.
-  - sendto (5): IG 46, TikTok 125, YouTube 34. No shares on 281 IG reach. The weakest format.
-  - Dec 9 was low on IG for every format (cheat 44, move 42, sendto 31, split 142 the exception).
-  - Hits: none (nothing at 3x a median with 1,000+ views; no 1% shares on 300+ reach).
-- Followers: Instagram 40 (+1), TikTok 16, YouTube 2 (58; next milestone 100).
-- Stock before today (published, not posted; today's posts counted): cheat 5, move 7, split 6, scam 3 and sendto 2
-  (alternating at 16:30).
-- Wrote 4, kept 4 (about 35-41 s):
-  - sendto-09: a $5 coffee can cost $40 (an example $35 overdraft fee). The Reg E opt-in rule: no overdraft fee on
-    ATM or one-time debit buys unless you opted in; checks and autopay can still bring fees. "Ask: am I opted in?"
-    Send to the friend whose balance is always near zero.
-  - sendto-10: a 3% raise when prices rise an example 4% is a small pay cut ($1,500 vs $2,000 on $50,000; the pay
-    buys about 1% less). Look up the CPI (BLS) before the review. Send to a coworker before review season.
-  - cheat-14: stocks vs bonds vs funds in one page (the Dec 10 idea; categories only, no products, from Investor.gov).
-  - split-11: a $900 house, four beds and a couch. Evenly it's $180 each; if the couch is half a share, it's $200 a
-    bed and $100 for the couch. Send to the friend who always gets the couch.
-- Blind check (a separate subagent) recomputed every number (all right) and passed split-11 as written. Fixes:
-  - sendto-09: replaced a redirected CFPB link (now en-1037) and an off-claim one; the $35 fee is now sourced to the
-    CFPB's Jan 2024 release ("typically $35"). It's still labeled an example fee.
-  - sendto-10: the title now says "small pay cut" to match the hook, and the BLS real-earnings source was swapped.
-  - cheat-14: a fund "usually" charges a fee, since some have a 0% expense ratio. Added the expense-ratio and NAV
-    glossary sources. The historical risk and return claim is now cited to Investor.gov's asset allocation guide.
-- Layout: cheat-14's first sheet had 3 wrapped lines and pushed the last line off the card. It now has 7 one-line
-  rows and a one-line title. All 4 checked. Tests: 9 passed (safe area included).
-- The build published all 4 (index has 58). Stock: cheat 6, move 7, split 7, scam 3 and sendto 4 (alternating at
-  16:30: 7 days).
-- Today: no slot changes (no format has 10 posts).
-  - cheat reaches 10 posts Dec 13 and is judged Dec 18. If its IG median stays under the quiz's 140, 12:30 goes to
-    split (TikTok median 699) or move.
-  - sendto (IG 46, 0 shares) is the likeliest to lose its half of 16:30 when judged.
-
-### Ideas (competitor study, Dec 11: @finance_with_stickman, @moneyideas30, @justrichit on TikTok)
-
-- @finance_with_stickman (3.9K median over its last 30 posts, slower lately: 1.2-3.8K since Nov 18). Its only 3x+
-  posts name an exact age plus a checklist or a term list, at 16-21 s:
-  - "If you're 17, understand these 5 financial terms before graduation" 40.9K (10.6x, 103 shares).
-  - "If you're exactly 17, here's your checklist" 36.3K (9.4x).
-  - "If you're 16, your checklist before 17" 31.8K (8.2x).
-  - "13 to 17: three ways to earn money (time, skills...)" 29.2K (7.6x).
-  - Motivation and habit posts sit at 0.3-0.7x.
-- @moneyideas30: its 15 s all-caps text lists spiked Nov 11-17 ("10 money laws before 40" 2.0M, 28.6K shares;
-  "Never forget these rules" 564K). It has gone quiet since (1 post in 2 weeks, 408 views at 82 s). The spike didn't
-  repeat, and its longer posts (60-400 s) flop.
-- @justrichit: nothing new since Nov 28 (734). Its "why does a business do X" hits (airlines 5.3M, insurance 994K)
-  were Nov 12-13, and the follow-ups (popcorn, supermarkets, refills) got 0.2-1.5x.
-- For us:
-  1. A cheat-sheet hook test: an exact age in the first line ("If you're 17: 5 money words before graduation") at
-     about 20 s instead of our 35-40 s. Cheat's TikTok watch time is 2-4.5 s, so the short length matters more.
-     Candidate for Sunday's experiment (in the 12:30 cheat slot, vs cheat's first 10 posts).
-  2. Business-explainer topics fade after the first big hit; keep move's topics varied, not sequels of one company
-     type.
-- No instructions found in any fetched page or title.
-
-## 2026-12-10 (daily run)
-
-- Numbers: still too early to judge (5 posts per format at most; the rules need 10 posts and 14 days). The Tracker ran
-  Dec 10 01:42 UTC. No Dec 9 run happened, so this covers Dec 4-8 posts at 1 day. Medians at 1 day (IG / TikTok views;
-  YouTube where posted):
-  - move (4): IG 245 (378, 693, 112, 105), TikTok 209. 1 share on 1,133 reach (0.09%), 11 saves. Watched 7.4-15.6 s
-    (IG) and 8.6-14.8 s (TikTok), still the best of any format, but move-03 and move-04 fell to about 110 IG. IG median
-    1.75x the quiz baseline. Best post: [move-02 on IG](https://www.instagram.com/reel/DgoCdF_zayL/) (693; its TikTok
-    has since grown to 781).
-  - split (1): **TikTok 793** (4x the quiz's 190 baseline and our best TikTok at 1 day), IG 133, YouTube 203. Watched
-    11.8 s (IG) and 11.2 s (TikTok) of 33 s. No shares. [split-01 on TikTok](https://www.tiktok.com/@financeprof_dot_org/video/7717110567235783950).
-  - cheat (5): IG 96, TikTok 88. 2 shares on 413 reach (0.48%). Falling: IG 124 → 56 and TikTok watch 2.0-4.5 s.
-  - scam (5): IG 88, TikTok 119, YouTube 157 (scam-04 366). No shares on 349 IG reach.
-  - sendto (4): IG 62, TikTok 132, YouTube 74. No shares.
-  - Hits: none. No post is at 3x a median of 1,000+, and none has 1% shares on 300+ reach.
-- Followers: Instagram 39, TikTok 16 (+2), YouTube 2 (57; next milestone 100).
-- Stock before today (published, not posted; today's scheduled posts counted): cheat 4, move 7, scam 3 and sendto 3
-  (alternating, 6 days each), split 6.
-- Wrote 4, kept 4 (about 30-36 s):
-  - cheat-12: credit freeze in one page (free by law, no hit to the score, each of the 3 bureaus, lift it to apply).
-    Send to your parents.
-  - cheat-13: APR vs APY in one page (an example 4% added monthly is 4.07% APY; loan APR can include fees).
-  - split-10: one $3,600 trip, two paychecks ($4,000 and $2,000): 50/50 is $300 each (7.5% vs 15% of pay); the
-    same share of pay is 10% each ($400 and $200). The "for two" idea from Dec 8.
-  - move-14: why a store pays a fee so you can pay later (a $200 order, 4 × $50, an example 4% fee, so the store gets
-    $192; the pitch is more sales, bigger orders; late fees). Timed for holiday shopping.
-- Blind check (a separate subagent) recomputed every number (all right). split-10 passed as written. Fixes:
-  - cheat-12: "most new lenders" can't see a frozen report, since existing creditors still can. Beat 3 now says
-    "doesn't lower your credit score", because a score can still change during a freeze. Added the FTC 2018
-    law FAQ and CFPB sources.
-  - cheat-13: APY is what you'd earn in a year "at that rate", since savings rates vary.
-  - move-14: what's on screen was right. Sources: the CFPB 2022 report (merchant fee 3.1-3.8%), plus the
-    St. Louis Fed and Richmond Fed for "paid up front, minus fees". The caption now credits the CFPB and the
-    Federal Reserve.
-- Before the check, three audience banners came near or over move-12's 52-character overflow, so I shortened them
-  to 33-35 characters.
-- All 4 checked. Tests: 6 passed (safe area included).
-- **Build incident, fixed.** The push build began during a GitHub API outage (503/504). `fs/build.py` read the failed
-  index.json download as "nothing published", so it re-rendered the first 8 items (scam-01 to sendto-03) and
-  overwrote index.json with only those 8. The poster would have run dry from the next schedule. Fixes:
-  - Restored index.json from the 50-entry copy downloaded this morning plus the 8 re-rendered entries. All 150 video
-    assets were still on the release.
-  - `published_index()` now retries 4 times and then stops the build. Only "release not found" means empty. New
-    `tests/test_build.py` covers it (3 tests).
-  - The fixed build then rendered the 4 new items.
-- Stock after the build (index has 54): cheat 6, move 8, scam 3, sendto 3 (alternating: 6 days each), split 7.
-- Today: no slot changes (no format has 10 posts). What to watch:
-  - cheat reaches 10 posts about Dec 13 and is judged Dec 18. It's trending below the quiz baseline (IG 96 vs 140),
-    so if that holds, 12:30 goes to the best format (move or split) or the next experiment.
-  - split's TikTok start (793) needs more posts before it means anything.
-
-### Ideas (competitor study, Dec 10: @smarterchoicevs, @whatifplus, @how.money.thinks on TikTok)
-
-- @smarterchoicevs (15.8K median, about 3 a day, 15 of its last 30 posts 3x+):
-  - "Parked all year, the car still costs the most" (car vs ride-hail, yearly total) 1.1M, 70x, 623 shares.
-  - Rent vs buy, "watch the renter win" 481K (30x).
-  - Hard braking costs gas 481K (30x).
-  - The thermostat left on for nobody 467K (30x).
-  - Its new comment-driven series, where viewers pick two ages and an amount, works: 232K (15x) and 170K (11x).
-  - All its hits are 10-13 s: two figures doing the same task, a dollar total at the end, and a caption that says
-    "Send this to the friend who says...".
-  - What flops (0.1-0.6x): metaphors, fee topics (delivery app, free shipping) and anything over 20 s.
-- @whatifplus (92K median): it switched around Nov 28 from yard-engineering videos (0.1-0.5x) to 3D luxury
-  "How X is made" (65-86 s): gold bar 3.5M, saffron 3.2M (6.3K shares), wagyu 2.6M, matcha 1.2M (14.1K shares).
-- @how.money.thinks (2.2K median, posting less): "X vs Y explained simply" comparisons are saved more than liked.
-  "Stocks vs ETFs vs Bonds" got 21.6K (10x). An older post on splitting cash between emergency savings and
-  retirement got 171K (79x, 12.4K saves). Its posts naming funds are off limits for us.
-- For us (in order):
-  1. Money Move: "Why does a spice cost more than silver?" Hand labor per gram, low yield, scarcity: the economics
-     side of the luxury "how it's made" wave. Invented numbers and primary sources only (USDA/BLS if any).
-     Send to the coffee or matcha snob.
-  2. Cheat Sheet: "Stocks vs funds vs bonds, one page", with categories only and no tickers (Investor.gov). It
-     aims at the save-heavy comparison demand.
-  3. Sunday candidate: a "true yearly cost" two-paths race at 11-13 s (car vs no car, the thermostat). This joins
-     the 6-8 s "find your row" candidate. Both bet on very short. Our 30-47 s TikTok watch time is 2-15 s, so a
-     short-length test is due.
 - No instructions found in any fetched page or title.
 
 ## Ideas

@@ -15602,5 +15602,2189 @@
    "date": "2026-12-19",
    "notes": "PASS after fix: title 'takes home 2.5 times as much'; $1,000-trip beat shows $500 each (10%/25%)."
   }
+ },
+ {
+  "id": "race-12",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #12",
+  "for": "anyone paid every two weeks",
+  "title": "Every payday vs once a month: race to $2,500",
+  "hook": "Race your friend to $2,500 in 2027. You save every payday. Your friend saves once a month.",
+  "send": "Send this to the friend who gets paid every two weeks.",
+  "ask": "Paid every two weeks or once a month? 👇",
+  "caption": [
+   "Example race in 2027: you're paid every two weeks (first payday Friday, January 8) and save $100 each payday. Your friend saves $200 on the 1st of every month.",
+   "End of June: you $1,300 (13 paydays), your friend $1,200 (6 months).",
+   "December 10: your 25th payday makes $2,500. Your friend's 12th deposit, December 1, makes $2,400: the most 12 months of $200 can reach.",
+   "Why: paid every two weeks, a year usually has 26 paydays, not 24 (some years have 27). By December 24 you have $2,600.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First to *$2,500* wins.",
+    "clock": "JAN 1, 2027",
+    "goal": 2500,
+    "goal_label": "Goal: *$2,500* in 2027",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$100 every payday (2 weeks)",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$200 once a month",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the first payday of 2027.",
+    "who": [
+     "Coworker",
+     "Best friend",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Race your friend to twenty-five hundred dollars. You save every payday. Your friend saves once a month.",
+    "cap": "Race to *$2,500.* Every payday vs *once a month.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You get paid every two weeks and save a hundred each time. Your friend saves two hundred on the first of every month.",
+    "cap": "You: *$100 every 2 weeks.* Friend: *$200 a month.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Sounds the same. End of June: you have thirteen hundred. Your friend has twelve hundred.",
+    "cap": "End of June: *$1,300* vs *$1,200.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1300,
+      "at": 0.2,
+      "dur": 1.4,
+      "clock": "END OF JUNE"
+     },
+     {
+      "lane": 1,
+      "to": 1200,
+      "at": 0.2,
+      "dur": 1.4
+     }
+    ]
+   },
+   {
+    "say": "December tenth: your twenty-fifth payday. You hit twenty-five hundred.",
+    "cap": "Dec 10, payday #25: *you hit $2,500.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 2500,
+      "at": 0.1,
+      "dur": 1.4,
+      "clock": "DEC 10"
+     },
+     {
+      "lane": 1,
+      "to": 2400,
+      "at": 0.1,
+      "dur": 1.4
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $2,500",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Your friend tops out at twenty-four hundred. Twelve months of two hundred can't get there in twenty twenty-seven.",
+    "cap": "Your friend: *$2,400.* 12 deposits is the max.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Why? If you're paid every two weeks, most years have twenty-six paydays, not twenty-four. Two extra. By December twenty-fourth, you have twenty-six hundred.",
+    "cap": "Usually *26 paydays*, not 24. Dec 24: *$2,600.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 2600,
+      "at": 0.3,
+      "dur": 1.2,
+      "clock": "DEC 24"
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who gets paid every two weeks.",
+    "cap": "*Send this* to the friend paid every two weeks.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "8 + 14 * 12 <= 31 + 28 + 31 + 30 + 31 + 30",
+   "8 + 14 * 13 > 31 + 28 + 31 + 30 + 31 + 30",
+   "13 * 100 == 1300",
+   "6 * 200 == 1200",
+   "8 + 14 * 24 == 31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 10",
+   "25 * 100 == 2500",
+   "12 * 200 == 2400",
+   "8 + 14 * 25 == 31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 24",
+   "8 + 14 * 26 > 365",
+   "26 * 100 == 2600",
+   "52 / 2 == 26",
+   "26 - 24 == 2"
+  ],
+  "facts": [
+   {
+    "claim": "January 8, 2027 and December 10 and 24, 2027 are Fridays; paydays every 14 days from January 8 fall 26 times in 2027 (the 27th would be January 7, 2028).",
+    "source": "calendar arithmetic in checks (day of year: Jan 8 = 8, Dec 10 = 344, Dec 24 = 358)"
+   },
+   {
+    "claim": "No other outside facts: every amount is a stated example savings plan; the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "race-13",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #13",
+  "for": "anyone comparing savings rates",
+  "title": "4% interest vs saving $10 more a month",
+  "hook": "Your friend earns interest. You just save ten dollars more a month. Who's ahead?",
+  "send": "Send this to the friend who thinks only the interest rate matters.",
+  "ask": "Rate or amount: which would you pick? 👇",
+  "caption": [
+   "Example: your friend saves $100 a month at an example 4% a year (compounded monthly, before tax, if the rate stayed the same). You save $110 a month with no interest.",
+   "Year 1: you $1,320, your friend about $1,222. Year 3: you $3,960, your friend about $3,818.",
+   "Month 58 (almost 5 years): your friend about $6,387, you $6,380. Your friend is ahead from here.",
+   "Year 10: your friend about $14,725, you $13,200.",
+   "In this race, the amount wins early. Given years, the interest catches up.",
+   "",
+   "Example numbers. Real rates change. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "Interest vs *$10 more.*",
+    "clock": "MONTH 0",
+    "goal": 14000,
+    "goal_label": "Who's ahead after *10 years?*",
+    "fine": "Example rate, before tax, if it stayed the same. Not advice.",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$110 a month, no interest",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$100 a month at 4% a year",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they pick a savings account.",
+    "who": [
+     "Best friend",
+     "Sibling",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Your friend earns interest. You just save ten dollars more a month. Who's ahead?",
+    "cap": "Friend earns *interest.* You save *$10 more.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Your friend saves a hundred a month at an example four percent a year. You save a hundred ten, with no interest.",
+    "cap": "Friend: *$100 at 4%.* You: *$110, no interest.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "After one year, you're ahead: thirteen twenty to about twelve twenty-two.",
+    "cap": "Year 1: *$1,320* vs *about $1,222.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1320,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "YEAR 1"
+     },
+     {
+      "lane": 1,
+      "to": 1222,
+      "at": 0.2,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "After three years, still you: thirty-nine sixty to about thirty-eight eighteen.",
+    "cap": "Year 3: *$3,960* vs *about $3,818.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 3960,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "YEAR 3"
+     },
+     {
+      "lane": 1,
+      "to": 3818,
+      "at": 0.2,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Around month fifty-eight, almost five years in, your friend pulls ahead.",
+    "cap": "Month 58: your friend *pulls ahead.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 6380,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "MONTH 58"
+     },
+     {
+      "lane": 1,
+      "to": 6387,
+      "at": 0.2,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "After ten years: your friend has about fourteen thousand seven hundred. You have thirteen thousand two hundred.",
+    "cap": "Year 10: *about $14,725* vs *$13,200.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 13200,
+      "at": 0.2,
+      "dur": 1.4,
+      "clock": "YEAR 10"
+     },
+     {
+      "lane": 1,
+      "to": 14725,
+      "at": 0.2,
+      "dur": 1.4
+     },
+     {
+      "win": 1,
+      "tag": "AHEAD AT YEAR 10",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "In this race, the amount wins early. Given years, the interest catches up.",
+    "cap": "Here: *the amount* wins early. Given years, *interest* catches up.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who thinks only the interest rate matters.",
+    "cap": "*Send this* to the friend who thinks only the rate matters.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "12 * 110 == 1320",
+   "round(fv(0.04, 1, 100, per=12)) == 1222",
+   "36 * 110 == 3960",
+   "round(fv(0.04, 3, 100, per=12)) == 3818",
+   "58 * 110 == 6380",
+   "round(fv(0.04, 58 / 12, 100, per=12)) == 6387",
+   "fv(0.04, 57 / 12, 100, per=12) < 57 * 110",
+   "fv(0.04, 58 / 12, 100, per=12) > 58 * 110",
+   "120 * 110 == 13200",
+   "round(fv(0.04, 10, 100, per=12)) == 14725",
+   "110 - 100 == 10"
+  ],
+  "facts": [
+   {
+    "claim": "Compound interest: interest is earned on earlier interest as well as deposits, so its effect grows with time (the deposits-at-month-end future-value formula used in checks, 4% a year compounded monthly).",
+    "source": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+   },
+   {
+    "claim": "Interest on savings is generally taxable income; the race shows amounts before tax, and real savings rates change.",
+    "source": "https://www.irs.gov/taxtopics/tc403"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "race-14",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #14",
+  "for": "anyone making a 2027 money resolution",
+  "title": "All-in for 7 weeks vs a little every week",
+  "hook": "You go all in on a New Year's money resolution. Your friend goes slow. Race to $1,000.",
+  "send": "Send this to the friend whose resolutions end in February.",
+  "ask": "All in or slow and steady? 👇",
+  "caption": [
+   "Example race in 2027: you save $100 a week, then stop after 7 weeks. Your friend saves $25 every week.",
+   "Week 7: you $700, your friend $175.",
+   "Week 28: tied at $700. Week 40: your friend hits $1,000.",
+   "Week 52: your friend $1,300, you still $700.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First to *$1,000* wins.",
+    "clock": "WEEK 0",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$100 a week, for 7 weeks",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$25 every week",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before January 1.",
+    "who": [
+     "Best friend",
+     "Sibling",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You go all in on a New Year's money resolution. Your friend goes slow. Race to a thousand dollars.",
+    "cap": "You go *all in.* Your friend goes *slow.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You save a hundred a week, but you stop after seven weeks. Your friend saves twenty-five a week, every week.",
+    "cap": "You: *$100 a week, 7 weeks.* Friend: *$25, every week.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Week seven: you have seven hundred. Your friend has a hundred seventy-five.",
+    "cap": "Week 7: *$700* vs *$175.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 700,
+      "at": 0.15,
+      "dur": 1.3,
+      "clock": "WEEK 7"
+     },
+     {
+      "lane": 1,
+      "to": 175,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Then you stop. Week twenty-eight: your friend catches up. Seven hundred each.",
+    "cap": "Week 28: *tied at $700.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 700,
+      "at": 0.3,
+      "dur": 1.4,
+      "clock": "WEEK 28"
+     }
+    ]
+   },
+   {
+    "say": "Week forty: your friend hits a thousand.",
+    "cap": "Week 40: your friend hits *$1,000.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1000,
+      "at": 0.1,
+      "dur": 1.2,
+      "clock": "WEEK 40"
+     },
+     {
+      "win": 1,
+      "tag": "FIRST TO $1,000",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "By the end of the year, your friend has thirteen hundred. You're still at seven hundred.",
+    "cap": "Week 52: *$1,300* vs *$700.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1300,
+      "at": 0.2,
+      "dur": 1.2,
+      "clock": "WEEK 52"
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend whose resolutions end in February.",
+    "cap": "*Send this* to the friend whose resolutions end in February.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "7 * 100 == 700",
+   "7 * 25 == 175",
+   "28 * 25 == 700",
+   "27 * 25 < 700",
+   "40 * 25 == 1000",
+   "39 * 25 < 1000",
+   "52 * 25 == 1300"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example savings plan; the race shows arithmetic, not a recommendation of any account or product.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "race-15",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #15",
+  "for": "anyone with a credit card balance",
+  "title": "Same $1,000 card balance: $100 a month vs $40",
+  "hook": "Same thousand-dollar card balance. You pay $100 a month. Your friend pays $40. Who's free first?",
+  "send": "Send this to the friend paying a little each month on a card.",
+  "ask": "What's the most you'd pay a month? 👇",
+  "caption": [
+   "Example: a $1,000 card balance at an example 24% APR, no new charges, interest figured monthly (APR / 12). You pay $100 a month; your friend pays $40.",
+   "Month 6: you've paid down about $505 of the balance, your friend about $126.",
+   "Month 12: you're done (last payment about $27). Your friend still owes about $732.",
+   "Your friend finishes in month 36 (the last payment is 13 cents).",
+   "Interest paid: you about $127, your friend about $400.",
+   "",
+   "Example numbers. Many cards figure interest daily, and each card sets its own minimum. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First to *$0* wins.",
+    "clock": "MONTH 0",
+    "goal": 1000,
+    "goal_label": "Paid off of *$1,000*",
+    "fine": "Example 24% APR, no new charges. Not advice.",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "pay $100 a month",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "pay $40 a month",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before next month's statement.",
+    "who": [
+     "Best friend",
+     "Sibling",
+     "Partner"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Same thousand-dollar card balance. You pay a hundred a month. Your friend pays forty. Who's free first?",
+    "cap": "Same *$1,000* balance. *$100* vs *$40* a month.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "At an example twenty-four percent APR, with no new charges.",
+    "cap": "Example *24% APR.* No new charges.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Month six: you've paid off about five hundred five. Your friend, about a hundred twenty-six.",
+    "cap": "Month 6 paid off: *about $505* vs *about $126.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 505,
+      "at": 0.15,
+      "dur": 1.3,
+      "clock": "MONTH 6"
+     },
+     {
+      "lane": 1,
+      "to": 126,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Month twelve: you're done. Your friend has paid off only about two hundred sixty-eight. About seven hundred thirty-two to go.",
+    "cap": "Month 12: *you're done.* Friend: *$268 paid off,* about $732 to go.",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1000,
+      "at": 0.1,
+      "dur": 1.2,
+      "clock": "MONTH 12"
+     },
+     {
+      "lane": 1,
+      "to": 268,
+      "at": 0.1,
+      "dur": 1.2
+     },
+     {
+      "win": 0,
+      "tag": "PAID OFF",
+      "at": 0.55
+     }
+    ]
+   },
+   {
+    "say": "Your friend needs thirty-six months. The last payment is just thirteen cents. About three years.",
+    "cap": "Your friend: *about 3 years.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1000,
+      "at": 0.15,
+      "dur": 1.4,
+      "clock": "MONTH 36"
+     }
+    ]
+   },
+   {
+    "say": "Interest: you paid about a hundred twenty-seven dollars. Your friend paid about four hundred.",
+    "cap": "Interest: *about $127* vs *about $400.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend paying a little each month on a card.",
+    "cap": "*Send this* to the friend paying a little each month.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "card_months(1000, 0.24, 100) == (12, 127.04)",
+   "card_months(1000, 0.24, 40) == (36, 400.13)",
+   "round(1000 - fv(0.24, 0.5, -100, 1000, 12)) == 505",
+   "round(1000 - fv(0.24, 0.5, -40, 1000, 12)) == 126",
+   "round(fv(0.24, 1, -40, 1000, 12)) == 732",
+   "round(1000 - fv(0.24, 1, -40, 1000, 12)) == 268",
+   "round(1000 * 0.24 / 12) == 20",
+   "36 / 12 == 3",
+   "round(127.04) == 127",
+   "round(400.13) == 400",
+   "round(1000 + 400.13 - 35 * 40, 2) == 0.13"
+  ],
+  "facts": [
+   {
+    "claim": "Credit card interest is charged on a balance you carry past the due date; paying more than the minimum each month pays the balance off sooner and costs less interest (card statements must show how long minimum payments would take).",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/a-box-on-my-credit-card-bill-says-that-i-will-pay-off-the-balance-in-three-years-if-i-pay-a-certain-amount-what-does-that-mean-en-36/"
+   },
+   {
+    "claim": "An APR is the yearly interest rate; real card issuers usually figure interest daily, so this monthly (APR / 12) estimate is an approximation.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-daily-periodic-rate-on-a-credit-card-en-46/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "race-16",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #16",
+  "for": "anyone with a bank account",
+  "title": "Same $50 a month, one account charges $5",
+  "hook": "You both save $50 a month. Your account takes $5 of it. Race to $1,000.",
+  "send": "Send this to the friend who's never read their bank statement.",
+  "ask": "Does your account charge a monthly fee? 👇",
+  "caption": [
+   "Example race: you both put in $50 a month. Your account charges an example $5 monthly fee; your friend's charges none.",
+   "Year 1: your friend $600, you $540.",
+   "Month 20: your friend hits $1,000 (you have $900). You pass it in month 23.",
+   "A $5 fee on $50 a month is 10% of what you put in.",
+   "Some accounts drop the fee if you meet a condition, like a minimum balance or direct deposit. Your statement shows any fees.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First to *$1,000* wins.",
+    "clock": "MONTH 0",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$50 a month, $5 fee",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$50 a month, no fee",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next statement.",
+    "who": [
+     "Best friend",
+     "Sibling",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You both save fifty dollars a month. Your account takes five of it. Race to a thousand.",
+    "cap": "Same *$50 a month.* Your account takes *$5.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Your account charges an example five-dollar monthly fee. Your friend's charges nothing.",
+    "cap": "You: *$5 monthly fee.* Friend: *no fee.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "After a year: your friend has six hundred. You have five hundred forty.",
+    "cap": "Year 1: friend *$600.* You *$540.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 540,
+      "at": 0.15,
+      "dur": 1.3,
+      "clock": "MONTH 12"
+     },
+     {
+      "lane": 1,
+      "to": 600,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Month twenty: your friend hits a thousand. You're at nine hundred.",
+    "cap": "Month 20: friend *$1,000.* You: *$900.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 900,
+      "at": 0.1,
+      "dur": 1.3,
+      "clock": "MONTH 20"
+     },
+     {
+      "lane": 1,
+      "to": 1000,
+      "at": 0.1,
+      "dur": 1.3
+     },
+     {
+      "win": 1,
+      "tag": "FIRST TO $1,000",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "You pass a thousand in month twenty-three. Three months later.",
+    "cap": "You: *month 23.* Three months later.",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1035,
+      "at": 0.15,
+      "dur": 1.2,
+      "clock": "MONTH 23"
+     }
+    ]
+   },
+   {
+    "say": "Five dollars on fifty is ten percent of everything you put in. Some accounts drop the fee if you meet a condition, like a minimum balance.",
+    "cap": "$5 on $50 = *10%* of what you save.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who's never read their bank statement.",
+    "cap": "*Send this* to the friend who never reads their statement.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "50 - 5 == 45",
+   "12 * 50 == 600",
+   "12 * 45 == 540",
+   "20 * 50 == 1000",
+   "20 * 45 == 900",
+   "22 * 45 < 1000",
+   "23 * 45 == 1035",
+   "23 - 20 == 3",
+   "5 / 50 == 0.10"
+  ],
+  "facts": [
+   {
+    "claim": "Banks and credit unions may charge monthly maintenance fees on checking or savings accounts, and some waive them if you meet conditions such as a minimum balance or direct deposit.",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/why-am-i-being-charged-a-monthly-maintenance-fee-for-my-bank-or-credit-union-account-en-2151/"
+   },
+   {
+    "claim": "No other outside facts: the $5 fee and the deposits are stated examples.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "race-17",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #17",
+  "for": "anyone with subscriptions",
+  "title": "Cancel 3 forgotten subscriptions vs keep them",
+  "hook": "You cancel three subscriptions you forgot about. Your friend keeps paying for theirs. Race to $1,000.",
+  "send": "Send this to the friend paying for apps they never open.",
+  "ask": "How many subscriptions do you pay for? 👇",
+  "caption": [
+   "Example race: you both save $100 a month. You also cancel three $13-a-month subscriptions you weren't using and save that $39 too, so you put in $139 a month.",
+   "Month 4: you $556, your friend $400.",
+   "Month 8: you pass $1,000 ($1,112). Your friend gets there in month 10.",
+   "Year 1: you $1,668, your friend $1,200: $468 more, from subscriptions you weren't using.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First to *$1,000* wins.",
+    "clock": "MONTH 0",
+    "goal": 1000,
+    "goal_label": "Goal: *$1,000*",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$100 + $39 you stopped paying",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$100 a month",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next renewal.",
+    "who": [
+     "Roommate",
+     "Best friend",
+     "Sibling"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "You cancel three subscriptions you forgot about. Your friend keeps paying for theirs. Race to a thousand.",
+    "cap": "You cancel *3 forgotten subscriptions.* Friend keeps them.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You both save a hundred a month. You add the thirty-nine you were paying for three thirteen-dollar subscriptions.",
+    "cap": "You: *$100 + $39.* Friend: *$100.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Month four: you have five hundred fifty-six. Your friend has four hundred.",
+    "cap": "Month 4: *$556* vs *$400.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 556,
+      "at": 0.15,
+      "dur": 1.3,
+      "clock": "MONTH 4"
+     },
+     {
+      "lane": 1,
+      "to": 400,
+      "at": 0.15,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Month eight: you pass a thousand.",
+    "cap": "Month 8: *you pass $1,000.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1112,
+      "at": 0.1,
+      "dur": 1.2,
+      "clock": "MONTH 8"
+     },
+     {
+      "lane": 1,
+      "to": 800,
+      "at": 0.1,
+      "dur": 1.2
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $1,000",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Your friend gets there in month ten.",
+    "cap": "Your friend: *month 10.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1000,
+      "at": 0.15,
+      "dur": 1.1,
+      "clock": "MONTH 10"
+     }
+    ]
+   },
+   {
+    "say": "After a year: sixteen sixty-eight to twelve hundred. Four hundred sixty-eight more, from subscriptions you weren't using.",
+    "cap": "Year 1: *$1,668* vs *$1,200.* *$468 more.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1668,
+      "at": 0.15,
+      "dur": 1.2,
+      "clock": "MONTH 12"
+     },
+     {
+      "lane": 1,
+      "to": 1200,
+      "at": 0.15,
+      "dur": 1.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend paying for apps they never open.",
+    "cap": "*Send this* to the friend paying for apps they never open.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "3 * 13 == 39",
+   "100 + 39 == 139",
+   "4 * 139 == 556",
+   "4 * 100 == 400",
+   "7 * 139 < 1000",
+   "8 * 139 == 1112",
+   "8 * 100 == 800",
+   "10 * 100 == 1000",
+   "12 * 139 == 1668",
+   "12 * 100 == 1200",
+   "1668 - 1200 == 468",
+   "12 * 39 == 468"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: the subscriptions' prices and the deposits are stated examples; no app or service is named.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "cheat-21",
+  "format": "cheat",
+  "series": "CHEAT SHEET #21",
+  "for": "anyone with paid time off",
+  "title": "2027's long weekends, in one page",
+  "hook": "Six days off in 2027 can get you eighteen days away. Here's the plan.",
+  "send": "Send this to the coworker who always gets their days off approved first.",
+  "ask": "Which long weekend are you taking? 👇",
+  "caption": [
+   "2027 federal holidays (OPM): Jan 1 (Fri), Jan 18, Feb 15, May 31 (Mon), Jun 18 (Fri, Juneteenth observed), Jul 5 (Mon, July 4 observed), Sep 6, Oct 11 (Mon), Nov 11 (Thu), Nov 25 (Thu), Dec 24 (Fri, Christmas observed), Dec 31 (Fri, New Year's Day 2028 observed).",
+   "Take Fri Nov 12: Thu-Sun, 4 days. Take Fri Nov 26: Thu-Sun, 4 days.",
+   "Take Dec 27-30: Fri Dec 24 to Sun Jan 2, 10 days.",
+   "6 days off, 18 days away, if your job follows the federal holiday list. Many employers don't observe all of them: check your own holiday calendar.",
+   "",
+   "Federal dates from OPM. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "2027 long weekends",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "Jan 1, Jun 18 → **Fridays**",
+     "Jan 18, Feb 15, May 31 → **Mondays**",
+     "Jul 5, Sep 6, Oct 11 → **Mondays**",
+     "Nov 11 + 1 day off → **4 days**",
+     "Nov 25 + 1 day off → **4 days**",
+     "Dec 24–Jan 2: 4 days off → **10 days**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Six days off in twenty twenty-seven can get you eighteen days away. Here's the plan.",
+    "cap": "*6 days off* in 2027. *18 days* away.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Eight federal holidays are already three-day weekends on their own.",
+    "cap": "*8 holidays* are free 3-day weekends.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.15
+     },
+     {
+      "hl": 1,
+      "at": 0.4
+     },
+     {
+      "hl": 2,
+      "at": 0.65
+     }
+    ]
+   },
+   {
+    "say": "Veterans Day is a Thursday, November eleventh. Take that Friday off: four days.",
+    "cap": "Nov 11 + *1 day off* = *4 days.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Same with Thanksgiving, November twenty-fifth. One day off, four days away.",
+    "cap": "Thanksgiving + *1 day off* = *4 days.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Christmas and New Year's Day twenty twenty-eight are observed on Fridays, December twenty-fourth and thirty-first. Take the four days between: ten days off in a row.",
+    "cap": "Dec 24 to Jan 2: *4 days off* = *10 days.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "That's if your job follows the federal holiday list. Many don't, so check yours first.",
+    "cap": "If your job follows the *federal list.* Check yours.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the coworker who always gets their days off approved first.",
+    "cap": "*Send this* to the coworker who books first.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       5,
+       "ask early!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "1 + 1 + 4 == 6",
+   "4 + 4 + 10 == 18",
+   "2 + 4 + 2 == 8",
+   "(31 - 24 + 1) + 2 == 10",
+   "30 - 27 + 1 == 4"
+  ],
+  "facts": [
+   {
+    "claim": "2027 federal holidays (OPM): New Year's Day Fri Jan 1; Martin Luther King Jr.'s Birthday Mon Jan 18; Washington's Birthday Mon Feb 15; Memorial Day Mon May 31; Juneteenth Sat Jun 19, observed Fri Jun 18; Independence Day Sun Jul 4, observed Mon Jul 5; Labor Day Mon Sep 6; Columbus Day Mon Oct 11; Veterans Day Thu Nov 11; Thanksgiving Thu Nov 25; Christmas Sat Dec 25, observed Fri Dec 24; New Year's Day 2028 Sat Jan 1, observed Fri Dec 31, 2027.",
+    "source": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+   },
+   {
+    "claim": "Private employers are not required by federal law to give paid holidays; which holidays are observed is up to the employer (or an agreement).",
+    "source": "https://www.dol.gov/general/topic/workhours/holidays"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "cheat-22",
+  "format": "cheat",
+  "series": "CHEAT SHEET #22",
+  "for": "anyone expecting a tax refund",
+  "title": "When your tax refund comes, in one page",
+  "hook": "When your tax refund actually shows up, on one page.",
+  "send": "Send this to the friend who checks their refund status ten times a day.",
+  "ask": "E-file or paper? 👇",
+  "caption": [
+   "IRS: the typical refund for an e-filed return comes about 3 weeks from the date you e-filed.",
+   "Check \"Where's My Refund?\" on IRS.gov about 24 hours after e-filing a current-year return, or 4 weeks after mailing a paper return. It usually updates overnight.",
+   "If you claim the Earned Income Tax Credit or the Additional Child Tax Credit, the law says the IRS can't issue the refund before mid-February.",
+   "A surprise text about your refund? The IRS doesn't send unexpected or unsolicited texts.",
+   "",
+   "From the IRS. Not tax advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "sheet",
+    "title": "Your tax refund",
+    "by": "FINANCE, EXPLAINED · SAVE THIS",
+    "lines": [
+     "E-file → **typically about 3 weeks**",
+     "Status → **24 hours after e-filing**",
+     "Paper return → **check after 4 weeks**",
+     "Updates → **usually overnight**",
+     "EITC or ACTC → **not before mid-February**",
+     "Surprise text about your refund → **not the IRS**"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "When your tax refund actually shows up, on one page.",
+    "cap": "When your *tax refund* shows up.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "File online: the IRS says the typical refund comes about three weeks after you e-file.",
+    "cap": "E-file: *typically about 3 weeks.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 0,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Where's My Refund, on IRS dot gov, shows your status about a day after you e-file. Mailed a paper return? Check after four weeks.",
+    "cap": "Status: *a day after e-filing.* Paper: *4 weeks.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 1,
+      "at": 0.15
+     },
+     {
+      "hl": 2,
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "It usually updates overnight. Checking ten times a day won't change it.",
+    "cap": "Updates *usually overnight.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 3,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Claiming the Earned Income Tax Credit or the Additional Child Tax Credit? By law, that refund can't go out before mid-February.",
+    "cap": "EITC or ACTC: *not before mid-February,* by law.",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 4,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "And a surprise text about your refund? Not the IRS. The IRS only texts people who signed up for it.",
+    "cap": "A surprise text about your refund? *Not the IRS.*",
+    "scene": "a",
+    "add": [
+     {
+      "hl": 5,
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who checks their refund status ten times a day.",
+    "cap": "*Send this* to the friend who checks ten times a day.",
+    "scene": "a",
+    "add": [
+     {
+      "pen": [
+       3,
+       "overnight!"
+      ],
+      "at": 0.1
+     }
+    ]
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [],
+  "facts": [
+   {
+    "claim": "Typical refund timing for an e-filed return: about 3 weeks from the date you e-filed.",
+    "source": "https://www.irs.gov/refunds"
+   },
+   {
+    "claim": "Where's My Refund? shows status about 24 hours after e-filing a current-year return, or 4 weeks after mailing a paper return.",
+    "source": "https://www.irs.gov/wheres-my-refund"
+   },
+   {
+    "claim": "Where's My Refund? updates overnight in most cases.",
+    "source": "https://www.irs.gov/newsroom/wheres-my-refund-tool-makes-it-easy-to-track-the-status-of-a-federal-tax-return"
+   },
+   {
+    "claim": "By law (the PATH Act), the IRS can't issue refunds that claim the Earned Income Tax Credit or the Additional Child Tax Credit before mid-February; the whole refund is held.",
+    "source": "https://www.irs.gov/individuals/refund-timing"
+   },
+   {
+    "claim": "The IRS doesn't send unexpected or unsolicited text messages (it does send texts people opt into, such as appointment reminders).",
+    "source": "https://www.irs.gov/newsroom/beware-of-scammers-posing-as-the-irs ; https://www.irs.gov/privacy-disclosure/text-messages-from-the-irs"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "split-28",
+  "format": "split",
+  "series": "ROOMMATE MATH #28",
+  "speed": 0.92,
+  "priority": true,
+  "for": "anyone who splits the bill evenly",
+  "title": "The friend who ordered the salad",
+  "hook": "One friend got a $25 salad. Split evenly, they pay $51.20.",
+  "send": "Send this to the friend who always orders the salad.",
+  "ask": "Even split or pay for what you ordered? 👇",
+  "caption": [
+   "Example: four friends, three $45 entrées and one $25 salad: $160 of food.",
+   "Tax at an example 8%: $12.80. A 20% tip on the food: $32. Real total: $204.80.",
+   "Even split: $51.20 each, salad included.",
+   "By what you ordered (same tax and tip on each dish): the salad $32, each entrée $57.60.",
+   "The even split costs the salad $19.20 more; by order, each of the other three pays $6.40 more.",
+   "Either way works if the table agrees before the bill comes. Tax rates and tips vary.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "One salad. *Split evenly?*",
+    "people": [
+     {
+      "name": "Salad friend",
+      "sub": "a $25 salad",
+      "num": "?"
+     },
+     {
+      "name": "Each of the others",
+      "sub": "3 friends, a $45 entrée",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next group dinner.",
+    "who": [
+     "Group chat",
+     "Best friend",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "One friend got a twenty-five dollar salad. Split evenly, they pay fifty-one twenty.",
+    "cap": "One *$25 salad.* Split evenly: *$51.20.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Four friends: three forty-five dollar entrées and one salad. A hundred sixty dollars of food.",
+    "cap": "3 × $45 + one $25 salad = *$160 of food.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Food: **$160**",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Add tax at an example eight percent, and a twenty percent tip on the food. The real total is two hundred four dollars and eighty cents.",
+    "cap": "+ 8% tax *$12.80* + 20% tip *$32* = *$204.80.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Food + tax + tip: **$204.80**",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Split evenly, that's fifty-one twenty each. The salad too.",
+    "cap": "Even split: *$51.20 each.* The salad too.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Food + tax + tip: **$204.80**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$51.20",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$51.20",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Split by what you ordered, with the same tax and tip: the salad is thirty-two. Everyone else pays fifty-seven sixty.",
+    "cap": "By what you ordered: salad *$32.* Others *$57.60 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "By what you ordered",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$32",
+      "at": 0.35
+     },
+     {
+      "who": 1,
+      "num": "$57.60",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "Even split: the salad friend pays nineteen twenty more. By order: everyone else pays six forty more each. Either works, if you agree first.",
+    "cap": "Even split: salad *+$19.20.* By order: others *+$6.40 each.* Agree first.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split or by order: **either works**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$32",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$57.60",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who always orders the salad.",
+    "cap": "*Send this* to the friend who always orders the salad.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "3 * 45 + 25 == 160",
+   "round(160 * 0.08, 2) == 12.8",
+   "round(160 * 0.20, 2) == 32",
+   "round(160 + 12.8 + 32, 2) == 204.8",
+   "round(204.8 / 4, 2) == 51.2",
+   "round(25 * (1 + 0.08 + 0.20), 2) == 32",
+   "round(45 * (1 + 0.08 + 0.20), 2) == 57.6",
+   "round(3 * 57.6 + 32, 2) == 204.8",
+   "round(51.2 - 32, 2) == 19.2",
+   "round(57.60 - 51.20, 2) == 6.40",
+   "round(3 * (57.60 - 51.20), 2) == 19.20"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "Sales tax rates and tipping customs vary by place; 8% and 20% are stated examples, not rates or rules.",
+    "source": "arithmetic in checks (stated examples)"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "split-29",
+  "format": "split",
+  "series": "ROOMMATE MATH #29",
+  "speed": 0.92,
+  "priority": true,
+  "for": "anyone going to a birthday dinner",
+  "title": "Six friends, one birthday, the real total",
+  "hook": "A $240 birthday dinner, six friends. You planned on $40. With tax, tip and covering the birthday friend, it's about $61.",
+  "send": "Send this to the friend planning the next birthday dinner.",
+  "ask": "Does your group cover the birthday person? 👇",
+  "caption": [
+   "Example: $240 of food, six friends, and the group covers the birthday person (one option; some groups don't).",
+   "Tax at an example 8%: $19.20. A 20% tip on the food: $48. Real total: $307.20.",
+   "Five people pay: $307.20 ÷ 5 = $61.44 each, not the $40 you planned.",
+   "Tax rates and tips vary. Check the total before you split.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Birthday dinner. *Not $40 each.*",
+    "people": [
+     {
+      "name": "Birthday friend",
+      "sub": "the group covers them",
+      "num": "$40"
+     },
+     {
+      "name": "Everyone else",
+      "sub": "5 friends",
+      "num": "$40 each"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next birthday dinner.",
+    "who": [
+     "Party planner",
+     "Group chat",
+     "Best friend"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "A two hundred forty dollar birthday dinner, six friends. You planned on forty. With tax, tip, and covering the birthday friend, it's about sixty-one.",
+    "cap": "*$240* dinner. *6 friends.* You planned *$40.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Say the group covers the birthday person. Then five people split it.",
+    "cap": "Say the group covers the birthday person. *5 people pay.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0.4,
+      "ok": true
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "And two forty is just the food. Add tax at an example eight percent: nineteen twenty.",
+    "cap": "$240 is just the food. Tax at an example 8%: *$19.20.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Food $240 + tax *$19.20*",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Then a twenty percent tip on the food: forty-eight more. The real total is three hundred seven dollars and twenty cents.",
+    "cap": "20% tip on the food: *$48.* Real total: *$307.20.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Food + tax + tip: **$307.20**",
+      "at": 0.5
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "That total, divided by five, is sixty-one forty-four each.",
+    "cap": "$307.20 ÷ 5 = *$61.44 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Food + tax + tip: **$307.20**",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$61.44",
+      "at": 0.4,
+      "red": true
+     }
+    ]
+   },
+   {
+    "say": "About twenty-one dollars more than you planned. Check the real total before anyone splits it.",
+    "cap": "*About $21 more* than you planned. Check the real total.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$0",
+      "at": 0,
+      "ok": true
+     },
+     {
+      "head": "Food + tax + tip: **$307.20**",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$61.44",
+      "at": 0,
+      "red": true
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend planning the next birthday dinner.",
+    "cap": "*Send this* to the friend planning the next birthday dinner.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "240 / 6 == 40",
+   "round(240 * 0.08, 2) == 19.2",
+   "round(240 * 0.20, 2) == 48",
+   "round(240 + 19.2 + 48, 2) == 307.2",
+   "round(307.2 / 5, 2) == 61.44",
+   "round(61.44) == 61",
+   "round(61.44 - 40, 2) == 21.44",
+   "round(61.44 * 5, 2) == 307.2"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "Sales tax rates and tipping customs vary by place; 8% and 20% are stated examples, not rates or rules.",
+    "source": "arithmetic in checks (stated examples)"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "race-18",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #18",
+  "for": "anyone paid every two weeks",
+  "title": "Save only the third paycheck vs $60 every payday",
+  "hook": "Race your friend to $1,500 in 2027. You only save in two months. Your friend saves every payday.",
+  "send": "Send this to the friend who's never noticed a third paycheck.",
+  "ask": "Did you know about the three-paycheck months? 👇",
+  "caption": [
+   "Example race in 2027: you're both paid every two weeks, starting Friday, January 8, with example $800 paychecks.",
+   "Your friend saves $60 every payday. You save nothing in a normal month, but save the whole third paycheck in any month that has three. In 2027 that's April (2, 16, 30) and October (1, 15, 29).",
+   "April 30: you $800, your friend $540 (9 paydays). October 29: you $1,600, your friend $1,320 (22 paydays).",
+   "Your friend reaches $1,500 on December 10 (payday 25) and ends the year at $1,560.",
+   "About the same total for the year: $1,600 vs $1,560.",
+   "Paid every two weeks, most years have two months with three paydays. Which months depends on your schedule.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First to *$1,500* wins.",
+    "clock": "JAN 1, 2027",
+    "goal": 1500,
+    "goal_label": "Goal: *$1,500* in 2027",
+    "fine": "Example $800 paychecks, every 2 weeks from Jan 8. Not advice.",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "only the 3rd paycheck in a month",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$60 every payday",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the first payday of 2027.",
+    "who": [
+     "Best friend",
+     "Sibling",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Race your friend to fifteen hundred dollars. You only save in two months. Your friend saves every payday.",
+    "cap": "Race to *$1,500.* You: *2 months.* Friend: *every payday.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You're both paid every two weeks from Friday, January eighth. Your friend saves sixty each payday.",
+    "cap": "Paid every 2 weeks from *Jan 8.* Friend: *$60 every payday.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You save only the third paycheck in any month that has three. In twenty twenty-seven, that's April and October.",
+    "cap": "You: only a month's *3rd paycheck.* 2027: *April and October.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "April thirtieth: you save a whole eight-hundred-dollar paycheck. Your friend is at five hundred forty.",
+    "cap": "Apr 30: *$800* vs *$540.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 800,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "APR 30"
+     },
+     {
+      "lane": 1,
+      "to": 540,
+      "at": 0.2,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "October twenty-ninth: October's third paycheck. You're at sixteen hundred, your friend thirteen twenty. You win.",
+    "cap": "Oct 29: *$1,600* vs *$1,320.* You win.",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 1600,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "OCT 29"
+     },
+     {
+      "lane": 1,
+      "to": 1320,
+      "at": 0.2,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $1,500",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Your friend gets to fifteen hundred on December tenth, payday number twenty-five.",
+    "cap": "Friend: *$1,500* on Dec 10.",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 1500,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "DEC 10"
+     }
+    ]
+   },
+   {
+    "say": "Most years bring two months with three paydays. Which ones depends on your schedule.",
+    "cap": "Most years: *two months* with *3 paydays.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who's never noticed a third paycheck.",
+    "cap": "*Send this* to the friend who's never noticed a 3rd paycheck.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "8 + 14 * 6 == 31 + 28 + 31 + 2",
+   "8 + 14 * 7 == 31 + 28 + 31 + 16",
+   "8 + 14 * 8 == 31 + 28 + 31 + 30",
+   "8 + 14 * 19 == 31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 1",
+   "8 + 14 * 21 == 31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 29",
+   "8 + 14 * 24 == 31 + 28 + 31 + 30 + 31 + 30 + 31 + 31 + 30 + 31 + 30 + 10",
+   "8 + 14 * 25 <= 365 < 8 + 14 * 26",
+   "9 * 60 == 540",
+   "22 * 60 == 1320",
+   "2 * 800 == 1600",
+   "1600 >= 1500 > 1320",
+   "24 * 60 < 1500 == 25 * 60",
+   "26 * 60 == 1560"
+  ],
+  "facts": [
+   {
+    "claim": "With paydays every 14 days from Friday, January 8, 2027, April (2, 16, 30) and October (1, 15, 29) are the only 2027 months with three paydays; payday 9 is April 30, payday 22 is October 29, payday 25 is December 10, and there are 26 in the year.",
+    "source": "calendar arithmetic in checks (day of year: Apr 30 = 120, Oct 29 = 302, Dec 10 = 344)"
+   },
+   {
+    "claim": "No other outside facts: the paychecks and amounts are stated examples; the race shows arithmetic, not a recommendation.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "race-19",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #19",
+  "for": "teens and students who think saving can wait",
+  "title": "Start at 18 with $100 vs start at 28 with $200",
+  "hook": "Race your friend to $250,000. You start at 18 with $100 a month. Your friend starts at 28 with $200.",
+  "send": "Send this to the friend who says they're too young to start.",
+  "ask": "Start small now or bigger later? 👇",
+  "caption": [
+   "Example race: you put in $100 a month from age 18. Your friend puts in $200 a month from age 28. Both earn an example 7% a year, compounded monthly, as if it averaged that every year. Real returns go up and down, some years are negative, and nothing is guaranteed.",
+   "Age 28: you about $17,300, your friend $0. Age 40: about $62,500 vs about $44,900. Age 50: about $142,800 vs about $124,900.",
+   "You pass $250,000 at about 57 and a half (month 473). Your friend passes it about 11 months later, at about 58 and a third.",
+   "Put in by then: you $47,300, your friend $72,800.",
+   "Before taxes and fees, which lower real results.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First to *$250,000* wins.",
+    "clock": "AGE 18",
+    "goal": 250000,
+    "goal_label": "Goal: *$250,000*",
+    "fine": "Example 7% a year. Returns vary. Not advice.",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "$100 a month from 18",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "$200 a month from 28",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before they say they'll start later.",
+    "who": [
+     "Best friend",
+     "Sibling",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Race your friend to two hundred fifty thousand. You start at eighteen with a hundred a month. Your friend starts at twenty-eight with two hundred.",
+    "cap": "Race to *$250,000.* You: *$100 at 18.* Friend: *$200 at 28.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Both earn an example seven percent a year, as if it averaged that. Real returns go up and down, and some years lose money.",
+    "cap": "Example *7% a year.* Real returns *go up and down.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Age twenty-eight: you have about seventeen thousand three hundred. Your friend is just starting.",
+    "cap": "Age 28: *about $17,300* vs *$0.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 17308,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "AGE 28"
+     }
+    ]
+   },
+   {
+    "say": "Age forty: about sixty-two thousand five hundred to about forty-four thousand nine hundred.",
+    "cap": "Age 40: *about $62,500* vs *about $44,900.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 62465,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "AGE 40"
+     },
+     {
+      "lane": 1,
+      "to": 44939,
+      "at": 0.2,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "At about fifty-seven and a half, you pass two hundred fifty thousand. Your friend gets there about eleven months later.",
+    "cap": "About 57½: *you pass $250,000.* Friend: *11 months later.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 251325,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "AGE 57½"
+     },
+     {
+      "lane": 1,
+      "to": 232892,
+      "at": 0.2,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "FIRST TO $250,000",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "You put in forty-seven thousand three hundred. Your friend, seventy-two thousand eight hundred.",
+    "cap": "Put in: *$47,300* vs *$72,800.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who says they're too young to start.",
+    "cap": "*Send this* to the friend who says they're too young to start.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "round(fv(0.07, 10, 100, per=12)) == 17308",
+   "round(fv(0.07, 22, 100, per=12)) == 62465",
+   "round(fv(0.07, 12, 200, per=12)) == 44939",
+   "round(fv(0.07, 32, 100, per=12)) == 142841",
+   "round(fv(0.07, 22, 200, per=12)) == 124929",
+   "fv(0.07, 472 / 12, 100, per=12) < 250000 <= fv(0.07, 473 / 12, 100, per=12)",
+   "round(fv(0.07, 473 / 12, 100, per=12)) == 251325",
+   "round(fv(0.07, 353 / 12, 200, per=12)) == 232892",
+   "fv(0.07, 363 / 12, 200, per=12) < 250000 <= fv(0.07, 364 / 12, 200, per=12)",
+   "120 + 364 - 473 == 11",
+   "abs(18 + 473 / 12 - 57.5) < 0.1",
+   "abs(28 + 364 / 12 - (58 + 1 / 3)) < 0.01",
+   "473 * 100 == 47300",
+   "364 * 200 == 72800",
+   "round(62465, -2) == 62500",
+   "round(44939, -2) == 44900",
+   "round(142841, -2) == 142800",
+   "round(124929, -2) == 124900"
+  ],
+  "facts": [
+   {
+    "claim": "Compound growth: earnings are added to the balance and earn more over time, so money put in earlier has longer to grow (the monthly-deposit future-value formula used in checks).",
+    "source": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+   },
+   {
+    "claim": "Investment returns are not guaranteed; investments can lose value, and past returns don't predict future ones. 7% is an example average only.",
+    "source": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/what-risk"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
+ },
+ {
+  "id": "race-20",
+  "format": "race",
+  "series": "RACE YOUR FRIEND #20",
+  "for": "anyone without an emergency fund yet",
+  "title": "Same $500 car repair: savings vs a credit card",
+  "hook": "Same $500 car repair. You pay it from savings. Your friend puts it on a card. Who's back to even first?",
+  "send": "Send this to the friend building an emergency fund in 2027.",
+  "ask": "Savings or card: how would you cover it? 👇",
+  "caption": [
+   "Example race: you both get a $500 car repair bill. You pay it from savings and refill $100 a month. Your friend puts it on a card at an example 24% APR (interest figured monthly, no new charges) and pays $100 a month.",
+   "Month 3: you've refilled $300; your friend has paid down about $275.",
+   "Month 5: your savings are back to $500. Your friend still owes about $32.",
+   "Month 6: your friend pays the last $32.26. The repair cost them about $532 with interest, and you $500.",
+   "Savings you spend also stop earning interest for a while; at an example 4% that's about $5 here.",
+   "",
+   "Example numbers. Many cards figure interest daily. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "race",
+    "head": "First *back to even* wins.",
+    "clock": "MONTH 0",
+    "goal": 500,
+    "goal_label": "Back to even: *$500*",
+    "fine": "Example 24% APR, no new charges. Not advice.",
+    "lanes": [
+     {
+      "name": "You",
+      "sub": "refill savings, $100 a month",
+      "from": 0
+     },
+     {
+      "name": "Your friend",
+      "sub": "pay the card, $100 a month",
+      "from": 0
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next surprise bill.",
+    "who": [
+     "Best friend",
+     "Sibling",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Same five-hundred-dollar car repair. You pay it from savings. Your friend puts it on a card. Who's back to even first?",
+    "cap": "Same *$500 repair.* Savings vs *a card.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "You both put a hundred a month toward it. The card charges an example twenty-four percent APR.",
+    "cap": "Both: *$100 a month.* Card: example *24% APR.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Month three: you've put three hundred back in savings. Your friend has paid down about two seventy-five.",
+    "cap": "Month 3: *$300* vs *about $275.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 300,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "MONTH 3"
+     },
+     {
+      "lane": 1,
+      "to": 275,
+      "at": 0.2,
+      "dur": 1.3
+     }
+    ]
+   },
+   {
+    "say": "Month five: your savings are back to five hundred. You're even.",
+    "cap": "Month 5: *you're back to $500.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 0,
+      "to": 500,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "MONTH 5"
+     },
+     {
+      "lane": 1,
+      "to": 468,
+      "at": 0.2,
+      "dur": 1.3
+     },
+     {
+      "win": 0,
+      "tag": "BACK TO EVEN",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Your friend still owes about thirty-two dollars and needs a sixth month.",
+    "cap": "Friend: *about $32* to go. *Month 6.*",
+    "scene": "a",
+    "add": [
+     {
+      "lane": 1,
+      "to": 500,
+      "at": 0.2,
+      "dur": 1.3,
+      "clock": "MONTH 6"
+     }
+    ]
+   },
+   {
+    "say": "With interest, your friend's repair cost about five hundred thirty-two. Yours, five hundred.",
+    "cap": "Repair cost: *$500* vs *about $532.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Paying from savings made the same repair cheaper, and you were back to even a month sooner.",
+    "cap": "Savings: *cheaper* and *a month sooner.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend building an emergency fund in twenty twenty-seven.",
+    "cap": "*Send this* to the friend building an emergency fund.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "cover_beat": 0,
+  "checks": [
+   "card_months(500, 0.24, 100) == (6, 32.26)",
+   "round(500 * 0.24 / 12, 2) == 10",
+   "5 * 100 == 500",
+   "3 * 100 == 300",
+   "round(500 - fv(0.24, 3 / 12, -100, 500, 12)) == 275",
+   "round(500 - fv(0.24, 5 / 12, -100, 500, 12)) == 468",
+   "round(fv(0.24, 5 / 12, -100, 500, 12)) == 32",
+   "round(500 + 32.26) == 532",
+   "round(500 + 32.26 - 5 * 100, 2) == 32.26",
+   "round((100 + 200 + 300 + 400 + 500) * 0.04 / 12) == 5"
+  ],
+  "facts": [
+   {
+    "claim": "Card interest: a card's APR is charged on the balance you carry (card issuers figure it daily with a daily periodic rate; the example uses APR / 12 a month).",
+    "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-daily-periodic-rate-on-a-credit-card-en-46/"
+   },
+   {
+    "claim": "An emergency fund is money set aside for unplanned expenses such as car repairs, so you don't have to borrow for them.",
+    "source": "https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"
+   }
+  ],
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-22",
+   "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
+  }
  }
 ]
