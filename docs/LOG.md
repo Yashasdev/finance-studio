@@ -60,7 +60,9 @@ Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.
 - Layout: stills of race-18, race-19, race-20, split-28. After the fixes race-18/19/20 ran 40.5-41.7 s; trimmed lines to 39.5-40.1 s. race-19's disclaimer ran into the goal label (shortened) and it ran
   43.6 s (dropped the age-50 beat: 39.3 s). split-28 ran 41 s (send-up beat shortened: 39.1 s); its "$57.60 each" box
   ran off the card, so the person label became "Each of the others". Tests: 11 passed.
-- BUILD_PLACEHOLDER
+- Build: all 13 published (the push build makes 8 a run; a manual dispatch built the other 5; index 112). cheat-22
+  rendered 42.6 s. Stock now: split 12 (2 a day, 6 days; split-28/29 first), race 10 (2 a day, 5 days), cheat 4
+  (to Dec 25's judgment), move 4 (bank). No new scam/sendto (retired).
 - Open issue still open: YouTube skips the 20:30 split every day since Dec 16 (`"skipped": ["youtube"]` Dec 19-22).
   act-reels side; not touched here (no Buffer API calls).
 
