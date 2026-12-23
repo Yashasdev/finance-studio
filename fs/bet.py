@@ -1,19 +1,18 @@
-"""SAMPLE, not live: "The Bet". Two friends, one goal, a silly forfeit for the loser, and real-life weeks that swap the lead.
+"""The Bet (format "bet", from Dec 2026): two friends, one goal, a silly forfeit for the loser, and real-life weeks that swap the lead.
 
     python -m fs.bet ledger               # print the week-by-week ledger
     python -m fs.bet stills [t ...]       # stills into out/bet/ (stand-in voice unless the real one exists)
     python -m fs.bet voice | render       # narrate; render out/bet/bet-01.mp4
 
 The ledger below is the only place a dollar amount is typed. Every total on screen, in a caption or in the narration is
-computed from it, and tests/test_bet.py re-adds it. The scene is B.bet in fs/stage.html.
+computed from it, and tests/test_bet.py re-adds it. The scene is B.bet in fs/stage.html. fs/items.load() adds episodes() to
+items.json's list, so the build voices, renders and publishes them like every other video.
 """
 
 from __future__ import annotations
 
 import json
-import shutil
 import sys
-import tempfile
 import zlib
 from pathlib import Path
 
@@ -46,6 +45,13 @@ def ledger() -> list[dict]:
             moves.append({"who": who, "what": what, "amt": amt, "after": tot[who]})
         weeks.append({"week": n, "orders": k, "orders_total": orders, "moves": moves, "totals": list(tot)})
     return weeks
+
+
+CHECKED = {"by": "blind subagent", "date": "2026-12-23", "notes": "PASS: every total, lead change and the two-fewer-deliveries line recomputed."}   # only after a separate blind check
+
+
+def episodes() -> list[dict]:
+    return [item()]
 
 
 def leader(totals: list[int]) -> int | None:
@@ -92,8 +98,8 @@ def item() -> dict:
     d = lambda n: f"${n:,}"                               # noqa: E731
     wk = lambda n, **k: {"wk": n, **k}                    # noqa: E731
     beats = [
-        {"say": "You and your best friend. First to a thousand dollars wins. Loser posts the apology.",
-         "cap": f"You and your best friend. First to {d(GOAL)} wins. Loser posts the apology.", "nocap": True,
+        {"say": "First to a thousand dollars wins. Loser posts the apology.",
+         "cap": f"First to {d(GOAL)} wins. Loser posts the apology.", "nocap": True,
          "add": [{"hl": 0, "on": "first"}, {"hl": 1, "on": "loser"}]},
         {"say": f"You make {full(PAY[0])} a week, and {small(AUTO)} auto-saves every payday.",
          "cap": f"You make {d(PAY[0])} a week. *{d(AUTO)}* auto-saves *every payday.*",
@@ -137,7 +143,7 @@ def item() -> dict:
          "cap": f"*{skip} fewer deliveries* by week {before}, and *your friend wins.*",
          "add": [{"post": 1, "at": 0.0, "lines": ["I'm sorry.", "I said I'd win.", f"I was {d(short)} short."]},
                  {"skip": [L[before]["orders_total"] - j for j in range(skip)], "on": "fewer"},
-                 {"banner": f"SKIP {skip} BAGS: FRIEND WINS WEEK {before}", "tone": "lead1", "on": "fewer", "for": 9}]},
+                 {"banner": f"{skip} FEWER BAGS = FRIEND WINS", "tone": "lead1", "on": "fewer", "for": 9}]},
         {"say": "You saved first. Your friend saved last.",
          "cap": "You *saved first.* Your friend *saved last.*",
          "add": [{"why": ["SAVED FIRST", "SAVED LAST"], "gap": 1.0, "at": 0.0}]},
@@ -145,7 +151,17 @@ def item() -> dict:
     ]
     for b in beats:
         b["scene"] = "a"
-    return {"id": ID, "format": "bet", "speed": 1.12, "music_styles": ["pop", "house"], "scenes": {"a": {
+    deliveries = L[last]["orders_total"]
+    return {"id": ID, "format": "bet", "series": "", "for": "", "cover_beat": 0,
+            "title": f"First to {d(GOAL)} wins", "hook": f"You vs your best friend. First to {d(GOAL)} wins. Loser posts the apology.",
+            "send": "Send this to the friend who thinks they'd win.", "ask": "What does the loser have to post? 👇",
+            "caption": [f"You make {d(PAY[0])} a week and auto-save {d(AUTO)} every payday. Your friend makes {d(PAY[1])} and saves whatever's left.",
+                        f"{deliveries} deliveries at {d(ORDER)} each cost your friend {d(deliveries * ORDER)}. {skip} fewer by week {before} would have won it.",
+                        "", "Made-up friends, example numbers. Not advice."],
+            "checks": [f"{deliveries} * {ORDER} == {deliveries * ORDER}", f"{T[before][FRIEND]} + {skip} * {ORDER} == {T[before][FRIEND] + skip * ORDER}",
+                       f"{T[before][FRIEND] + skip * ORDER} >= {GOAL}", f"{T[last][YOU]} >= {GOAL}", f"{GOAL} - {T[last][FRIEND]} == {short}"],
+            "facts": [], **({"checked": CHECKED} if CHECKED else {}),
+            "speed": 1.12, "music_styles": ["pop", "house"], "scenes": {"a": {
         "type": "bet", "goal": GOAL, "names": ["You", "Best friend"], "pay": PAY, "auto": AUTO, "order": ORDER,
         "end": ["Send this to", "the friend who", "thinks they'd win."]}}, "beats": beats}
 
@@ -155,7 +171,7 @@ def timeline(it: dict, voices: list[np.ndarray], track: str) -> dict:
     L = {w["week"]: w for w in ledger()}
     gap, tail, make.GAP, make.TAIL = make.GAP, make.TAIL, 0.12, 1.0   # shorter breaths than the studio's cards
     try:
-        tl = make.timeline(it, voices, track)
+        tl = make.cards_timeline(it, voices, track)
     finally:
         make.GAP, make.TAIL = gap, tail
     s = tl["scenes"][0]
@@ -188,6 +204,10 @@ def timeline(it: dict, voices: list[np.ndarray], track: str) -> dict:
             gap = 0.22 if w["orders"] > 2 else 0.12
             s.setdefault("bags", []).extend({"t": round(t + 0.05 + gap * j, 3), "n": base + j + 1} for j in range(w["orders"]))
     moves.sort(key=lambda m: m["t"])
+    for e in s["els"]:                               # a banner never outlives its week: its numbers would be wrong
+        later = [w["t"] for w in weeks if w["t"] > e["t"]]
+        if "banner" in e and later:
+            e["for"] = round(min(e["for"], min(later) - e["t"]), 3)
     # each side's moves must play in ledger order, or a total on screen would be wrong
     for who in (YOU, FRIEND):
         run = 0
@@ -200,7 +220,7 @@ def timeline(it: dict, voices: list[np.ndarray], track: str) -> dict:
 
 def soundtrack(it: dict, tl: dict, voices: list[np.ndarray], track: str, path: Path) -> None:
     """The studio's mix (voice, ducked original bed) with hits on this scene's own events."""
-    total, SR = tl["total"], make.SR
+    total, SR = tl["total"] + make.COVER_TAIL, make.SR
     n = int(total * SR) + SR
     buf, voiced = np.zeros(n, np.float32), np.zeros(n, bool)
     rng = np.random.default_rng(zlib.crc32(it["id"].encode()))
@@ -271,30 +291,6 @@ def stills(tl: dict, times: list[float], prefix: str = "s") -> list[str]:
     return bad
 
 
-def frames(tl: dict, out_dir: Path, workers: int = 3) -> None:
-    """make.frames without the cover tail (a sample ends on its last line), split over a few browsers."""
-    from concurrent.futures import ProcessPoolExecutor
-    n = int(tl["total"] * make.FPS)
-    cuts = [n * k // workers for k in range(workers + 1)]
-    with ProcessPoolExecutor(workers) as ex:
-        list(ex.map(_frames, [(tl, str(out_dir), a, b) for a, b in zip(cuts, cuts[1:])]))
-
-
-def _frames(job) -> None:
-    from playwright.sync_api import sync_playwright
-    tl, out_dir, a, z = job
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        pg = b.new_page(viewport={"width": make.W, "height": make.H})
-        pg.goto(make.STAGE.as_uri())
-        pg.evaluate("document.fonts.ready")
-        pg.evaluate("tl => setup(tl)", tl)
-        for i in range(a, z):
-            pg.evaluate(f"render({i / make.FPS})")
-            pg.screenshot(path=f"{out_dir}/{i:05d}.jpg", type="jpeg", quality=92)
-        b.close()
-
-
 def main() -> None:
     cmd, args = sys.argv[1], sys.argv[2:]
     it = item()
@@ -321,15 +317,7 @@ def main() -> None:
     if cmd == "safe":
         print(stills(tl, [k / 4 for k in range(int(tl["total"] * 4))], "safe") or "safe area clean")
         return
-    work = Path(tempfile.mkdtemp(prefix="bet-"))
-    (work / "frames").mkdir()
-    frames(tl, work / "frames")
-    shutil.copy(work / "frames" / "00000.jpg", work / "frames" / "cover.jpg")
-    soundtrack(it, tl, voices, track, work / "sound.wav")
-    make.encode(work, OUT / f"{ID}.mp4")
-    (OUT / "timeline.json").write_text(json.dumps(tl))
-    shutil.rmtree(work, ignore_errors=True)
-    print(OUT / f"{ID}.mp4")
+    print(make.render(ID, OUT / "voice" if real else None, OUT / f"{ID}.mp4"))
 
 
 if __name__ == "__main__":

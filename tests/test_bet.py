@@ -50,3 +50,17 @@ def test_every_caption_amount_comes_from_the_ledger():
     for b in bet.item()["beats"]:
         for x in re.findall(r"\$([\d,]+)", b.get("cap", "")):
             assert int(x.replace(",", "")) in known, (x, b["cap"])
+
+
+def test_a_banner_never_shows_over_another_week():
+    it = bet.item()
+    s = bet.timeline(it, make.rough_voices(it), make.track_for(it))["scenes"][0]
+    for e in (e for e in s["els"] if "banner" in e):
+        assert not [w for w in s["cfg"]["weeks"] if e["t"] < w["t"] < e["t"] + e["for"] - 0.01], e["banner"]
+
+
+def test_the_last_frame_is_the_cover_and_it_joins_the_build():
+    from fs import build, items
+    it = items.get("bet-01")
+    info = build.post_info(it, {"seconds": 47.0, "music": "house-1"})
+    assert it["cover_beat"] == 0 and info["format"] == "bet" and "$1,000" in info["title"] and "Not advice" in info["why"]

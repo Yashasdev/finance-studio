@@ -103,6 +103,13 @@ def find_word(words: list[dict], key: str) -> float | None:
 
 
 def timeline(it: dict, voices: list[np.ndarray], track: str) -> dict:
+    if it["format"] == "bet":
+        from fs import bet
+        return bet.timeline(it, voices, track)
+    return cards_timeline(it, voices, track)
+
+
+def cards_timeline(it: dict, voices: list[np.ndarray], track: str) -> dict:
     half = 60 / music.bpm(track) / 2
     t, beats = LEAD_IN, []
     for b, v in zip(it["beats"], voices):
@@ -144,6 +151,9 @@ def timeline(it: dict, voices: list[np.ndarray], track: str) -> dict:
 
 
 def soundtrack(it: dict, tl: dict, voices: list[np.ndarray], track: str, path: Path) -> None:
+    if it["format"] == "bet":
+        from fs import bet
+        return bet.soundtrack(it, tl, voices, track, path)
     total = tl["total"] + COVER_TAIL
     n = int(total * SR) + SR
     buf = np.zeros(n, np.float32)
