@@ -12,6 +12,7 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | split at 18:30 too (replaces move) | Dec 21 | what 18:30 posted Dec 5-20 (move: IG 112, TikTok 183) and the 20:30 split | after 10 posts / 14 days (about Jan 4) |
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 22: 6 posts with data, IG 138, TikTok 190, level with the quiz) |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
+| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (needs new episodes; race fills in until then) |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
 

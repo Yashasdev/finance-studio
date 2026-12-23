@@ -22,12 +22,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ITEMS = ROOT / "items.json"
-SCENES = {"title", "phone", "sheet", "receipt", "big", "bars", "steps", "compare", "send", "story", "split", "race"}
+SCENES = {"title", "phone", "sheet", "receipt", "big", "bars", "steps", "compare", "send", "story", "split", "race", "bet"}
 BANNED = ["guaranteed", "risk-free", "risk free", "you will have", "get rich", "financial advice"]
 
 
 def load() -> list[dict]:
-    return json.loads(ITEMS.read_text())
+    """items.json, then The Bet's episodes, whose scripts are computed from their ledger (fs/bet.py)."""
+    from fs import bet
+    return json.loads(ITEMS.read_text()) + bet.episodes()
 
 
 def get(item_id: str) -> dict:
