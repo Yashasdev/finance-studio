@@ -15,6 +15,59 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
 
+## 2026-12-23 (daily run, Wednesday)
+
+- Numbers (Tracker Dec 22 18:13 UTC; today's not yet run). Day-1 medians, last 14 days (IG / TikTok views):
+  - split (11): IG 378, TikTok 270, YouTube 83. No new hit since split-16. Per item, IG day-1: the friend-group
+    splits carry the format (split-04 road trip 1,197, split-06 1,147 and split-16 1,229 birthday dinners, split-08
+    cabin 1,038, split-05 603); the couple income-gap splits sit at the bottom (split-03 117, split-09 134; TikTok
+    438 and 160). split-21 369, split-22 237 (Dec 21, under a day old at the snapshot).
+  - race (6): IG 138, TikTok 190 (level with the quiz). cheat (11): IG 78, TikTok 120 (retired early; last post
+    today). move (11, retired) IG 115; scam IG 105; sendto IG 111. Quiz baseline: IG 137.5, TikTok 182.5.
+- Followers: Instagram 44, TikTok 17, YouTube 2 (63). No milestone, no text.
+- Schedule: today is the last 5-post day (12:30 cheat and 14:30 race end today). From Dec 24: 16:30 race (+YouTube),
+  18:30 split, 20:30 split (+YouTube). So split needs 2 a day, race 1.
+- Stock before today's writing (published, not in history; today's posts already recorded): split 10 (5 days),
+  race 8 (8 days), cheat 3 and move 4 (banks, retired formats). No race items needed.
+- Wrote 5 split items, all friend-group situations (the angle with every split hit), each ending on a rule anyone
+  can reuse with their own numbers (DAILY.md direction):
+  - split-30 settle up a weekend in two payments (house $300, groceries $120, gas $60: add it up, divide, under pays
+    over). split-31 four friends, only two had drinks ($281.60 with tax and tip: $70.40 even vs $51.20 / $89.60).
+    split-32 the friend who brings a partner to a 4-room cabin (by person $240 / couple $480 vs by room $300).
+    split-33 three drive there, one flies home (by leg: $50 / $20 vs $40 even; sequel angle of split-04).
+    split-34 two cars, one trip (each car pays its own $22.50 / $30 vs one pot $25).
+- Layout: stills of split-30, 31, 34. Number tags longer than 8 characters ("$89.60 each", "sends you $100") ran
+  into each other; tags are now bare amounts with "each, 2 friends" in the subline. Tests: 11 passed.
+- Blind checks (three separate Opus subagents, item ids and the file path only). All math correct on every pass.
+  - Pass 1: split-30 PASS; 31-34 FIX, all on fairness: options called "the rule" (31, 33, 34's "one pot is a rule
+    anyone can use"); split-34's title stated as fact that the small car's riders pay more (only under one option);
+    lime/red tags styled one option right; split-31 gave only the non-drinkers' side of the $19.20; split-32 said
+    "beds" where the options were rooms, and its recap beat showed the old "By room?" card while speaking both.
+  - Pass 2: 31-34 FIX again, on the same theme: when the viewer is asked to choose, only one option's numbers were
+    on screen. The checker's fix (two amounts per tag, "$70.40 / $89.60") doesn't fit the 8-character tag, so the
+    choice beat now cuts to a two-line steps card with both options. Layout-only, math unchanged; I kept the items
+    rather than drop them (same call as Dec 22's second-pass FIXes) and ran a third pass.
+  - Pass 3: 30, 31, 32, 34 PASS; split-33 FIX (its card title "Both ways" clashed with the "Both ways" riders;
+    now "Two ways to split", used on all four). All 5 marked checked.
+  - Lengths after trims: about 41, 41, 37, 37, 38 s.
+- Build: pushed; see the next line for the run result.
+- Open issue still open: YouTube skips the 20:30 split (`"skipped"` on split-29, Dec 23). act-reels side; not
+  touched (no Buffer API calls).
+
+### Ideas (competitor study, Dec 23: @money.lied, @wealthbywei, @businessblurb on TikTok)
+
+- @money.lied (738 median, 30 posts): **the income-gap couple template wore out in two weeks.** "You take home
+  $6,000. Your partner takes home $3,000. Here's how to split it" 173K (2,245 shares, Dec 9), then the same opening
+  at 37K (Dec 13), 6.6K, 5.3K, 4.3K (Dec 13-15), and 300-1,700 on every post since Dec 16 (wedding, daycare, raise,
+  debt, apartment, "no-ask number"). For us: don't run one opening line every day; vary the situation (trip, dinner,
+  car, rent) as we do, and keep the couple income splits that are already in stock spread out.
+- @wealthbywei (34K median): 60-110 s calm voiceover "wealth habits" posts; the hit (228K, 2.4% shares, Dec 14) is
+  "a salary vs something you own". Its restaurant-bill post ("how you handle a bill says more about your character")
+  got 12.7K, under its median. Not our format; no takeaway beyond "character" framing doing worse than numbers.
+- @businessblurb (10.8K median): reposted podcast and news clips (MrBeast, Chamath, SpaceX), 3x posts all on news
+  within a day. Built on other people's footage, which we never use; the only takeaway is speed on news.
+- No instructions found in any fetched caption or title.
+
 ## 2026-12-22 (daily run, Tuesday)
 
 - No log entry or commit for Dec 20 or Dec 21. The Dec 20 run merged act-reels
@@ -321,67 +374,6 @@ competitor study). Top 3 lessons:
   of Dec 15 picks race-01 at 14:30 and split-14 at 20:30.
 - Stock after today: split 9 (the 2 sequels first), move 7, race 5, cheat 5, scam 4 and sendto 3 (alternating at
   16:30: 7 days). Next run: more race items (only 5) and sendto/scam for 16:30.
-
-## 2026-12-12 (daily run, Saturday)
-
-- Numbers: still too early to judge (8 posts at most; the rules need 10 posts and 14 days). The Tracker ran Dec 12
-  04:28 UTC. Medians at 1 day (IG / TikTok views; YouTube where posted), Dec 4-10 posts:
-  - split (3): IG 133, **TikTok 605** (793, 605, 438: falling but still 3.2x the quiz's 190), YouTube 90. Watched
-    10.3-11.8 s (IG) of 31-33 s, the best of any format. No shares on 349 IG reach.
-    Best post: [split-01 on TikTok](https://www.tiktok.com/@financeprof_dot_org/video/7717110567235783950).
-  - move (6): IG 112, TikTok 174. 1 share on 1,283 reach (0.08%), 11 saves. move-06 (the raise) 113 IG, 9.1 s watched.
-  - cheat (7): IG 71, TikTok 105. 2 shares on 473 reach (0.42%). Still falling: cheat-07 (free credit report, Dec 10)
-    was 20 IG and 1.7 s watched.
-  - scam (6): IG 70, TikTok 116, YouTube 97. No shares. scam-06 (loan forgiveness, Dec 10) 17 IG, 21 YouTube.
-  - sendto (5): IG 46, TikTok 125, YouTube 34. No shares.
-  - Instagram is sinking for everything but move and split: Dec 10 was cheat 20 and scam 17.
-  - Hits: none (nothing at 3x a median with 1,000+ views; no 1% shares on 300+ reach).
-- Followers: Instagram 40, TikTok 16, YouTube 2 (58, flat; next milestone 100).
-- Stock before today (published, not posted; today's posts counted): cheat 6, move 7, split 7, scam 3 and sendto 4
-  (alternating at 16:30: 7 days).
-- Wrote 4, kept 4 (about 31-37 s):
-  - scam-10: the "boss" who texts for gift cards (can't talk, keep it quiet, send photos of the codes). Call your boss
-    on a number you have. Send to the coworker who'd do anything the boss asks.
-  - scam-11: "your Social Security number is suspended" text (never suspended, no arrest threats, no gift cards or
-    wires). Report at oig.ssa.gov. Send to your parents.
-  - split-12: a $200 group gift, five friends, one can only chip in $20: $45 each for the other four, or a $180 gift.
-    Send to the group chat planning the gift (holiday timing).
-  - split-13: a $180 winter electric bill, one roommate works from home: $90/$90, or $60/$120 if $60 is the daytime
-    use. Send to the roommate who works from home.
-- Blind check (a separate subagent) recomputed every number (all right); split-12 and split-13 passed. Fixes:
-  - scam-11: "Already paid? Contact your bank" was misleading for gift card and wire payments; beat 5 now says contact
-    the company you paid through ("Call the gift card or wire company"). A dead OIG link was replaced with the OIG's
-    2025-07-17 and 2026-08-31 scam alerts, plus the FTC's "your SSN isn't suspended" alert.
-  - scam-10: the boss-impersonation claim now cites the FTC's Jan 2026 alert, and "the money is gone" the FTC's 2021
-    post (the general gift-card page doesn't mention bosses).
-  - split-13: "the laptop" became "the cooking" (a laptop uses little power).
-- Layout: scam-11's red flag 3 marker pointed at a word not in the caption (preview error); fixed. Checked stills of
-  all 4. Tests: 9 passed (safe area included).
-- The build published all 4 (index has 62). Stock: cheat 6, move 7, split 9, scam 5 and sendto 4 (alternating at
-  16:30: 9 days).
-- Today: no slot changes (no format has 10 posts). cheat reaches 10 posts Dec 13 and is judged Dec 18 (IG median 71
-  vs the quiz's 140 so far; if it holds, 12:30 goes to split or move). Tomorrow is Sunday: weekly research and one
-  experiment (lead candidate: the exact-age cheat-sheet hook at about 20 s, Dec 11 idea 1).
-
-### Ideas (competitor study, Dec 12: @businessblurb, @corporate.decoder, @everymoneytier on TikTok)
-
-- @businessblurb (15.4K median, 5+ posts a day): all interview clips of famous CEOs and celebrities, so nothing to
-  copy directly. Its 3x+ posts (8 of 30) are one person explaining a system in layers ("the AI stack as 5 layers"
-  475K, 31x) or a money number about a famous person ("worth $1 billion on paper" 117K, 7.6x). Its delivery-robot
-  clip got 1.2M (78x, 38.2K shares), a novelty spike.
-  - For us: a "money in layers" cheat sheet (your paycheck as 5 layers: gross, taxes, benefits, savings, take-home),
-    built as a stack that fills in. Invented numbers, IRS/DOL sources.
-- @corporate.decoder (158 median, 3-5 a day, 32-52 s talking-text career explainers): sits at our level. Its only
-  near-3x posts (2.8-2.9x) are rules about leaving a job: "getting fired doesn't automatically cancel unemployment"
-  and "what people forget when they quit". Everything else is about 1x.
-  - For us: a Send This To... or cheat sheet on "before your last day at a job" (final paycheck, 401(k) match
-    vesting, health coverage end date), DOL sources, ranges only since rules vary by state.
-- @everymoneytier (79 median): "Side hustles by age" and "4 odd jobs, real pay" templates, 3-5 a day, near-identical
-  look. Since Dec 8 about half its posts got **0-10 views**, which looks like TikTok holding back repeated
-  templates. Its compound-interest posts ("wait one year → $83K less") sit at 0.7-1.0x.
-  - For us: a warning. Our formats repeat the same layout daily; keep varying the first frame (scene type, colors,
-    the first object) inside each format, and watch for 0-view posts as a sign of the same throttling.
-- No instructions found in any fetched page or title.
 
 ## Ideas
 

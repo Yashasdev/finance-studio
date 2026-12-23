@@ -17786,5 +17786,846 @@
    "date": "2026-12-22",
    "notes": "PASS after fixes (Dec 22 log): wording, counters and on-screen numbers fixed; all numbers recomputed."
   }
+ },
+ {
+  "id": "split-30",
+  "format": "split",
+  "series": "ROOMMATE MATH #30",
+  "speed": 0.92,
+  "for": "friends who split a trip",
+  "title": "Three friends paid for three different things. Who owes who?",
+  "hook": "Weekend trip. You paid the $300 house. One friend paid $120 of groceries. The other paid $60 of gas.",
+  "send": "Send this to the friend who always pays first.",
+  "ask": "Who in your group always pays first? 👇",
+  "caption": [
+   "Example: a weekend trip for three. You paid the $300 house, one friend $120 of groceries, the other $60 of gas.",
+   "Add it up: $480. Divide by three: $160 each.",
+   "You paid $140 over. The grocery friend paid $40 under, the gas friend $100 under.",
+   "So the gas friend sends you $100 and the grocery friend sends you $40. Everyone has paid $160.",
+   "Works with any numbers: add it up, divide by the number of people, and whoever paid under sends the difference to whoever paid over.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Three people paid. *Who owes who?*",
+    "people": [
+     {
+      "name": "You",
+      "sub": "paid the house",
+      "num": "$300"
+     },
+     {
+      "name": "Friends",
+      "sub": "$120 groceries, $60 gas",
+      "num": "$180"
+     }
+    ]
+   },
+   "b": {
+    "type": "steps",
+    "title": "Settle up in 3 steps"
+   },
+   "c": {
+    "type": "split",
+    "frame": "table",
+    "head": "Two payments. *Everyone pays $160.*",
+    "people": [
+     {
+      "name": "Gas friend",
+      "sub": "sends you $100",
+      "num": "$160",
+      "ok": true
+     },
+     {
+      "name": "Grocery friend",
+      "sub": "sends you $40",
+      "num": "$160",
+      "ok": true
+     }
+    ]
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next trip.",
+    "who": [
+     "Group chat",
+     "Trip planner",
+     "Roommate"
+    ]
+   }
+  },
+  "beats": [
+   {
+    "say": "Weekend trip for three. You paid the three hundred dollar house. A friend paid a hundred twenty of groceries, another sixty of gas.",
+    "cap": "You: *$300* house. Friend: *$120* groceries. Friend: *$60* gas.",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Step one: add it all up. Four hundred eighty dollars.",
+    "cap": "Add it up: *$480.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "$300 + $120 + $60 = *$480*",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Step two: divide by three. A hundred sixty each.",
+    "cap": "Divide by 3: *$160 each.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "$480 ÷ 3 = *$160 each*",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "Step three: compare. You paid a hundred forty over. The grocery friend, forty under. The gas friend, a hundred under.",
+    "cap": "You *$140 over.* Groceries *$40 under.* Gas *$100 under.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "You *+$140* · Groceries *−$40* · Gas *−$100*",
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "So the gas friend sends you a hundred, and the grocery friend sends you forty. Everyone has paid a hundred sixty.",
+    "cap": "Gas friend sends *$100.* Grocery friend sends *$40.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Any trip: add it up, divide by how many people, and whoever paid under sends the difference to whoever paid over.",
+    "cap": "*Add it up. Divide.* Under pays over.",
+    "scene": "c",
+    "add": [
+     {
+      "head": "*Add it up. Divide.* Under pays over.",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who always pays first.",
+    "cap": "*Send this* to the friend who always pays first.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "checks": [
+   "300 + 120 + 60 == 480",
+   "480 / 3 == 160",
+   "300 - 160 == 140",
+   "160 - 120 == 40",
+   "160 - 60 == 100",
+   "60 + 100 == 160",
+   "120 + 40 == 160",
+   "300 - 100 - 40 == 160",
+   "100 + 40 == 140",
+   "120 + 60 == 180"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-23",
+   "notes": "PASS (3 passes). Spoken rule now says 'divide by how many people'; tags shortened to fit."
+  }
+ },
+ {
+  "id": "split-31",
+  "format": "split",
+  "series": "ROOMMATE MATH #31",
+  "speed": 0.92,
+  "for": "friends who split the bill",
+  "title": "Two of you had drinks. Two didn't. Split it evenly?",
+  "hook": "Four friends. $160 of food, $60 of drinks, and only two of you had drinks.",
+  "send": "Send this to the friend who never orders a drink but always splits evenly.",
+  "ask": "Even split, or pay for your own drinks? 👇",
+  "caption": [
+   "Example: four friends, $160 of food shared, $60 of drinks for two of them.",
+   "Tax at an example 8% on $220: $17.60. A 20% tip on $220: $44. Total: $281.60.",
+   "Even split: $70.40 each.",
+   "Food evenly, drinks by who had them (same tax and tip on each): $51.20 for each friend who didn't drink, $89.60 for each who did.",
+   "One option: split what you shared, and pay for what was only yours. Or split it all evenly. Either way works if the table agrees first. Tax rates and tips vary.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "$160 of food. *$60 of drinks.*",
+    "people": [
+     {
+      "name": "Had drinks",
+      "sub": "2 friends",
+      "num": "?"
+     },
+     {
+      "name": "No drinks",
+      "sub": "2 friends",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the bill comes.",
+    "who": [
+     "Group chat",
+     "Best friend",
+     "Roommate"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Four friends. A hundred sixty dollars of food, sixty of drinks, and only two of you had drinks.",
+    "cap": "*$160* of food. *$60* of drinks. *Only 2 had drinks.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Add tax at an example eight percent and a twenty percent tip: two hundred eighty-one dollars and sixty cents.",
+    "cap": "Tax at an example 8% + a 20% tip: *$281.60.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "With tax and tip: **$281.60**",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "Split evenly: seventy forty each.",
+    "cap": "Even split: *$70.40 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$70.40",
+      "sub": "each, 2 friends",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$70.40",
+      "sub": "each, 2 friends",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Or split the food evenly, and the drinks by who had them: fifty-one twenty for each non-drinker, eighty-nine sixty for each drinker.",
+    "cap": "Food evenly, drinks by who had them: *$51.20* and *$89.60.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Drinks by who had them?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "$51.20",
+      "sub": "each, 2 friends",
+      "at": 0.55
+     },
+     {
+      "who": 0,
+      "num": "$89.60",
+      "sub": "each, 2 friends",
+      "at": 0.8
+     }
+    ]
+   },
+   {
+    "say": "So the even split costs each non-drinker nineteen twenty more, and saves each drinker nineteen twenty.",
+    "cap": "Even split: *$19.20 more* per non-drinker, *$19.20 less* per drinker.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$70.40* each",
+      "at": 0.1
+     },
+     {
+      "step": "By drinks: *$89.60* drinker · *$51.20* non-drinker",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "One option: split what you shared, and pay for what was only yours. Or split it all evenly. Just agree first.",
+    "cap": "*Split what you shared?* Or split it all evenly?",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who never orders a drink but always splits evenly.",
+    "cap": "*Send this* to the friend who never orders a drink.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "160 + 60 == 220",
+   "round(220 * 0.08, 2) == 17.6",
+   "round(220 * 0.20, 2) == 44",
+   "round(220 + 17.6 + 44, 2) == 281.6",
+   "round(281.6 / 4, 2) == 70.4",
+   "round(160 / 4 * 1.28, 2) == 51.2",
+   "round((160 / 4 + 60 / 2) * 1.28, 2) == 89.6",
+   "round(2 * 51.2 + 2 * 89.6, 2) == 281.6",
+   "round(70.4 - 51.2, 2) == 19.2",
+   "round(89.6 - 70.4, 2) == 19.2",
+   "round(1 + 0.08 + 0.20, 2) == 1.28"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   },
+   {
+    "claim": "Sales tax rates and tipping customs vary by place; 8% and 20% are stated examples, not rates or rules.",
+    "source": "arithmetic in checks (stated examples)"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-23",
+   "notes": "PASS after fixes: both sides of the $19.20 difference said; 'the rule' became 'one option... or split it all evenly'; both options shown side by side on a steps card when the viewer is asked to choose."
+  }
+ },
+ {
+  "id": "split-32",
+  "format": "split",
+  "series": "ROOMMATE MATH #32",
+  "speed": 0.92,
+  "for": "friends who split a rental",
+  "title": "Four friends, four bedrooms. Then one brings their partner.",
+  "hook": "A $1,200 cabin, four bedrooms, four friends at $300 each. Then one friend brings their partner.",
+  "send": "Send this to the friend who just asked, \"Can I bring someone?\"",
+  "ask": "Pay by person or by room? 👇",
+  "caption": [
+   "Example: a $1,200 cabin with four bedrooms. Four friends planned on $300 each. One friend brings their partner, so five people, still four rooms.",
+   "By person: $1,200 ÷ 5 = $240 each. The couple pays $480 for one room; the other three save $60 each.",
+   "By room: $1,200 ÷ 4 = $300 a room. The couple pays $300 ($150 each); the other three still pay $300.",
+   "The question to agree on: are you paying for rooms or for people? Decide before anyone brings a plus-one.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "$1,200 cabin. *4 rooms, 5 people.*",
+    "people": [
+     {
+      "name": "The couple",
+      "sub": "one room",
+      "num": "?"
+     },
+     {
+      "name": "Each single",
+      "sub": "3 friends, a room each",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before anyone says plus-one.",
+    "who": [
+     "Trip planner",
+     "Group chat",
+     "Best friend"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "A twelve hundred dollar cabin. Four bedrooms, four friends, three hundred each. Then one friend brings their partner.",
+    "cap": "*$1,200.* 4 rooms. 4 friends at *$300.* Then a *plus-one.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split by person: five people, two hundred forty each. The couple pays four hundred eighty for one room.",
+    "cap": "By person: *$240 each.* The couple: *$480.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "By person?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$480",
+      "sub": "$240 each",
+      "at": 0.45
+     },
+     {
+      "who": 1,
+      "num": "$240",
+      "at": 0.7,
+      "sub": "each, 3 friends"
+     }
+    ]
+   },
+   {
+    "say": "Split by room: four rooms, three hundred a room. The couple pays three hundred, a hundred fifty each.",
+    "cap": "By room: *$300 a room.* The couple: *$150 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "By room?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "sub": "one room",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$300",
+      "sub": "$150 each",
+      "at": 0.5
+     },
+     {
+      "who": 1,
+      "num": "$300",
+      "at": 0.75,
+      "sub": "each, 3 friends"
+     }
+    ]
+   },
+   {
+    "say": "So the couple pays four eighty or three hundred. The other three, two forty or three hundred each.",
+    "cap": "Couple: *$480 or $300.* Each other friend: *$240 or $300.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "By person: couple *$480* · others *$240* each",
+      "at": 0.1
+     },
+     {
+      "step": "By room: couple *$300* · others *$300* each",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "The question to agree on: are you paying for rooms, or for people? Decide before anyone brings a plus one.",
+    "cap": "*Rooms or people?* Decide before the plus-one.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who just asked, can I bring someone?",
+    "cap": "*Send this* to the friend who asked \"Can I bring someone?\"",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "1200 / 4 == 300",
+   "1200 / 5 == 240",
+   "240 * 2 == 480",
+   "300 - 240 == 60",
+   "300 / 2 == 150",
+   "480 + 3 * 240 == 1200",
+   "300 + 3 * 300 == 1200"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-23",
+   "notes": "PASS after fixes: 'beds' became 'rooms'; by-person and by-room numbers for the couple and the others shown side by side; subline 'each, 3 friends'."
+  }
+ },
+ {
+  "id": "split-33",
+  "format": "split",
+  "series": "ROOMMATE MATH #33",
+  "speed": 0.92,
+  "for": "friends on a road trip",
+  "title": "Three friends drive there. One flies home. Who pays the gas?",
+  "hook": "Road trip: $120 of gas, $60 each way. Three friends drive there. One flies home.",
+  "send": "Send this to the friend who's flying home.",
+  "ask": "Split it evenly, or by who rode each way? 👇",
+  "caption": [
+   "Example: $120 of gas for a road trip, $60 each way. Three friends drive there; one flies home.",
+   "Split evenly: $40 each.",
+   "By leg: the drive there is $60 ÷ 3 = $20 each. The drive home is $60 ÷ 2 = $30 each.",
+   "So the two who rode both ways pay $50 each, and the friend who flew home pays $20.",
+   "One option: split each leg's gas by who's in the car. Or split it evenly at $40 each. Agree before you go.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "$120 of gas. *One flies home.*",
+    "people": [
+     {
+      "name": "Both ways",
+      "sub": "2 friends",
+      "num": "?"
+     },
+     {
+      "name": "Flies home",
+      "sub": "rides there only",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "steps",
+    "title": "Split it by leg"
+   },
+   "c": {
+    "type": "split",
+    "frame": "table",
+    "head": "By leg: *$50 and $20.*",
+    "people": [
+     {
+      "name": "Both ways",
+      "sub": "$20 + $30",
+      "num": "$50 each"
+     },
+     {
+      "name": "Flies home",
+      "sub": "the drive there only",
+      "num": "$20"
+     }
+    ]
+   },
+   "d": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the road trip.",
+    "who": [
+     "Driver friend",
+     "Group chat",
+     "Roommate"
+    ]
+   },
+   "e": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Road trip. A hundred twenty dollars of gas, sixty each way. Three friends drive there. One flies home.",
+    "cap": "*$120* of gas. *$60* each way. *One flies home.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split evenly, it's forty each. But one friend only rode one way.",
+    "cap": "Even split: *$40 each.* But one rode one way.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$40 each",
+      "at": 0.2
+     },
+     {
+      "who": 1,
+      "num": "$40",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "Split by leg instead. The drive there is sixty dollars, three ways: twenty each.",
+    "cap": "The drive there: *$60 ÷ 3 = $20 each.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "There: $60 ÷ 3 = *$20 each*",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "The drive home is sixty, two ways: thirty each.",
+    "cap": "The drive home: *$60 ÷ 2 = $30 each.*",
+    "scene": "b",
+    "add": [
+     {
+      "step": "Home: $60 ÷ 2 = *$30 each*",
+      "at": 0.3
+     }
+    ]
+   },
+   {
+    "say": "So the two who rode both ways pay fifty each. The friend who flew home pays twenty.",
+    "cap": "Both ways: *$50 each.* Flew home: *$20.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "One option: split each leg's gas by who's in the car for it. Or split it all evenly. Agree before you go.",
+    "cap": "*Split by leg?* Or split it evenly?",
+    "scene": "e",
+    "add": [
+     {
+      "step": "Evenly: *$40* each",
+      "at": 0.1
+     },
+     {
+      "step": "By leg: *$50* each both ways · *$20* flew home",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who's flying home.",
+    "cap": "*Send this* to the friend who's flying home.",
+    "scene": "d",
+    "add": []
+   }
+  ],
+  "checks": [
+   "60 + 60 == 120",
+   "120 / 3 == 40",
+   "60 / 3 == 20",
+   "60 / 2 == 30",
+   "20 + 30 == 50",
+   "2 * 50 + 20 == 120"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-23",
+   "notes": "PASS after fixes: 'the rule' became 'one option... or split it evenly'; lime 'ok' styling removed from the by-leg result; both options side by side; card title 'Two ways to split'; 'flying home early' became 'flying home'."
+  }
+ },
+ {
+  "id": "split-34",
+  "format": "split",
+  "series": "ROOMMATE MATH #34",
+  "speed": 0.92,
+  "for": "friends on a road trip",
+  "title": "Two cars, one trip: why the small car's riders could pay more",
+  "hook": "Six friends, two cars. The big car used more gas, but the small car's riders could pay more.",
+  "send": "Send this to the friend driving the second car.",
+  "ask": "Each car pays its own, or one gas pot? 👇",
+  "caption": [
+   "Example: six friends, two cars, one trip. The big car carries four and uses $90 of gas. The small car carries two and uses $60.",
+   "Each car pays its own: $90 ÷ 4 = $22.50 each in the big car, $60 ÷ 2 = $30 each in the small car.",
+   "One gas pot: $150 ÷ 6 = $25 each, whichever car you rode in.",
+   "Neither is the rule. Agree on one before you leave.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Two cars. *One trip.*",
+    "people": [
+     {
+      "name": "Big car",
+      "sub": "4 friends, $90 of gas",
+      "num": "?"
+     },
+     {
+      "name": "Small car",
+      "sub": "2 friends, $60 of gas",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you leave.",
+    "who": [
+     "Second driver",
+     "Group chat",
+     "Trip planner"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Six friends, two cars. The big car used more gas, but the small car's riders could pay more.",
+    "cap": "6 friends. 2 cars. *Who pays more?*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "The big car carries four friends and uses ninety dollars of gas. The small car carries two and uses sixty.",
+    "cap": "Big car: *4 friends, $90.* Small car: *2 friends, $60.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "If each car pays its own gas, that's twenty-two fifty each in the big car, and thirty each in the small one.",
+    "cap": "Each car pays its own: *$22.50* vs *$30.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Each car pays its own?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$22.50",
+      "sub": "each, 4 friends",
+      "at": 0.45
+     },
+     {
+      "who": 1,
+      "num": "$30",
+      "sub": "each, 2 friends",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "Put it in one gas pot instead: a hundred fifty dollars, six ways. Twenty-five each, whichever car you rode in.",
+    "cap": "One gas pot: *$150 ÷ 6 = $25 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "One gas pot?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$25",
+      "sub": "each, 4 friends",
+      "at": 0.6
+     },
+     {
+      "who": 1,
+      "num": "$25",
+      "sub": "each, 2 friends",
+      "at": 0.75
+     }
+    ]
+   },
+   {
+    "say": "One gas pot, or each car pays its own. Neither is the rule. Agree before you leave.",
+    "cap": "*One pot, or each car pays its own?* Agree before you leave.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Each car pays its own: *$22.50* big car · *$30* small car",
+      "at": 0.1
+     },
+     {
+      "step": "One gas pot: *$25* everyone",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend driving the second car.",
+    "cap": "*Send this* to the friend driving the second car.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "90 / 4 == 22.5",
+   "60 / 2 == 30",
+   "90 + 60 == 150",
+   "150 / 6 == 25",
+   "90 > 60",
+   "30 > 22.5",
+   "4 * 22.5 + 2 * 30 == 150"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-23",
+   "notes": "PASS after fixes: title/hook 'could pay more'; red/ok styling removed; 'one pot is a rule' became 'neither is the rule'; both options side by side."
+  }
  }
 ]
