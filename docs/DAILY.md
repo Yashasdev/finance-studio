@@ -148,7 +148,7 @@ well and similar things, and keep iterating with experiments, and make changes t
 ## 5. Wins, goals, end
 
 - Text Yashas (`~/ysq/bin/text-me.sh "one or two plain sentences"`) only for: a Finance post passing 10,000 views
-  (or 3x the channel's best so far), or a follower milestone (100, 250, 500, 1,000, then every 1,000, summed over
+  (or 3x the channel's best so far), a new format judged a keeper (e.g. The Bet at 10 posts), or a follower milestone (100, 250, 500, 1,000, then every 1,000, summed over
   Instagram + TikTok + YouTube from followers.json). Record what you texted in `docs/texted.json` so it's never
   repeated. A blocker only he can fix (a login, an account setting): text once, briefly, and note it.
 - When something moves (a format judged, a hit, a milestone), update the Finance Explained row in
