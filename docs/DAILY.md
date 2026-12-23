@@ -41,6 +41,12 @@ Local dry run of what a day will post (renders only, posts nothing):
 
 ## 2. Decide (the rules)
 
+- **Direction since Dec 24, 2026 (Yashas asked for drastic changes to accounts that aren't growing):** fewer, better posts.
+  Splits have most of this account's breakouts, so most new items are splits, and each one hands over the whole system:
+  two unequal incomes (or habits), the fair rule, the numbers for both people, and one line anyone can reuse with their
+  own numbers. Don't add slots back because there's room; add one only when a format passes the judging rule below.
+  Checked in act-reels `docs/WATCHLIST.md` item 17 (Jan 20).
+
 - **Hit**: a post with 3x its format's median views (at least 1,000) or shares/reach of 1%+ on 300+ reach.
   Write 2 sequels on the same angle (same audience, same kind of trap) and put them at the front of that format's
   queue (append them, then move nothing: posting order is items.json order, so mark the sequels by writing them
@@ -60,7 +66,7 @@ Local dry run of what a day will post (renders only, posts nothing):
 ## 3. Keep stock: 5+ days per active format
 
 - Stock = published videos (release `videos`, `gh release download videos -R Yashasdev/finance-studio -p index.json -O -`)
-  of that format whose `breakdown:id=<id>` fingerprint isn't in act-reels history. Slots (Dec 21): 12:30 cheat, 14:30 race, 16:30 scam and sendto alternating (each every other day), 18:30 split (move until Dec 20), 20:30 split (Roommate Math): split needs 2 a day;
+  of that format whose `breakdown:id=<id>` fingerprint isn't in act-reels history. Slots (from Dec 24, 2026: 3 a day, not 5): 16:30 race, 18:30 split, 20:30 split. cheat, scam, sendto and move are retired: write no more of them. split needs 2 a day, race 1;
   each active format posts up to once a day (see the money slots), so keep at least 5 ready, and write up to 10.
 - Write new items in `items.json` (append only; ids `<format>-NN` numbered in order; copy the shape of the
   existing ones). Rules for every item:
