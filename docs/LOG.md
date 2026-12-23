@@ -50,7 +50,8 @@ Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.
   - Pass 3: 30, 31, 32, 34 PASS; split-33 FIX (its card title "Both ways" clashed with the "Both ways" riders;
     now "Two ways to split", used on all four). All 5 marked checked.
   - Lengths after trims: about 41, 41, 37, 37, 38 s.
-- Build: pushed; see the next line for the run result.
+- Build: all 5 published on the first run (index 117; 36-42 s). Stock now: split 15 (2 a day from Dec 24:
+  7+ days), race 8 (1 a day), cheat 3 and move 4 (banks). Next: race judged about Dec 28 on its 16:30 slot.
 - Open issue still open: YouTube skips the 20:30 split (`"skipped"` on split-29, Dec 23). act-reels side; not
   touched (no Buffer API calls).
 
