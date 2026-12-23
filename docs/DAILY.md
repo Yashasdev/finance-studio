@@ -71,8 +71,18 @@ Local dry run of what a day will post (renders only, posts nothing):
 - **The Bet** (`bet`, approved by Yashas Dec 23, 2026; `fs/bet.py`, scene `B.bet`): the same two characters, one goal, a silly
   forfeit and real-life weeks that swap the lead. It alternates days with race at 16:30 (race posts when no bet is ready). Every total comes
   from the episode's ledger, the lead swaps at least twice, one small habit decides it, and the last lines say which. New episodes
-  are new scenarios with the same friends (a month without delivery apps, first to clear a $500 card, the $20-a-day week). Judge
-  after 10 posts: act-reels `docs/WATCHLIST.md` item 20.
+  are new scenarios with the same friends (done: bet-02 the $20-a-day week, bet-03 the $500 card; next ideas: a month without
+  delivery apps, a rematch). Judge after 10 posts: act-reels `docs/WATCHLIST.md` item 20.
+  - **Making an episode:** add a class to `fs/bet_eps.py` (copy `Week20` or `Card500`): a ledger built with `bet.tally` (the only
+    place its amounts are typed; a period is a week, day or month), a script computed from it, and an `Episode(...)` entry in
+    `EPISODES` (which moves happen every period and when they land). `B.bet` takes the episode's words from the scene config
+    (`hook`, `plans`, `planTop`, `per`, `unit`, `names`, `habit` bag/cup, `bill`, `step`, `calm`, `big`, `sign`, `postTitle`) and
+    props from each move (`prop`: tire, check, card, bill; `label`). Unset keys fall back to episode 1, so bet-01 never changes.
+  - Add a hand re-add test and a counterfactual test to `tests/test_bet.py` (the per-episode rules test runs on its own).
+  - Look at the frames: `python -m fs.bet stills bet-NN [times]` into `out/bet/`. Check every label tells the truth (bet-03's stacks
+    are "paid off", not "paid").
+  - Blind check: dump `{"item": X.item(), "ledger": X.ledger()}` to a file and give the checker only that path. Set
+    `CHECKED` only after it passes. An unchecked episode is never built.
 - Write new items in `items.json` (append only; ids `<format>-NN` numbered in order; copy the shape of the
   existing ones). Rules for every item:
   - who it's for (`for`), who they'd send it to (`send`, starts "Send this to", names a specific person), and why

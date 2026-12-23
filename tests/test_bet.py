@@ -64,3 +64,82 @@ def test_the_last_frame_is_the_cover_and_it_joins_the_build():
     it = items.get("bet-01")
     info = build.post_info(it, {"seconds": 47.0, "music": "house-1"})
     assert it["cover_beat"] == 0 and info["format"] == "bet" and "$1,000" in info["title"] and "Not advice" in info["why"]
+
+
+# ---- every episode (fs/bet_eps.py adds them after bet-01) ------------------------------------------------------------
+import pytest  # noqa: E402
+
+from fs import bet_eps  # noqa: E402
+
+EPS = list(bet.registry().values())
+
+
+@pytest.mark.parametrize("ep", EPS, ids=lambda e: e.id)
+def test_episode_rules(ep):
+    """Nobody reaches the goal before the last period, exactly one side does then, and the lead swaps at least twice."""
+    it = ep.item()
+    goal = it["scenes"]["a"]["goal"]
+    *early, last = ep.ledger()
+    assert all(max(w["totals"]) < goal for w in early)
+    assert max(last["totals"]) >= goal > min(last["totals"])
+    assert len(bet.swaps(ep.ledger())) >= 2
+
+
+@pytest.mark.parametrize("ep", EPS, ids=lambda e: e.id)
+def test_episode_screen_and_captions_come_from_the_ledger(ep):
+    it = ep.item()
+    s = bet.timeline(it, make.rough_voices(it), make.track_for(it))["scenes"][0]   # asserts each move's running total
+    final = ep.ledger()[-1]["totals"]
+    assert {m["who"]: m["after"] for m in s["cfg"]["moves"]} == {0: final[0], 1: final[1]}
+    for e in (e for e in s["els"] if "banner" in e):
+        assert not [w for w in s["cfg"]["weeks"] if e["t"] < w["t"] < e["t"] + e["for"] - 0.01], e["banner"]
+    cfg = it["scenes"]["a"]
+    known = {cfg["goal"], *cfg["pay"]} | {int(x) for c in it["checks"] for x in re.findall(r"\d+", c)}
+    known |= {w["orders_total"] * cfg["order"] for w in ep.ledger()}          # the habit's running cost
+    for w in ep.ledger():
+        known |= set(w["totals"]) | {abs(m["amt"]) for m in w["moves"]} | {it["scenes"]["a"]["goal"] - x for x in w["totals"]}
+    text = [b.get("cap", "") for b in it["beats"]] + [e.get("banner", "") for b in it["beats"] for e in b.get("add", [])] + it["caption"]
+    for line in text:
+        for x in re.findall(r"\$([\d,]+)", line):
+            assert int(x.replace(",", "")) in known, (x, line)
+
+
+def test_week20_ledger_re_added_by_hand():
+    you = friend = 0
+    seen = []
+    for day, boba in enumerate([0, 1, 1, 1, 1, 2, 2], 1):
+        you += 20 - 8 - (25 if day == 4 else 0)
+        friend += 20 - 5 - 7 * boba
+        seen.append([you, friend])
+    assert [w["totals"] for w in bet_eps.Week20.ledger()] == seen
+    assert seen[-1] == [59, 49] and seen[5] == [47, 48]
+    assert bet.swaps(bet_eps.Week20.ledger()) == [2, 4, 7]
+
+
+def test_week20_one_fewer_boba_by_day_six_flips_it(monkeypatch):
+    W = bet_eps.Week20
+    fewer = list(W.BOBAS)
+    fewer[5] -= 1
+    monkeypatch.setattr(W, "BOBAS", fewer)
+    day6 = W.ledger()[5]["totals"]
+    assert day6[bet.FRIEND] >= W.GOAL > day6[bet.YOU]        # your friend gets there on day 6, before you
+    assert all(max(w["totals"]) < W.GOAL for w in W.ledger()[:5])
+
+
+def test_card500_ledger_re_added_by_hand():
+    """Pay (plus any extra cash), then 2% interest on what's left, rounded half up to the dollar; totals are what's paid off."""
+    owed, seen = [500, 500], []
+    extra = {1: 175, 4: 150}
+    for month in range(1, 7):
+        for k, pay in enumerate([25 + extra.get(month, 0), 100]):
+            owed[k] -= min(pay, owed[k])
+            owed[k] += int(owed[k] * 0.02 + 0.5 + 1e-9)
+        seen.append([500 - owed[0], 500 - owed[1]])
+    assert [w["totals"] for w in bet_eps.Card500.ledger()] == seen
+    assert seen[-1] == [454, 500] and bet.swaps(bet_eps.Card500.ledger()) == [3, 4, 5]
+
+
+def test_card500_fifteen_more_a_month_wins_in_month_five():
+    alt = bet_eps.Card500.ledger([40, 100])
+    assert len(alt) == 5 and alt[-1]["totals"][bet.YOU] == 500 > alt[-1]["totals"][bet.FRIEND]
+    assert len(bet_eps.Card500.ledger([35, 100])) == 6          # $10 more only ties

@@ -34,24 +34,46 @@ ORDERS = [0, 0, 0, 1, 2, 2, 2, 2, 1, 2, 4]    # friend's deliveries, week 1 on
 EXTRA = {4: [(YOU, "tire", -120)], 6: [(YOU, "refund", 300)], 8: [(FRIEND, "shift", 100), (FRIEND, "shift", 100)]}
 
 
-def ledger() -> list[dict]:
-    """One entry a week: every move (who, what, amount, their total after it), both totals, deliveries so far."""
+def tally(periods: list[tuple[int, list[tuple]]]) -> list[dict]:
+    """Any episode's ledger. periods: (habit count, [(who, what, amount) or (who, what, amount, {extra fields})]) per
+    week/month/day. One entry each: every move with its side's total after it, both totals, the habit count so far."""
     tot, orders, weeks = [0, 0], 0, []
-    for n, k in enumerate(ORDERS, 1):
+    for n, (k, ms) in enumerate(periods, 1):
         orders += k
         moves = []
-        for who, what, amt in [(FRIEND, "left", LEFT - ORDER * k), (YOU, "auto", AUTO), *EXTRA.get(n, [])]:
+        for who, what, amt, *more in ms:
             tot[who] += amt
-            moves.append({"who": who, "what": what, "amt": amt, "after": tot[who]})
+            moves.append({"who": who, "what": what, "amt": amt, "after": tot[who], **(more[0] if more else {})})
         weeks.append({"week": n, "orders": k, "orders_total": orders, "moves": moves, "totals": list(tot)})
     return weeks
+
+
+def ledger() -> list[dict]:
+    """Episode 1, one entry a week: every move (who, what, amount, their total after it), both totals, deliveries so far."""
+    return tally([(k, [(FRIEND, "left", LEFT - ORDER * k), (YOU, "auto", AUTO), *EXTRA.get(n, [])]) for n, k in enumerate(ORDERS, 1)])
 
 
 CHECKED = {"by": "blind subagent", "date": "2026-12-23", "notes": "PASS: every total, lead change and the two-fewer-deliveries line recomputed."}   # only after a separate blind check
 
 
+class Episode:
+    """What the shared timeline and soundtrack need to know about one episode. regular: the moves that happen every
+    period, with when they land after the period starts (lag(move, period) in seconds); every other move is an event,
+    placed by its beat's `extra` fraction. hit / bell: event kinds that get the crash or the bell."""
+
+    def __init__(self, id, ledger, item, regular, lag, hit=("tire",), bell=("refund",)):
+        self.id, self.ledger, self.item, self.regular, self.lag, self.hit, self.bell = id, ledger, item, set(regular), lag, set(hit), set(bell)
+
+
+def registry() -> dict[str, Episode]:
+    from fs import bet_eps
+    one = Episode(ID, ledger, lambda: item(), {"left", "auto"},
+                  lambda m, w: 0.12 + (0.1 * w["orders"] if m["what"] == "left" else 0))
+    return {e.id: e for e in [one, *bet_eps.EPISODES]}
+
+
 def episodes() -> list[dict]:
-    return [item()]
+    return [e.item() for e in registry().values()]
 
 
 def leader(totals: list[int]) -> int | None:
@@ -168,7 +190,8 @@ def item() -> dict:
 
 def timeline(it: dict, voices: list[np.ndarray], track: str) -> dict:
     """make.timeline, then every week element is filled from the ledger with absolute times for each move."""
-    L = {w["week"]: w for w in ledger()}
+    ep = registry()[it["id"]]
+    L = {w["week"]: w for w in ep.ledger()}
     gap, tail, make.GAP, make.TAIL = make.GAP, make.TAIL, 0.12, 1.0   # shorter breaths than the studio's cards
     try:
         tl = make.cards_timeline(it, voices, track)
@@ -189,15 +212,15 @@ def timeline(it: dict, voices: list[np.ndarray], track: str) -> dict:
         span = beat["end"] - beat["start"]
         if e.get("only") != YOU:
             weeks.append({"t": t, "week": e["wk"]})
-        plain = 0
+        seen: dict[str, int] = {}
         for m in w["moves"]:
             if "only" in e and m["who"] != e["only"]:
                 continue
-            if m["what"] in ("left", "auto"):
-                at = t + (span * e["late"] if "late" in e else 0.12 + (0.1 * w["orders"] if m["what"] == "left" else 0))
-            else:
-                at = beat["start"] + span * e["extra"] + 0.4 * plain if m["what"] == "shift" else beat["start"] + span * e["extra"]
-                plain += 1
+            if m["what"] in ep.regular:
+                at = t + (span * e["late"] if "late" in e else ep.lag(m, w))
+            else:                                      # repeats of one event in a period (two shifts) land 0.4 s apart
+                at = beat["start"] + span * e["extra"] + 0.4 * seen.get(m["what"], 0)
+                seen[m["what"]] = seen.get(m["what"], 0) + 1
             moves.append({**m, "week": e["wk"], "t": round(at, 3), "dur": e.get("climb", 0.35)})
         if e.get("only") != YOU:
             base = w["orders_total"] - w["orders"]
@@ -236,11 +259,12 @@ def soundtrack(it: dict, tl: dict, voices: list[np.ndarray], track: str, path: P
         add(v / (np.abs(v).max() or 1) * 0.9, b["start"], 1.0)
         voiced[int(b["start"] * SR): int(b["start"] * SR) + len(v)] = True
     c, els = tl["scenes"][0]["cfg"], tl["scenes"][0]["els"]
+    ep = registry()[it["id"]]
     for m in c["moves"]:
-        if m["what"] == "tire":
+        if m["what"] in ep.hit:
             add(sound.whoosh(rng, 0.5), m["t"] - 0.5, 0.16)
             add(sound.impact(rng), m["t"], 0.34)
-        elif m["what"] == "refund":
+        elif m["what"] in ep.bell:
             add(sound.whoosh(rng, 0.4), m["t"] - 0.45, 0.12)
             add(sound.bell(), m["t"], 0.2)
         elif m["dur"] > 1:
@@ -264,12 +288,16 @@ def soundtrack(it: dict, tl: dict, voices: list[np.ndarray], track: str, path: P
     sf.write(path, buf / (np.abs(buf).max() or 1) * 0.9, SR)
 
 
+def vdir(it: dict) -> Path:
+    return OUT / "voice" if it["id"] == ID else OUT / it["id"] / "voice"
+
+
 def load_all(it: dict) -> tuple[list[np.ndarray], bool]:
-    meta = OUT / "voice" / "meta.json"
+    meta = vdir(it) / "meta.json"
     if meta.exists():
         m = json.loads(meta.read_text())
         if [x.get("say") for x in m] == [b["say"] for b in it["beats"]]:
-            return [make.load(OUT / "voice" / x["file"]) for x in m], True
+            return [make.load(vdir(it) / x["file"]) for x in m], True
     return make.rough_voices(it), False
 
 
@@ -292,32 +320,36 @@ def stills(tl: dict, times: list[float], prefix: str = "s") -> list[str]:
 
 
 def main() -> None:
+    """python -m fs.bet <cmd> [bet-NN] [times...]; the episode defaults to bet-01."""
     cmd, args = sys.argv[1], sys.argv[2:]
-    it = item()
+    eid = args.pop(0) if args and args[0].startswith("bet-") else ID
+    ep = registry()[eid]
+    it = ep.item()
+    pre = "" if eid == ID else eid + "-"
     if cmd == "ledger":
-        for w in ledger():
-            print(w["week"], w["totals"], f"orders {w['orders_total']}", [(m["who"], m["what"], m["amt"]) for m in w["moves"]])
-        print("lead swaps in weeks", swaps(ledger()))
+        for w in ep.ledger():
+            print(w["week"], w["totals"], f"habit {w['orders_total']}", [(m["who"], m["what"], m["amt"]) for m in w["moves"]])
+        print("lead swaps in", swaps(ep.ledger()))
         return
     if cmd == "script":
         print("\n".join(b["say"] for b in it["beats"]))
         return
     if cmd == "voice":
         from fs.voice import voice
-        meta = voice(it, OUT / "voice")
-        (OUT / "voice" / "meta.json").write_text(json.dumps([{**m, "say": b["say"]} for m, b in zip(meta, it["beats"])], indent=1))
+        meta = voice(it, vdir(it))
+        (vdir(it) / "meta.json").write_text(json.dumps([{**m, "say": b["say"]} for m, b in zip(meta, it["beats"])], indent=1))
         return
     voices, real = load_all(it)
     track = make.track_for(it)
     tl = timeline(it, voices, track)
     print("real voice" if real else "stand-in voice", tl["total"], track, [b["start"] for b in tl["beats"]])
     if cmd == "stills":
-        print(stills(tl, [float(x) for x in args] or [b["end"] - 0.05 for b in tl["beats"]]))
+        print(stills(tl, [float(x) for x in args] or [b["end"] - 0.05 for b in tl["beats"]], pre + "s"))
         return
     if cmd == "safe":
-        print(stills(tl, [k / 4 for k in range(int(tl["total"] * 4))], "safe") or "safe area clean")
+        print(stills(tl, [k / 4 for k in range(int(tl["total"] * 4))], pre + "safe") or "safe area clean")
         return
-    print(make.render(ID, OUT / "voice" if real else None, OUT / f"{ID}.mp4"))
+    print(make.render(eid, vdir(it) if real else None, OUT / f"{eid}.mp4"))
 
 
 if __name__ == "__main__":

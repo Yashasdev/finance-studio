@@ -12,9 +12,31 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | split at 18:30 too (replaces move) | Dec 21 | what 18:30 posted Dec 5-20 (move: IG 112, TikTok 183) and the 20:30 split | after 10 posts / 14 days (about Jan 4) |
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 22: 6 posts with data, IG 138, TikTok 190, level with the quiz) |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
-| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (needs new episodes; race fills in until then) |
+| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (3 episodes ready: bet-01..03; race fills in when none is) |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-23 (The Bet: episodes 2 and 3)
+
+- `B.bet` and `fs/bet.py` generalised. Episode words, plan cards, period unit, labels, habit icon and props now come from
+  the scene config and the moves; bet-01's values are the defaults. Proof that bet-01 is unchanged: same build hash
+  (58513169a033, so no rebuild) and all 519 frames (every 0.1 s) pixel-identical before and after.
+- New episodes in `fs/bet_eps.py`, same two friends:
+  - **bet-02, the $20-a-day week:** first to $50 saved. The friend skips boba on day 1, then $7 bobas add up (8 = $56)
+    against your one $25 pizza night. The lead changes on days 2, 4 and 7; the friend ends $1 short, and one fewer boba by
+    day 6 would have won it.
+  - **bet-03, the $500 card:** first to pay it off, 2% a month. You pay the $25 minimum plus birthday and tax-refund cash;
+    the friend autopays $100. The lead changes in months 3, 4 and 5; the friend clears it in month 6, you still owe $46, and
+    $15 more a month would have won in month 5.
+- Blind checks (Opus, one per episode): both FIX, then PASS.
+  - bet-02: "boba every day" was false (no boba on day 1); "a $7 boba" read as one a day.
+  - bet-03: the why line credited "the same every month" when total paid in decided it ($500 vs $450); the ask set autopay
+    against the minimum.
+- Frames reviewed at every beat and in the final renders. Fixed along the way:
+  - the count-up landed on $60 instead of $59 (now ends on the exact ledger total);
+  - "You paid $194" (now "You paid off": $200 paid minus $6 interest).
+- Slot: 16:30 every other day. bet-01 Dec 27, bet-02 Dec 29, bet-03 Dec 31. Next episode ideas: a month without
+  delivery apps, a rematch.
 
 ## 2026-12-23 (daily run, Wednesday)
 
