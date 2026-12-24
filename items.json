@@ -18627,5 +18627,343 @@
    "date": "2026-12-23",
    "notes": "PASS after fixes: title/hook 'could pay more'; red/ok styling removed; 'one pot is a rule' became 'neither is the rule'; both options side by side."
   }
+ },
+ {
+  "id": "split-35",
+  "format": "split",
+  "series": "ROOMMATE MATH #35",
+  "speed": 0.92,
+  "for": "roommates who share groceries",
+  "title": "Shared groceries, but your roommate eats at home twice as much",
+  "hook": "$360 of shared groceries. Your roommate ate 40 meals at home. You ate 20.",
+  "send": "Send this to the roommate who eats at home twice as much as you.",
+  "ask": "Split groceries evenly, or by meals? 👇",
+  "caption": [
+   "Example: $360 of shared groceries in a month. One roommate ate 40 meals at home, the other 20.",
+   "Even split: $180 each.",
+   "By meals: 60 meals, so $6 a meal. 40 meals is $240, 20 meals is $120.",
+   "This assumes the meals cost about the same.",
+   "Use it with your own numbers: the bill divided by all the meals, times your meals. Or split it evenly. Either way works if you agree first.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Groceries: *$360 a month.*",
+    "people": [
+     {
+      "name": "Roommate",
+      "sub": "40 meals at home",
+      "num": "?"
+     },
+     {
+      "name": "You",
+      "sub": "20 meals at home",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next grocery run.",
+    "who": [
+     "Group chat",
+     "Best friend",
+     "Roommate"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Three hundred sixty dollars of shared groceries. Your roommate ate forty meals at home this month. You ate twenty.",
+    "cap": "*$360* of groceries. *40 meals* vs *20 meals.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split evenly, you each pay a hundred eighty.",
+    "cap": "Even split: *$180 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$180",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$180",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Or split it by meals. Sixty meals in all, so each meal cost six dollars.",
+    "cap": "By meals: *$360 ÷ 60 meals = $6 a meal.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "By meals? **$6 a meal**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Forty meals is two hundred forty dollars for your roommate. Twenty meals is a hundred twenty for you.",
+    "cap": "*$240* for 40 meals. *$120* for 20 meals.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$240",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$120",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "So splitting evenly costs you sixty dollars more a month, and saves your roommate sixty.",
+    "cap": "Even split: *$60 more* for you, *$60 less* for your roommate.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$180* each",
+      "at": 0.1
+     },
+     {
+      "step": "By meals: *$240* roommate · *$120* you",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: divide the bill by all the meals, then pay for your meals. Or split it evenly. Just agree first.",
+    "cap": "*Bill ÷ all meals × your meals.* Or split it evenly.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the roommate who eats at home twice as much as you.",
+    "cap": "*Send this* to the roommate who eats at home twice as much.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "40 + 20 == 60",
+   "360 / 2 == 180",
+   "360 / 60 == 6",
+   "40 * 6 == 240",
+   "20 * 6 == 120",
+   "240 + 120 == 360",
+   "180 - 120 == 60",
+   "240 - 180 == 60"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-24",
+   "notes": "PASS: all math correct, both options with both people's numbers; added 'assumes the meals cost about the same' to the caption."
+  }
+ },
+ {
+  "id": "split-36",
+  "format": "split",
+  "series": "ROOMMATE MATH #36",
+  "speed": 0.92,
+  "for": "friends who split pizza",
+  "title": "Four friends, three pizzas, one friend ate 9 slices",
+  "hook": "Four friends, three pizzas, $60. One friend ate nine slices. The other three ate five each.",
+  "send": "Send this to the friend who ate nine slices.",
+  "ask": "Even split, or pay by the slice? 👇",
+  "caption": [
+   "Example: three pizzas, 8 slices each, $60 delivered with everything. Four friends: one ate 9 slices, three ate 5 each.",
+   "Even split: $15 each.",
+   "By the slice: 24 slices, so $2.50 a slice. 9 slices is $22.50, 5 slices is $12.50.",
+   "Use it with your own numbers: the total divided by the slices, times your slices. Or split it evenly. Either way works if the group agrees first.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Three pizzas. *$60.*",
+    "people": [
+     {
+      "name": "Ate 9 slices",
+      "sub": "1 friend",
+      "num": "?"
+     },
+     {
+      "name": "Ate 5 slices",
+      "sub": "each, 3 friends",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next pizza night.",
+    "who": [
+     "Group chat",
+     "Best friend",
+     "Roommate"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Four friends, three pizzas, sixty dollars. One friend ate nine slices. The other three ate five each.",
+    "cap": "*$60.* One friend ate *9 slices.* Three ate *5 each.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split evenly: fifteen dollars each.",
+    "cap": "Even split: *$15 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$15",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$15",
+      "at": 0.5
+     }
+    ]
+   },
+   {
+    "say": "Or pay by the slice. Three pizzas, eight slices each, is twenty-four slices. Sixty dollars over twenty-four slices is two fifty a slice.",
+    "cap": "By the slice: *$60 ÷ 24 slices = $2.50 a slice.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Per slice? **$2.50**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "Nine slices is twenty-two fifty. Five slices is twelve fifty.",
+    "cap": "*$22.50* for 9 slices. *$12.50* for 5.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$22.50",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$12.50",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "So the even split saves the nine-slice friend seven fifty, and costs each of the others two fifty more.",
+    "cap": "Even split: *$7.50 less* for 9 slices, *$2.50 more* for each of the others.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$15* each",
+      "at": 0.1
+     },
+     {
+      "step": "By the slice: *$22.50* for 9 · *$12.50* for 5",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: divide the total by the slices, then pay for your slices. Or split it evenly. Just agree first.",
+    "cap": "*Total ÷ slices × your slices.* Or split it evenly.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who ate nine slices.",
+    "cap": "*Send this* to the friend who ate 9 slices.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "9 + 3 * 5 == 24",
+   "3 * 8 == 24",
+   "60 / 4 == 15",
+   "60 / 24 == 2.5",
+   "9 * 2.5 == 22.5",
+   "5 * 2.5 == 12.5",
+   "22.5 + 3 * 12.5 == 60",
+   "22.5 - 15 == 7.5",
+   "15 - 12.5 == 2.5"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example ($60 is the stated all-in delivered total) and each split is presented as one option people use, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-24",
+   "notes": "PASS: all math correct (24 slices, $2.50 a slice), both sides' numbers shown, $60 stated as all-in."
+  }
  }
 ]
