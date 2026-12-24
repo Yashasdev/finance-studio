@@ -54,7 +54,7 @@ Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.
   Lengths: split-35 36.8 s, split-36 35.5 s, split-37 40.2 s. Tests: 32 passed.
 - Lesson for writing splits: two of today's six drafts died on the same thing as Dec 23's second passes. The last
   two beats (the recap and the "with your own numbers" line) must show both options on screen, not just say them.
-- Stock after today: split 15 (7.5 days), race 7, bet 3.
+- Stock after today: split 16 (8 days; split-18 and split-37 post next), race 7, bet 3. Build `f9bb78c` green.
 
 ### Weekly research (Thursday): `~/virality-research/finance-weekly-2026-12-24.md` (Sonnet subagent, 13 channels, TikTok, logged out)
 
