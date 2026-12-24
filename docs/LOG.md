@@ -13,8 +13,83 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 22: 6 posts with data, IG 138, TikTok 190, level with the quiz) |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
 | The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (3 episodes ready: bet-01..03; race fills in when none is) |
+| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); 2 so far (split-18, split-37) |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-24 (daily run, Thursday: weekly research + experiment)
+
+- Numbers (Tracker Dec 23 18:10 UTC; today's not in yet). Day-1 medians, last 14 days (IG / TikTok views):
+  - split (12): IG 374, TikTok 263, YouTube 76. No new hit; split-21/22 (Dec 22) 212 and 179 IG at under a day.
+  - race (8): IG 138, TikTok 190. race on Dec 22 14:30 got 376 IG (2.7x race's median, under the 1,000 floor: not a hit).
+  - Retired, for reference: cheat IG 82, move 116, scam 110, sendto 111. Quiz baseline IG 137.5, TikTok 182.5.
+- Followers: Instagram 44, TikTok 17, YouTube 2 (63). No milestone, no text.
+- Schedule from today (the Dec 24 reset): 16:30 race (+YouTube), 18:30 split, 20:30 split (+YouTube); from Dec 27 16:30
+  alternates The Bet and race. Nothing to judge today (race about Dec 28, 18:30 split about Jan 4).
+- Stock before writing (published, not in history, today's posts recorded): split 13 (6.5 days), race 7, bet 3
+  (Dec 27/29/31), cheat 3 and move 4 (retired). Enough everywhere; wrote splits only, per the fewer-and-better direction.
+- Items written (each hands over a reusable rule with both people's numbers):
+  - split-35 groceries by meals ($360, 40 vs 20 meals: $240 / $120 vs $180 each). split-36 pizza by the slice ($60,
+    24 slices, one friend ate 9: $22.50 / $12.50 vs $15). Blind check (Opus): both PASS (added "assumes the meals cost
+    about the same"). Committed `4fcb376`; built and published.
+  - A carpool split (gas by days in the car) was dropped. Check 1 caught a real flaw: counting the driver's solo days
+    made the rider pay more than the driver on shared days. After the fix, check 2 still disputed the wording, so the
+    rule says drop it. It was never committed. (Its id was reused below.)
+  - Winter experiment (below), three drafts:
+    - A New Year's Eve party settle-up ($260, $65 each vs the host covering $200).
+    - The space-heater electric bill ($150 vs the usual $90: $105 / $45 vs $75 each).
+    - The ski-weekend friend who doesn't ski ($840: $230 / $150 vs $210 each).
+  - Check 1: all math right; all three FIX.
+    - Party: "call it even" sounded like the even split; "whoever spent less pays the difference" was unclear.
+    - Heater: "runs a space heater all night" contradicts USFA and CPSC (turn heaters off when sleeping); now "for
+      hours every evening". The weather caveat is now spoken.
+    - Ski: "Skiers" became "Each skier"; "$80 lift tickets" became "$80 each in lift tickets".
+  - Check 2 (a fresh Opus agent):
+    - **Ski PASS**, published as **split-37**.
+    - Party and heater FIX again: their recap captions showed only one method while the voice offered both.
+      Both dropped under the disputed-twice rule and never committed. Both ideas are fine to rewrite from scratch
+      with the recap card showing both options.
+  - split-18 (New Year's Eve hosting, in stock) tagged `season` until Dec 31, so it can't post after the holiday.
+- Layout: looked at stills of every draft; shortened labels that ran into the house outline and headers that wrapped.
+  Lengths: split-35 36.8 s, split-36 35.5 s, split-37 40.2 s. Tests: 32 passed.
+- Lesson for writing splits: two of today's six drafts died on the same thing as Dec 23's second passes. The last
+  two beats (the recap and the "with your own numbers" line) must show both options on screen, not just say them.
+- Stock after today: split 15 (7.5 days), race 7, bet 3.
+
+### Weekly research (Thursday): `~/virality-research/finance-weekly-2026-12-24.md` (Sonnet subagent, 13 channels, TikTok, logged out)
+
+Top 3 lessons:
+1. **Friend bets for the new year are the biggest mover.** @nolledge's gym bet 1.5M (70x its median, 5.45% shares) and a
+   quit-smoking bet 709.7K; its friend-worded posts have a 107.6K median vs 12K for the rest (followers 39K to 48.2K).
+   That is The Bet's shape, which starts Dec 27; nothing to change before its own 10-post test.
+2. **2027 savings tables broke out on small accounts** (830K, 416K, 346K, 168K, 133K). Our only table slot (cheat) is
+   retired and a new slot needs Yashas's review, so not taken up this week.
+3. **Winter wording drives two-path videos.** smarterchoicevs's 3 winter-worded posts: 674K median vs 11.8K for its other
+   27 (followers 3,243 to 5,666). Rests on 3 posts and was never shown for a split, so it is an inference. That is this
+   week's experiment.
+Also: smarterchoicevs's "YOU DECIDE" template has faded (6.9K vs 14.1K), and money.lied's median fell again (1,275 to
+690). Templates wear out within weeks, so keep varying the situation. No fast-growing faceless split, scam-warning or
+forfeit channel turned up. No instructions to the researcher found in any content.
+
+### Experiment of the week: winter splits posted first (`season`)
+
+- What: split items about this season (New Year's Eve, the winter electric bill, ski trips) carry
+  `"season": {"name": "winter", "until": date}`. `fs/build.py` lists in-season items right after a hit's sequels, so they
+  post next while they are timely, and leaves them out after `until` (republishing index.json when the order changes),
+  so a holiday split never posts out of season. `season` is caption-only, so tagging doesn't trigger a rebuild. 3 new
+  tests. Not a new format, series or slot: the same split videos, timed to the season.
+- Seasonal posts so far: split-18 (New Year's Eve hosting, until Dec 31) and split-37 (ski weekend, until Feb 28).
+  Both post next. Daily runs add winter splits (heater bill and party settle-up rewritten, snow-day delivery,
+  holiday travel, winter break) to reach 10.
+- Compared with: the non-seasonal splits in the same 18:30/20:30 slots over the 2 weeks before (IG day-1 median 374,
+  TikTok 263) and the non-seasonal splits posted during the experiment. Judge on 10 seasonal posts / 14 days (about
+  Jan 7): keep (write a share of splits to the season) if the IG median is 1.5x the non-seasonal splits' or shares per
+  reach are higher; stop if lower on both. Daily runs keep writing winter splits until 10 have posted.
+- Last week's losers to retire: none live (cheat already retired Dec 23; race is judged about Dec 28).
+
+### Ideas (competitor study)
+
+- Thursday: the weekly pass above stands in for the daily 2-3 account check.
 
 ## 2026-12-23 (The Bet: episodes 2 and 3)
 
@@ -335,69 +410,6 @@ Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.
   income?" (117K, 0.7%). For us: the 5 s page gets views and comments, not shares; the share driver across all
   three is the partner income split.
 - No instructions found in any fetched caption or title.
-
-## 2026-12-13 (daily run, Sunday: weekly research and experiment)
-
-- Numbers: the Tracker ran Dec 13 03:14 UTC. Medians at 1 day (IG / TikTok views), Dec 4-11 posts:
-  - split (4): IG 138, TikTok 522. **Hit: split-04 (the driver paid for all the gas, Dec 11) got 1,197 IG views on
-    1,059 reach**, 9x the format's median and our best IG post yet (1 share, 1 save, 14.2 s watched of 31 s). TikTok
-    352. [split-04 on IG](https://www.instagram.com/reel/Dg1IO5gvsFJ/).
-  - move (7): IG 113, TikTok 183. move-07 (the busy coffee shop that loses money) 165 IG / 394 TikTok, 10.9 s watched.
-  - scam (6): IG 70, TikTok 116, YouTube 97. No shares.
-  - cheat (8): IG 64, TikTok 106. 2 shares on 523 reach. cheat-08 (FDIC sign) 52 IG.
-  - sendto (6): IG 62, TikTok 112, YouTube 34. No shares on 370 reach.
-- Dec 12's 12:30 cheat post was skipped: Daily Reels failed at 01:34 UTC on a date-bound test (test_rerender) in every
-  brand, and the 19:43 retry ran past 12:30. Fixed elsewhere (the Dec 13 08:40 run passed). cheat-09 posted today.
-- Followers: Instagram 40, TikTok 16, YouTube 2 (58, flat; next milestone 100). No text (no 10K post, no milestone).
-- Stock before today (published, not posted): split 7, move 5, cheat 5, scam 4 and sendto 3 (alternating at 16:30).
-- Wrote 9, kept 9:
-  - split-14 and split-15, the hit's two sequels (`priority`, so they post Dec 14 and 15): gas vs snacks on a road
-    trip for two ($110, $55 each, the snack friend still owes $25); and the cabin dropout ($1,200 for four, one drops
-    out: they still pay $300, the other three pay $400, or find someone; "none of these is the rule").
-  - move-15: why stores love selling gift cards (paid at sale, some never fully spent, CARD Act 5-year rule). Holiday
-    timing. move-16: why a bank pays $200 to open an account (the deposit-loan gap, the fine print, a bonus usually
-    counts as income).
-  - race-01 to race-05, the new experiment (below).
-- Blind checks (two separate subagents) recomputed every number (all right). Fixes:
-  - split-15: "Neither" became "None of these" (three options).
-  - move-15: "many shoppers spend more than the card" softened to "some" (only industry surveys). A dead FTC link and a
-    CFPB link that redirected off-claim were replaced with the Reg E text, FDIC 2024 and a CFPB blog post.
-  - move-16: three off-claim sources replaced (St. Louis Fed, IRS Pub 550, CFPB monthly fees, Reg DD).
-  - race-01: "after fifty weeks" became "with your fiftieth deposit", and $1,040 is "over 52 weeks" (2027 has 53
-    Fridays).
-  - move-16's audience banner shortened (it was near the overflow width).
-- Layout: checked stills of split-14, split-15, move-16, race-01, race-02. Tests: 11 passed (safe area plus two new
-  race tests).
-
-### Weekly research (Dec 13) and this week's experiment
-
-Full pass: `~/virality-research/finance-weekly-2026-12-13.md` (15 accounts, 9 new; it doubles as today's
-competitor study). Top 3 lessons:
-1. Income-gap splits ("50/50 isn't fair if you don't earn the same") broke out on five accounts: 576K at 5.31% shares,
-   329.6K at 2.59% on a 9-day-old account's 7th post. Posts that give the whole split system beat "who pays for X?"
-   dilemmas (13K vs 1.1K median on one account). For us: keep writing income splits and full-system endings in `split`.
-2. **Race Your Friend:** two friends racing to a savings goal got the best share rates measured in two weeks: 303.8K
-   at 3.55% shares and 3.42% saves, its sequel 46K at 3.66%; last week's "savings challenge for two" 550K at 1.89%.
-3. 5-8 s still Cheat Sheet pages: 46.7K median, 7 of 30 posts at 3x+ on one account; another account's 3x posts are all
-   6-8 s stills. Our cheat is watched 2-6 s. Candidate for the cheat slot when cheat is judged Dec 18.
-- Runner-up topic: "money you're owed" (4 accounts, 180K-425K at 0.97-3.1% shares). Fed-hike news did worse.
-- No instructions found in any fetched page, caption or bio (the researcher closed two TikTok login pop-ups with
-  "Skip"; nothing logged into).
-
-**Experiment: Race Your Friend (`race`) at 14:30 daily from Dec 15, Instagram and TikTok only.**
-- What: a new `race` scene in `fs/stage.html` (a cream card, two lanes with running totals and bars toward a goal flag,
-  a clock line, a winner tag). Each item is two example savings plans and one lesson: $100 a month beats $20 a week
-  (yearly totals), a head start vs a bigger weekly amount, save first vs save what's left, packed lunch, the
-  $1-more-each-week challenge. Ends "Send this to the friend you'd race". Timed for New Year resolutions.
-- Compared with: the sendto format (the send-to-a-friend format it would replace at 16:30: IG median 62, 0 shares)
-  and the quiz baseline (IG ~140, 0.08% shares/reach). Judged on shares per reach and views after 10 posts / 14 days
-  (about Dec 28).
-- Schedule change: act-reels PR (new `race` subject and the 14:30 slot); merged only with tests passing.
-- Retired: none. Last week's experiment (split) is winning; scam/sendto/cheat are judged Dec 18.
-- Shipped: both builds published everything (index has 71). act-reels PR #136 merged (728 tests passed). A local dry run
-  of Dec 15 picks race-01 at 14:30 and split-14 at 20:30.
-- Stock after today: split 9 (the 2 sequels first), move 7, race 5, cheat 5, scam 4 and sendto 3 (alternating at
-  16:30: 7 days). Next run: more race items (only 5) and sendto/scam for 16:30.
 
 ## Ideas
 

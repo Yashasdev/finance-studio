@@ -11773,6 +11773,10 @@
    "by": "blind subagent",
    "date": "2026-12-17",
    "notes": "PASS. 'about 1.7%' kept on screen (~1.7%)."
+  },
+  "season": {
+   "name": "winter",
+   "until": "2026-12-31"
   }
  },
  {
@@ -18964,6 +18968,178 @@
    "by": "blind subagent",
    "date": "2026-12-24",
    "notes": "PASS: all math correct (24 slices, $2.50 a slice), both sides' numbers shown, $60 stated as all-in."
+  }
+ },
+ {
+  "id": "split-37",
+  "format": "split",
+  "series": "ROOMMATE MATH #37",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-02-28"
+  },
+  "for": "friends planning a ski trip",
+  "title": "Ski weekend: three friends ski, one doesn't. Split it all evenly?",
+  "hook": "A $600 cabin for a ski weekend. Three friends need $80 each in lift tickets. One friend doesn't ski.",
+  "send": "Send this to the friend who's coming to the ski trip but not skiing.",
+  "ask": "Split it all evenly, or pay for your own tickets? 👇",
+  "caption": [
+   "Example: four friends, a $600 cabin, and $80 in lift tickets for each of the three who ski. Total: $840.",
+   "Split it all evenly: $210 each.",
+   "Cabin evenly, tickets by who uses them: $150 for the friend who doesn't ski, $230 for each skier.",
+   "Use it with your own numbers: split what you all share evenly, and pay for what only you use. Or split it all evenly. Either way works if the group agrees first.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Cabin *$600.* Lift tickets *$80.*",
+    "people": [
+     {
+      "name": "Each skier",
+      "sub": "3 friends",
+      "num": "?"
+     },
+     {
+      "name": "Doesn't ski",
+      "sub": "1 friend",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you book.",
+    "who": [
+     "Group chat",
+     "Best friend",
+     "Roommate"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "A six hundred dollar cabin for a ski weekend. Three friends need eighty dollars each in lift tickets. One friend doesn't ski.",
+    "cap": "Cabin *$600.* Lift tickets *$80* each for 3. One friend *doesn't ski.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Eight hundred forty dollars in all. Split evenly: two hundred ten each.",
+    "cap": "*$840* in all. Even split: *$210 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split? **$840 ÷ 4**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$210",
+      "at": 0.5
+     },
+     {
+      "who": 1,
+      "num": "$210",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Or split the cabin evenly, a hundred fifty each, and each skier pays for their own ticket.",
+    "cap": "Cabin evenly: *$150 each.* Tickets by who skis.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Cabin? **$150 each**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "That's two hundred thirty for each skier, and a hundred fifty for the friend who doesn't ski.",
+    "cap": "Each skier: *$230.* Doesn't ski: *$150.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$230",
+      "at": 0.3
+     },
+     {
+      "who": 1,
+      "num": "$150",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "So the even split costs the non-skier sixty dollars more, and saves each skier twenty.",
+    "cap": "Even split: *$60 more* for the non-skier, *$20 less* per skier.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$210* each",
+      "at": 0.1
+     },
+     {
+      "step": "Own tickets: *$230* skier · *$150* non-skier",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: split what you all share evenly, and pay for what only you use. Or split it all evenly. Just agree first.",
+    "cap": "*Split what you share. Pay for what's only yours.* Or all evenly.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend who's coming to the ski trip but not skiing.",
+    "cap": "*Send this* to the friend who's not skiing.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "600 + 3 * 80 == 840",
+   "840 / 4 == 210",
+   "600 / 4 == 150",
+   "150 + 80 == 230",
+   "3 * 230 + 150 == 840",
+   "210 - 150 == 60",
+   "230 - 210 == 20",
+   "3 * 20 == 60"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example (lift ticket prices vary widely) and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-24",
+   "notes": "PASS on the second check after fixes: 'Each skier' label (was 'Skiers' with one amount), '$80 each in lift tickets' (was '$80 lift tickets', read as per day). Math right; both options with both sides' numbers. Drafted as split-39."
   }
  }
 ]

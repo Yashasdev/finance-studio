@@ -83,6 +83,11 @@ Local dry run of what a day will post (renders only, posts nothing):
     are "paid off", not "paid").
   - Blind check: dump `{"item": X.item(), "ledger": X.ledger()}` to a file and give the checker only that path. Set
     `CHECKED` only after it passes. An unchecked episode is never built.
+- **Seasonal items (experiment from Dec 24, 2026; LOG "Live experiments"):** an item about this season or a holiday carries
+  `"season": {"name": "winter", "until": "YYYY-MM-DD"}`. The build lists in-season items right after a hit's sequels, so they post
+  next, and leaves them out after `until`, so a holiday split never posts late. Until 10 winter splits have posted (about
+  Jan 7), make at least 1 in 3 new splits a winter one (the heater bill, the New Year's party settle-up, holiday travel, a snow
+  day). Their recap and "with your own numbers" beats must show BOTH options on screen; that was why the Dec 24 drafts were dropped.
 - Write new items in `items.json` (append only; ids `<format>-NN` numbered in order; copy the shape of the
   existing ones). Rules for every item:
   - who it's for (`for`), who they'd send it to (`send`, starts "Send this to", names a specific person), and why

@@ -16,6 +16,7 @@ import json
 import subprocess
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 from fs import items as I
@@ -25,7 +26,7 @@ OUT = ROOT / "out"
 RELEASE = "videos"
 REPO = "Yashasdev/finance-studio"
 BUILD = 2  # raise to rebuild every published video
-CAPTION_ONLY = ("send", "ask", "caption", "hook", "title", "checked", "facts")
+CAPTION_ONLY = ("send", "ask", "caption", "hook", "title", "checked", "facts", "season")
 
 
 def item_hash(it: dict) -> str:
@@ -66,10 +67,27 @@ def post_info(it: dict, result: dict) -> dict:
             "sources": [f["source"] for f in it.get("facts", [])]}
 
 
+def today() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def in_season(it: dict, day: str) -> bool:
+    """An item with "season": {"name": ..., "until": "YYYY-MM-DD"} is only listed through that day."""
+    return not it.get("season") or day <= it["season"]["until"]
+
+
+def listing_order(items: list[dict], day: str) -> list[dict]:
+    """Posting order: a hit's sequels ("priority": true) first, then in-season items (they only make sense this
+    week), then everything else in items.json order. Items past their season are left out, so they never post."""
+    live = [i for i in items if in_season(i, day)]
+    pri = [i for i in live if i.get("priority")]
+    sea = [i for i in live if i.get("season") and not i.get("priority")]
+    return pri + sea + [i for i in live if not i.get("priority") and not i.get("season")]
+
+
 def publish_index(items: list[dict], index: dict[str, dict]) -> None:
-    # a hit's sequels ("priority": true) go first, so the poster (oldest unposted of a format) takes them next
-    ordered = [i for i in items if i.get("priority")] + [i for i in items if not i.get("priority")]
-    listing = [index[i["id"]] for i in ordered if i["id"] in index]
+    # the poster (oldest unposted of a format) takes the first unposted entry of a format in this order
+    listing = [index[i["id"]] for i in listing_order(items, today()) if i["id"] in index]
     OUT.mkdir(exist_ok=True)
     (OUT / "index.json").write_text(json.dumps(listing, indent=1, ensure_ascii=False))
     gh("release", "upload", RELEASE, "-R", REPO, "--clobber", str(OUT / "index.json"))
@@ -83,7 +101,7 @@ def main() -> None:
     a = ap.parse_args()
     items = I.load()
     only = {x for x in a.only.split(",") if x}
-    want = [i for i in items if I.publishable(i) and (not only or i["id"] in only)]
+    want = [i for i in items if I.publishable(i) and in_season(i, today()) and (not only or i["id"] in only)]
     for i in items:
         if i.get("checked") and I.problems(i):
             print(f"::error::{i['id']} has problems: {I.problems(i)}")
@@ -100,7 +118,8 @@ def main() -> None:
     build = [i for i in want if index.get(i["id"], {}).get("hash") != item_hash(i)][: a.max]
     print(f"{len(items)} items, {len(want)} checked, {len(index)} published, building {[i['id'] for i in build]}")
     if not build:
-        if refreshed:
+        # republish when captions changed or the order did (a season started or ended)
+        if refreshed or [i["id"] for i in listing_order(items, today()) if i["id"] in index] != list(index):
             publish_index(items, index)
         return
     from fs import make, voice
