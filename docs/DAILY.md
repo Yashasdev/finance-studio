@@ -68,6 +68,7 @@ Local dry run of what a day will post (renders only, posts nothing):
 - Stock = published videos (release `videos`, `gh release download videos -R Yashasdev/finance-studio -p index.json -O -`)
   of that format whose `breakdown:id=<id>` fingerprint isn't in act-reels history. Slots (from Dec 24, 2026: 3 a day, not 5): 16:30 race, 18:30 split, 20:30 split. cheat, scam, sendto and move are retired: write no more of them. split needs 2 a day, race 1;
   each active format posts up to once a day (see the money slots), so keep at least 5 ready, and write up to 10.
+- **Label test Dec 26-Jan 8 (act-reels WATCHLIST item 22):** both split slots (18:30, 20:30) stay splits through Jan 8, and split stock must cover 2 a day. When judging the 18:30 slot, half its posts are labelled (`ai_label` in history).
 - **The Bet** (`bet`, approved by Yashas Dec 23, 2026; `fs/bet.py`, scene `B.bet`): the same two characters, one goal, a silly
   forfeit and real-life weeks that swap the lead. It alternates days with race at 16:30 (race posts when no bet is ready). Every total comes
   from the episode's ledger, the lead swaps at least twice, one small habit decides it, and the last lines say which. New episodes
