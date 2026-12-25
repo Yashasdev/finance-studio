@@ -19141,5 +19141,341 @@
    "date": "2026-12-24",
    "notes": "PASS on the second check after fixes: 'Each skier' label (was 'Skiers' with one amount), '$80 each in lift tickets' (was '$80 lift tickets', read as per day). Math right; both options with both sides' numbers. Drafted as split-39."
   }
+ },
+ {
+  "id": "split-38",
+  "format": "split",
+  "series": "ROOMMATE MATH #38",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-02-28"
+  },
+  "for": "roommates who share an electric bill in winter",
+  "title": "The bill went up $60. Your roommate runs a space heater. Split it evenly?",
+  "hook": "Your electric bill is usually $90. This month it's $150. Your roommate runs a space heater for hours every evening.",
+  "send": "Send this to the roommate with the space heater.",
+  "ask": "Split it evenly, or the heater pays the extra? 👇",
+  "caption": [
+   "Example: the electric bill is usually $90 a month. This month it's $150, and your roommate ran a space heater for hours every evening.",
+   "Split it all evenly: $75 each.",
+   "Split the usual $90 evenly and the extra $60 goes to the heater: $45 for you, $105 for your roommate.",
+   "That assumes the heater is the only reason the bill went up. Colder weather and shorter days can raise it too.",
+   "Use it with your own numbers: split it all evenly. Or split the usual bill evenly, and the extra goes to what caused it. Agree before the next bill.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Usually *$90.* This month *$150.*",
+    "people": [
+     {
+      "name": "You",
+      "sub": "no heater",
+      "num": "?"
+     },
+     {
+      "name": "Roommate",
+      "sub": "space heater",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next bill.",
+    "who": [
+     "Roommate",
+     "Group chat",
+     "Partner"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Your electric bill is usually ninety dollars. This month it's a hundred fifty. Your roommate runs a space heater for hours every evening.",
+    "cap": "Usually *$90.* This month *$150.* Your roommate runs a *space heater.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Split it evenly: seventy-five dollars each.",
+    "cap": "Even split: *$150 ÷ 2* = *$75 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split? **$150 ÷ 2**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$75",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "num": "$75",
+      "at": 0.6
+     }
+    ]
+   },
+   {
+    "say": "Or split the usual ninety evenly, forty-five each, and the extra sixty goes to the heater.",
+    "cap": "Or the usual *$90* evenly: *$45 each.* The extra *$60* goes to the heater.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Usual bill evenly. **Extra: $60**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$45",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "That's forty-five for you, and a hundred five for your roommate. If the heater is the only change. Colder weather raises bills too.",
+    "cap": "You: *$45.* Roommate: *$105.* (If the heater is the only change.)",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$105",
+      "sub": "$45 + $60",
+      "at": 0.2
+     }
+    ]
+   },
+   {
+    "say": "So the even split costs you thirty dollars more, and saves your roommate thirty.",
+    "cap": "Even split: *$30 more* for you, *$30 less* for your roommate.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$75* each",
+      "at": 0.1
+     },
+     {
+      "step": "Extra to the heater: *$45* you · *$105* roommate",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: split it all evenly. Or split the usual bill evenly, and the extra goes to what caused it. Just agree first.",
+    "cap": "*All evenly.* Or *usual bill evenly, extra to the cause.* Agree first.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the roommate with the space heater.",
+    "cap": "*Send this* to the roommate with the space heater.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "150 / 2 == 75",
+   "90 / 2 == 45",
+   "150 - 90 == 60",
+   "45 + 60 == 105",
+   "45 + 105 == 150",
+   "75 - 45 == 30",
+   "105 - 75 == 30"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example, the extra is assumed to come only from the heater (said on screen and in the caption, with colder weather named as another cause), and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-25",
+   "notes": "PASS on the second check after fixes: the two options now in the same order in the 'own numbers' beat and caption (even split first, as on the recap card); 'for hours every evening' in the opening line. Math right; the heater-only assumption is said, shown and in the caption, with colder weather named. Drafted as split-39."
+  }
+ },
+ {
+  "id": "split-39",
+  "format": "split",
+  "series": "ROOMMATE MATH #39",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-02-28"
+  },
+  "for": "friends planning a winter cabin or ski trip",
+  "title": "Snowed in: two friends stuck one more night. Who pays for it?",
+  "hook": "Four friends, a $600 cabin, two nights. Two leave before snow closes the roads. The other two are stuck a third night: $300.",
+  "send": "Send this to your ski-trip group chat before the storm.",
+  "ask": "Split it all four ways, or the two who stayed? 👇",
+  "caption": [
+   "Example: four friends, a $600 cabin for two nights. Two friends get out before the snow closes the roads; the other two are stuck one more night at $300. Total: $900.",
+   "Split it all evenly: $225 each.",
+   "Split the planned $600 evenly and the extra night between the two who stayed: $150 for each friend who left, $300 for each friend who stayed.",
+   "Use it with your own numbers: call the storm everyone's bad luck and split it all. Or split the plan evenly, and an extra night goes to whoever stays. Agree before the trip.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Cabin *$600.* Extra night *$300.*",
+    "people": [
+     {
+      "name": "Left early",
+      "sub": "each, 2 friends",
+      "num": "?"
+     },
+     {
+      "name": "Snowed in",
+      "sub": "each, 2 friends",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the storm.",
+    "who": [
+     "Group chat",
+     "Best friend",
+     "Roommate"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Four friends, a six hundred dollar cabin, two nights. Two leave before snow closes the roads. The other two are stuck a third night: three hundred dollars.",
+    "cap": "Cabin *$600,* 2 nights. 2 friends leave, then snow closes the roads. *2 stuck* a third night: *$300.*",
+    "scene": "a",
+    "add": []
+   },
+   {
+    "say": "Nine hundred in all. Split evenly: two hundred twenty-five each.",
+    "cap": "*$900* in all. Even split: *$225 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split? **$900 ÷ 4**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$225",
+      "at": 0.5
+     },
+     {
+      "who": 1,
+      "num": "$225",
+      "at": 0.7
+     }
+    ]
+   },
+   {
+    "say": "Or split the plan evenly, a hundred fifty each. The two who stayed split the extra night.",
+    "cap": "Or the plan evenly: *$150 each.* The two who stayed split the *$300* night.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Plan evenly. **Extra night: $300 ÷ 2**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$150",
+      "at": 0.4
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     }
+    ]
+   },
+   {
+    "say": "That's a hundred fifty for each who left, and three hundred for each who stayed.",
+    "cap": "Each who left: *$150.* Each who stayed: *$300.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 1,
+      "num": "$300",
+      "sub": "$150 + $150",
+      "at": 0.4
+     }
+    ]
+   },
+   {
+    "say": "So the even split costs each who left seventy-five more, and saves each who stayed seventy-five.",
+    "cap": "Even split: *$75 more* for each who left, *$75 less* for each who stayed.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$225* each",
+      "at": 0.1
+     },
+     {
+      "step": "Extra night to who stayed: *$150* left · *$300* stayed",
+      "at": 0.35
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: call the storm bad luck and split it all. Or split the plan evenly, and extra nights go to whoever stays. Agree first.",
+    "cap": "Call it bad luck: *split it all.* Or *extra night to who stays.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to your ski-trip group chat before the storm.",
+    "cap": "*Send this* to your ski-trip group chat.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "600 + 300 == 900",
+   "900 / 4 == 225",
+   "600 / 4 == 150",
+   "300 / 2 == 150",
+   "150 + 150 == 300",
+   "2 * 300 + 2 * 150 == 900",
+   "225 - 150 == 75",
+   "300 - 225 == 75"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-25",
+   "notes": "PASS on the second check after fixes: the opening line now says two friends left before the snow (was only on the labels); options in the same order as the recap card; 'Left early' (was 'Left in time'). Math right; both options with both sides' numbers. Drafted as split-40."
+  }
  }
 ]

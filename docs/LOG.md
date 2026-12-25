@@ -13,9 +13,60 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 22: 6 posts with data, IG 138, TikTok 190, level with the quiz) |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
 | The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (3 episodes ready: bet-01..03; race fills in when none is) |
-| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); 2 so far (split-18, split-37) |
+| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); 2 posted (split-18, split-37), 2 in stock (split-38, split-39) |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-25 (daily run, Friday)
+
+- Numbers (Tracker Dec 24 17:54 UTC; today's not in yet). Day-1 medians, last 14 days (IG / TikTok views):
+  - split (13): IG 298, TikTok 194, YouTube 63. No new hit. Dec 23 splits 234 and 201 IG at under a day.
+  - race (10): IG 138, TikTok 172, YouTube 49. 10 posts, but 14 days only on Dec 29: judge then.
+  - Retired, for reference: cheat IG 82, move 115, scam 110, sendto 113. Quiz baseline IG 137.5, TikTok 182.5.
+- Followers: Instagram 44, TikTok 17, YouTube 2 (63). No milestone, no text.
+- Schedule unchanged: 16:30 race (+YouTube), 18:30 split, 20:30 split (+YouTube); The Bet alternates with race at
+  16:30 from Dec 27. Nothing to judge today, so no slot changes.
+- Stock before writing (published, not in history): split 14 (7 days), race 6, bet 3 (Dec 27/29/31), cheat 3 and move 4
+  (retired). But no winter split was left in stock (split-18 and split-37 posted Dec 24), so the winter experiment
+  would stall. Wrote winter splits only:
+  - **split-38, the space-heater bill** ($150 vs the usual $90: $75 each, or $45 / $105 with the extra to the heater;
+    says the heater-only assumption out loud and names colder weather). Until Feb 28.
+  - **split-39, snowed in at the cabin** ($600 for two nights, then two friends stuck a third night at $300: $225 each,
+    or $150 for each who left early and $300 for each who stayed). Until Feb 28.
+  - A New Year's Eve host split (does the host pay a share of the $180: $30 each, or $36 per guest and $0 for the host)
+    was dropped. Check 1 asked for "gets $150 back" on the host's card. Check 2 found that label still on screen during
+    the guests-only beat (a `who` entry with no `sub` keeps the last label) and found "$30 in all" ambiguous. Disputed
+    twice, so it was dropped and never committed.
+- Blind checks (two separate Opus agents, ids and file path only). All math right on both passes.
+  - Check 1, all FIX. The "own numbers" beat listed the options in the opposite order from the recap card, which made
+    the second one sound like the default; now even split first in both. The cabin hook never said two friends left.
+    "Left in time" became "Left early". "Runs a space heater" became "for hours every evening" (at EIA's ~18.6¢/kWh, $60
+    is about 7 h a night on a 1,500 W heater: high, but it is an example and the voice hedges it).
+  - Check 2: the heater and cabin items PASS.
+- Layout: stills of every beat. "Each who stayed" ran into the house wall; it's now "Snowed in", with "each, 2 friends"
+  as the subline. Lengths (rough voice): about 37.5 s and 40.4 s. Tests: 32 passed.
+- Lesson for writing splits: when a beat resets a figure's number to "?", also reset its `sub`. Otherwise the last
+  option's label stays on screen.
+- Winter experiment: 2 posted, 2 in stock (post next). It needs about 6 more by Jan 7, and the New Year's Eve ideas
+  expire Dec 31, so the next ones should be January: the first heating bill of the year, a snow-day delivery order,
+  splitting a winter-break sublet.
+- act-reels Health check failed at 02:39 UTC on the cross-brand Strategist (last report Dec 7, PR #123 waits for
+  Yashas). Not Finance and not ours to fix; noted only.
+
+### Ideas (competitor study, Dec 25: @finance_with_stickman, @moneyideas30, @null.monolith on TikTok)
+
+- @finance_with_stickman (3,712 median, 30 posts): every 3x+ post (23K-42K, Oct 29-Nov 16) opens with an age, "If
+  you're 17..." plus a list of terms or a checklist. Since Dec 11, every post is under 6.1K, and the 3 newest are under
+  800. A second account where one opening wore out within a month. For us: keep varying the situation in splits; no
+  fixed opening.
+- @moneyideas30 (3,065 median): its 3x+ posts are all mid-November 15-16 s all-caps text lists of money rules (624K,
+  288K, 259K). It has since moved to prayer and motivation posts, which get 164-371 views. It gets reach and almost no
+  shares ("Hard truth about money" was the exception at 1.9%). Nothing to take.
+- @null.monolith (293K median over its last 29): the hits were April-June episodes with one named recurring character
+  ("How Tom invests in real estate" 2.6M; gold 1.2M). After a four-month gap (June 30 to Oct 24), its four new posts
+  got 10-30K. For us, this supports The Bet keeping the same two friends from episode to episode, and posting
+  without long gaps. Inference: it comes from one account.
+- No instructions to me found in any of this content.
 
 ## 2026-12-24 (daily run, Thursday: weekly research + experiment)
 
