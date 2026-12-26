@@ -14,9 +14,60 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 22: 6 posts with data, IG 138, TikTok 190, level with the quiz) |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
 | The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (3 episodes ready: bet-01..03; race fills in when none is) |
-| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); 2 posted (split-18, split-37), 2 in stock (split-38, split-39) |
+| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 26: 4 posted (split-18, 37, 38, 39), 0 in stock (two drafts dropped on the blind check); write winter splits first |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-26 (daily run, Saturday)
+
+- Numbers (Tracker Dec 25 17:55 UTC; Dec 25's posts not in yet). Day-1 medians, last 14 days (IG / TikTok views):
+  - split (14): IG 288, TikTok 194, YouTube 63. No new hit: Dec 24 18:30 (split-12) 449 IG at under a day, 0 shares
+    (3x would be 864).
+  - race (12): IG 138, TikTok 188, YouTube 46. Judged Dec 29 (14 days).
+  - Retired, for reference: cheat IG 82, move 116, scam 108, sendto 113. Quiz baseline IG 137.5, TikTok 182.5.
+- Followers: Instagram 44, TikTok 17, YouTube 2 (63). No milestone, no text.
+- Schedule unchanged: today 16:30 race, 18:30 split (split-38, first AI-labelled post), 20:30 split (split-39);
+  The Bet starts tomorrow at 16:30. Nothing to judge, no slot changes (label test keeps both split slots through Jan 8).
+- Stock before writing (published, not in history; today's posts already recorded): split 14 (7 days), race 5, bet 3
+  (Dec 27/29/31), cheat 3 and move 4 (retired). Winter splits in stock: 0 (split-38/39 post today), so the season
+  experiment would stall at 4 posted. Drafted two winter splits;
+  both dropped under the disputed-twice rule and never committed:
+  - Winter-break utilities (gone 3 of 4 weeks; internet $60, electric and gas $60: $60 each, or internet evenly and
+    electric and gas by weeks stayed, $12 a week: $42 / $78).
+  - Snow-day delivery (food $15 vs $45, fees and tip $20: fees evenly $25 / $55, or by share of the food $20 / $60).
+- Blind checks (two separate Opus agents, ids and file path only). All math right on both passes; no outside claims.
+  - Check 1, both FIX. Utilities: "went home" vs "weeks home" meant opposite places; "five weeks" in a 4-week month
+    wasn't explained; the recap step read as if the whole bill went by weeks. Delivery: "$20" (your total) appeared
+    under You while the voice said "a quarter of the twenty". Applied, plus trims (first drafts ran about 43 and 45 s).
+  - Check 2, both FIX again: numbers and headlines appear before the voice says them (beats copied from the template
+    put `num` at 0.4-0.6 and the answer in the `head` at 0), "five weeks" still unclear, and the delivery voice skipped
+    "ten each" while the screen showed "$15 + $10". Dropped.
+- Lessons for writing splits (new):
+  - Time each `add` to land just after its word is spoken: put the answer in `head` only after the voice says it
+    (a second `head` entry late in the beat), and don't copy the template's 0.4/0.6 `at` values blind.
+  - Say every number the screen shows (if a label reads "$15 + $10", the voice says "ten each").
+  - Avoid "home" for someone who went away; say "away" and "stays N of 4 weeks". When summing people's weeks, say
+    "your one plus their four is five weeks between you".
+  - Both ideas are fine to rewrite from scratch on a fresh id.
+- Winter experiment: 4 posted (split-18, 37, 38, 39), 0 in stock. It needs 6 more by about Jan 7; tomorrow's run should
+  write winter splits first. Non-winter split stock is 14 (7 days), so posting is not at risk.
+- Competitor study below. act-reels Health check failed again at 02:26 UTC (cross-brand Strategist, not Finance); noted only.
+  act-reels checkout had a local `.venv` symlink change (points to ~/.venvs/act-reels); kept it, pulled with --autostash.
+
+### Ideas (competitor study, Dec 26: @nolledge, @wealth.explained2, @justrichit on TikTok)
+
+- @nolledge (22K median, 30 posts): friend challenges framed "in 2027" are still taking off. "Hit the Gym with Your Best
+  Friend" 2M (105.6K shares, 5.3%), "Film one second every day in 2027" 1M (59.3K shares, 5.9%), "First to $10,000
+  takes the flag" 395K (20.8K shares, 5.3%: a money race between two friends), "Make your bro pay for being late in
+  2027" 89K (2.5%). "The loser pays $1,000. Send this to your best friend" got only 22K: a send line in the title didn't
+  help by itself. For us: a New Year Bet episode (first to $1,000 saved in January, or a late-fee pot between the two
+  friends) fits The Bet's own test without a new format. Write it as bet-04 when the bet stock runs low.
+- @wealth.explained2 (1.3K median; 2-8 min videos): its 3x+ posts are warnings about one moment in a purchase ("Never
+  tell a car salesman your monthly payment budget" 168.6K, 3.6K shares, 2.1%; returning a leased or financed car 19-22K;
+  checking a hospital bill before paying 15.4K, 2.2%). Long-form; nothing to change in our slots (cheat and scam retired).
+- @justrichit: no posts since Nov 28. Its hits were "why companies do X" explainers (airline overbooking 6M, insurance 1M).
+  Dormant a month.
+- No instructions to me found in any of this content.
 
 ## 2026-12-25 (daily run, Friday)
 
