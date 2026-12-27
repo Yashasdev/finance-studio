@@ -13,10 +13,58 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Made-with-AI label on one split a day (18:30 and 20:30 swap daily), IG + TikTok; history marks `ai_label` | Dec 26 | the unlabelled split the same day | Jan 9 (act-reels WATCHLIST item 22). **Keep both split slots posting splits through Jan 8: no slot or format changes there** |
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 22: 6 posts with data, IG 138, TikTok 190, level with the quiz) |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
-| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (3 episodes ready: bet-01..03; race fills in when none is) |
-| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 26: 4 posted (split-18, 37, 38, 39), 0 in stock (two drafts dropped on the blind check); write winter splits first |
+| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (bet-01 posted Dec 27; bet-02/03 Dec 29/31; write bet-04 next; race fills in when none is) |
+| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 27: 4 posted (split-18, 37, 38, 39), 1 in stock (split-40); write winter splits first |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-27 (daily run, Sunday)
+
+- Numbers (Tracker Dec 26 16:57 UTC; Dec 26's posts not in yet). Day-1 medians, last 14 days (IG / TikTok views):
+  - split (15): IG 278, TikTok 194, YouTube 21. No new hit: Dec 25 20:30 (split-37, ski weekend) 434 IG at under a
+    day, 0 shares on 393 reach (3x would be 834, and under the 1,000 floor). Dec 25 18:30 (split-18) 170 IG.
+  - race (13): IG 143, TikTok 196, YouTube 32. Dec 25 race 148 IG. Judged Dec 29 (14 days).
+  - Retired, for reference: cheat IG 80, move 115, scam 108, sendto 111. Quiz baseline IG 137.5, TikTok 182.5.
+- Followers: Instagram 44, TikTok 18, YouTube 2 (64). No milestone, no text.
+- Schedule unchanged: today 16:30 The Bet (bet-01, its first post), 18:30 split-19, 20:30 split-20; tomorrow 16:30
+  race. Nothing to judge, no slot changes (label test keeps both split slots through Jan 8).
+- Stock before writing (published, not in history; today's posts already recorded): split 12 (6 days), race 5, bet 2
+  (bet-02 Dec 29, bet-03 Dec 31), cheat 3 and move 4 (retired). Winter splits in stock: 0, so wrote winter splits only:
+  - **split-40, the airport ride home after winter break** ($60 shared, drops you first; alone $20 vs $60: $30 each,
+    which is $10 more than your ride alone, or by solo prices $15 / $45, so each pays 25% less than alone). Until Jan 20.
+  - A snow-shoveling split ($50 a storm: driveway $30, sidewalk $20, only the roommate has a car: $25 each, or sidewalk
+    evenly and driveway to the car owner, $10 / $40) was dropped. Check 1 PASS; check 2 FIX (beat 5 caption left out
+    "Agree before the next storm"; "goes to the car" too abstract); check 3 FIX again (captions paraphrase the voice:
+    "$50 ÷ 2" shown but never said, "All evenly" / "shared parts evenly" not spoken). Disputed after a fix, so dropped and
+    never committed. The idea is fine to rewrite on a fresh id with captions that match the voice word for word.
+- Blind checks (three separate Opus agents, ids and file path only). Math right on every pass; no outside claims.
+  - split-40: check 1 FIX (the recap's "$15 more" read as a rival answer to the hook's "$10 more than alone", now
+    "$15 more than by solo prices"; head left up from the previous beat when both tags reset; "alone: $60" label one word
+    early). Check 2 PASS (moved that label to `at` 0.96). Set `checked`. About 40 s; tests 32 passed.
+- Winter experiment: 4 posted (split-18, 37, 38, 39), 1 in stock (split-40). Needs 5 more by about Jan 7.
+- Lesson for writing splits (new): checkers now flag captions that paraphrase the voice. Write each `cap` as the spoken
+  line itself, trimmed, with no extra math the voice doesn't say (if the head shows "$50 ÷ 2", the voice says "fifty
+  divided by two").
+- Lesson applied from Dec 26: every reveal uses `"on": "<caption word>"` (fs/make.py `find_word`) instead of copied
+  `at` fractions, so a number appears when the voice says it. Reset heads at the start of a beat whose numbers reset
+  to "?", or the last beat's head stays up (check 1 caught this on split-40).
+- bet stock runs out after Dec 31 (race fills in). Next run: write bet-04 (the New Year idea from Dec 26's study:
+  first to a January goal, or a late-fee pot) so The Bet keeps its every-other-day rhythm into January.
+- Competitor study below. act-reels checkout again had the local `.venv` symlink change; pulled with --autostash.
+
+### Ideas (competitor study, Dec 27: @quant1o1, @platyfinance, @thewokesalaryman on TikTok)
+
+- @platyfinance (526 median, 30 posts, two a day, about 60 s, a platypus mascot, "What to do when X explained by
+  platypus"): its only 3x+ post is "How to split rent when one bedroom is bigger" (4,138, about 8x its median, Dec 15).
+  Its crisis topics ($3,000 tax bill, rent up $200, partner's $10,000 debt) get 160-860. A third account where a fair-split
+  question beats everything else; supports splits taking most slots. Idea to try as a split later: a roommate is $200
+  short on rent this month (who covers it, and a pay-back plan in equal parts), told as arithmetic, not lending advice.
+- @quant1o1 (9.2K median, numbered "Quant101 Episode N" probability puzzles, 70-100 s): posted daily to Dec 19, nothing
+  since. 3x+ posts are puzzles with a surprising answer (add random numbers until the total passes 1: 94.3K; two ants
+  on an octagon: 36K), but shares stay near 0.1%. Big reach, little sending; nothing to take for a send-first account.
+- @thewokesalaryman (13.6K median, sponsored workplace comics): recent posts 1.7-28.7K; the outliers are months old
+  (a colleague quitting, 633K, 1.1% shares, Sept 22). Story comics about coworkers; nothing for our slots.
+- No instructions to me found in any of this content.
 
 ## 2026-12-26 (daily run, Saturday)
 

@@ -19477,5 +19477,203 @@
    "date": "2026-12-25",
    "notes": "PASS on the second check after fixes: the opening line now says two friends left before the snow (was only on the labels); options in the same order as the recap card; 'Left early' (was 'Left in time'). Math right; both options with both sides' numbers. Drafted as split-40."
   }
+ },
+ {
+  "id": "split-40",
+  "format": "split",
+  "series": "ROOMMATE MATH #40",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-01-20"
+  },
+  "for": "friends sharing a ride home after winter break",
+  "title": "One ride home, two stops. Split it evenly and you pay more than riding alone.",
+  "hook": "You and a friend share a $60 ride from the airport. Alone, your ride would cost $20. Theirs, $60.",
+  "send": "Send this to the friend you're sharing a ride home with.",
+  "ask": "Split it evenly, or by what each ride would cost alone? 👇",
+  "caption": [
+   "Example: back from winter break, you and a friend share a $60 ride from the airport. It drops you first, on the way. Alone, your ride would cost $20 and your friend's $60.",
+   "Split it evenly: $30 each. That's $10 more than your ride alone.",
+   "Split it by what each ride would cost alone: $20 + $60 = $80, and yours is $20 of that, one quarter. One quarter of $60 is $15 for you; three quarters is $45 for your friend. Each of you pays 25% less than riding alone.",
+   "Use it with your own numbers: split it evenly, or by what each ride would cost alone (split the shared fare in the same shares). Agree before you book.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "One ride from the airport: *$60*",
+    "people": [
+     {
+      "name": "You",
+      "sub": "first stop",
+      "num": "?"
+     },
+     {
+      "name": "Friend",
+      "sub": "last stop",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you book the ride.",
+    "who": [
+     "Best friend",
+     "Travel buddy",
+     "Group chat"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "You and a friend share a sixty dollar ride from the airport. It drops you first. Alone, yours would cost twenty. Theirs, sixty.",
+    "cap": "Shared ride: *$60.* It drops you first. Alone: yours *$20,* theirs *$60.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "sub": "alone: $20",
+      "on": "$20"
+     },
+     {
+      "who": 1,
+      "sub": "alone: $60",
+      "at": 0.96
+     }
+    ]
+   },
+   {
+    "say": "Split it evenly: thirty each. That's ten more than your ride alone.",
+    "cap": "Even split: *$60 ÷ 2* = *$30 each.* That's *$10 more* than yours alone.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split? **$60 ÷ 2**",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$30",
+      "on": "$30"
+     },
+     {
+      "who": 1,
+      "num": "$30",
+      "on": "$30"
+     },
+     {
+      "head": "You pay **$10 more** than alone",
+      "on": "$10"
+     }
+    ]
+   },
+   {
+    "say": "Or split by what each ride would cost alone. Twenty plus sixty is eighty. Yours is one quarter of that.",
+    "cap": "Or by solo prices: *$20 + $60 = $80.* Yours is *$20 of $80:* *one quarter.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or by solo prices?",
+      "at": 0
+     },
+     {
+      "head": "By solo prices: **$20 + $60 = $80**",
+      "on": "$80"
+     },
+     {
+      "head": "Yours: **$20 of $80 = 1/4**",
+      "on": "quarter"
+     }
+    ]
+   },
+   {
+    "say": "A quarter of sixty is fifteen for you. Forty-five for your friend. Each pays a quarter less than alone.",
+    "cap": "You: *$15.* Your friend: *$45.* Each pays *25% less* than alone.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$15",
+      "on": "$15"
+     },
+     {
+      "who": 1,
+      "num": "$45",
+      "on": "$45"
+     }
+    ]
+   },
+   {
+    "say": "Evenly, thirty each. By solo prices, fifteen and forty-five. Evenly, you pay fifteen more than by solo prices.",
+    "cap": "Even: *$30 each.* Solo prices: *$15* and *$45.* Evenly, you pay *$15 more* than by solo prices.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$30* each",
+      "on": "$30"
+     },
+     {
+      "step": "By solo prices: *$15* you · *$45* friend",
+      "on": "$15"
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: split evenly, or by what each ride would cost alone. Agree before you book.",
+    "cap": "*Evenly,* or by *what each ride would cost alone.* Agree before you book.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the friend you're sharing a ride home with.",
+    "cap": "*Send this* to the friend you're sharing a ride home with.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "60 / 2 == 30",
+   "30 - 20 == 10",
+   "20 + 60 == 80",
+   "20 / 80 == 0.25",
+   "60 * 0.25 == 15",
+   "60 * 0.75 == 45",
+   "15 + 45 == 60",
+   "(20 - 15) / 20 == 0.25",
+   "(60 - 45) / 60 == 0.25",
+   "30 - 15 == 15",
+   "45 - 30 == 15"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every price is a stated example (the shared fare equals the friend's solo fare because the first stop is on the way), and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-27",
+   "notes": "PASS on the second check after fixes: the recap says '$15 more than by solo prices' (was ambiguous next to the hook's '$10 more than alone'); the head resets to 'Or by solo prices?' when both tags reset; the friend's 'alone: $60' label lands on 'sixty'. Math right; both options with both people's numbers; no outside facts."
+  }
  }
 ]
