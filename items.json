@@ -19675,5 +19675,200 @@
    "date": "2026-12-27",
    "notes": "PASS on the second check after fixes: the recap says '$15 more than by solo prices' (was ambiguous next to the hook's '$10 more than alone'); the head resets to 'Or by solo prices?' when both tags reset; the friend's 'alone: $60' label lands on 'sixty'. Math right; both options with both people's numbers; no outside facts."
   }
+ },
+ {
+  "id": "split-41",
+  "format": "split",
+  "series": "ROOMMATE MATH #41",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-02-28"
+  },
+  "for": "roommates who pay someone to shovel snow",
+  "title": "Paying to shovel the snow, and only one of you has a car.",
+  "hook": "A neighbor shovels for $50 a storm: $30 for the driveway, $20 for the sidewalk. Only your roommate has a car.",
+  "send": "Send this to the roommate with the car.",
+  "ask": "Split it evenly, or by who uses it? 👇",
+  "caption": [
+   "Example: a neighbor shovels your place for $50 a storm: $30 for the driveway and $20 for the sidewalk. Only your roommate has a car.",
+   "Split it evenly: $50 ÷ 2 = $25 each.",
+   "Or split by who uses it: you both walk on the sidewalk, so $20 ÷ 2 = $10 each. The driveway is for the car, so your roommate pays that $30. You: $10. Your roommate: $10 + $30 = $40.",
+   "Use it with your own numbers: split it evenly, or split what you share evenly and the rest goes to whoever uses it. Agree before the next storm.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Snow shoveling",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Roommate",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next storm.",
+    "who": [
+     "Roommate",
+     "Housemate",
+     "Group chat"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "A neighbor shovels for fifty dollars a storm: thirty for the driveway, twenty for the sidewalk. Only your roommate has a car.",
+    "cap": "A neighbor shovels for *$50 a storm:* *$30* for the driveway, *$20* for the sidewalk. Only your roommate has a car.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Snow shoveling: *$50 a storm*",
+      "on": "$50"
+     },
+     {
+      "who": 0,
+      "sub": "no car",
+      "on": "car."
+     },
+     {
+      "who": 1,
+      "sub": "has a car",
+      "on": "car."
+     }
+    ]
+   },
+   {
+    "say": "Split it evenly: fifty divided by two, twenty-five each. That includes half the driveway.",
+    "cap": "Split it evenly: *$50 ÷ 2,* *$25 each.* That includes *half the driveway.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split? **$50 ÷ 2**",
+      "on": "$50"
+     },
+     {
+      "who": 0,
+      "num": "$25",
+      "on": "$25"
+     },
+     {
+      "who": 1,
+      "num": "$25",
+      "on": "$25"
+     }
+    ]
+   },
+   {
+    "say": "Or split by who uses it. You both walk on the sidewalk: twenty divided by two, ten each.",
+    "cap": "Or split by *who uses it.* You both walk on the sidewalk: *$20 ÷ 2,* *$10 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or by who uses it?",
+      "at": 0
+     },
+     {
+      "head": "Sidewalk: **$20 ÷ 2 = $10 each**",
+      "on": "$10"
+     }
+    ]
+   },
+   {
+    "say": "The driveway is for the car, so your roommate pays that thirty. You pay ten. Your roommate, ten plus thirty: forty.",
+    "cap": "The driveway is for the car: your roommate pays that *$30.* You pay *$10.* Your roommate, *$10 + $30: $40.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Roommate pays the driveway: **$30**",
+      "on": "$30."
+     },
+     {
+      "who": 0,
+      "num": "$10",
+      "on": "$10."
+     },
+     {
+      "who": 1,
+      "num": "$40",
+      "on": "$40."
+     }
+    ]
+   },
+   {
+    "say": "Evenly, twenty-five each. By who uses it, ten and forty.",
+    "cap": "Evenly: *$25 each.* By who uses it: *$10* and *$40.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$25* each",
+      "on": "$25"
+     },
+     {
+      "step": "By who uses it: *$10* you · *$40* roommate",
+      "on": "$10"
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: split evenly, or split what you share evenly, and the rest goes to whoever uses it. Agree before the next storm.",
+    "cap": "Split *evenly,* or split *what you share* evenly, and *the rest* goes to whoever uses it. Agree before the next storm.",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the roommate with the car.",
+    "cap": "*Send this* to the roommate with the car.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "30 + 20 == 50",
+   "50 / 2 == 25",
+   "30 / 2 == 15",
+   "20 / 2 == 10",
+   "10 + 30 == 40",
+   "10 + 40 == 50",
+   "25 - 10 == 15",
+   "40 - 25 == 15"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every price is a stated example, and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-28",
+   "notes": "PASS on the second check after fixes: heads no longer show $50 before the voice says it (head reveals on '$50'); beat 1's 'with no car' judgment line replaced by 'That includes half the driveway'; voice says 'fifty dollars a storm'. Math right; both options with both people's numbers; no outside facts."
+  }
  }
 ]

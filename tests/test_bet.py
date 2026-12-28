@@ -143,3 +143,26 @@ def test_card500_fifteen_more_a_month_wins_in_month_five():
     alt = bet_eps.Card500.ledger([40, 100])
     assert len(alt) == 5 and alt[-1]["totals"][bet.YOU] == 500 > alt[-1]["totals"][bet.FRIEND]
     assert len(bet_eps.Card500.ledger([35, 100])) == 6          # $10 more only ties
+
+
+def test_winter8_ledger_re_added_by_hand():
+    you = friend = 0
+    seen = []
+    for week, orders in enumerate([0, 1, 2, 2, 2, 2, 3, 3], 1):
+        you += 70 - (150 if week == 4 else 0)
+        friend += 90 - 25 * orders
+        seen.append([you, friend])
+    assert [w["totals"] for w in bet_eps.Winter8.ledger()] == seen
+    assert seen[-1] == [410, 345] and seen[6] == [340, 330]
+    assert bet.swaps(bet_eps.Winter8.ledger()) == [3, 4, 7]
+    assert bet_eps.Winter8.ledger()[-1]["orders_total"] * 25 == 375
+
+
+def test_winter8_one_fewer_delivery_in_week_seven_flips_it(monkeypatch):
+    W = bet_eps.Winter8
+    fewer = list(W.ORDERS)
+    fewer[6] -= 1
+    monkeypatch.setattr(W, "ORDERS", fewer)
+    wk7 = W.ledger()[6]["totals"]
+    assert wk7[bet.FRIEND] >= W.GOAL > wk7[bet.YOU]          # your friend gets there in week 7, before you
+    assert all(max(w["totals"]) < W.GOAL for w in W.ledger()[:6])

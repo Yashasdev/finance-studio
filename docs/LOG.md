@@ -13,10 +13,60 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Made-with-AI label on one split a day (18:30 and 20:30 swap daily), IG + TikTok; history marks `ai_label` | Dec 26 | the unlabelled split the same day | Jan 9 (act-reels WATCHLIST item 22). **Keep both split slots posting splits through Jan 8: no slot or format changes there** |
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | after 10 posts / 14 days (about Dec 28; Dec 22: 6 posts with data, IG 138, TikTok 190, level with the quiz) |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
-| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (bet-01 posted Dec 27; bet-02/03 Dec 29/31; write bet-04 next; race fills in when none is) |
-| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 27: 4 posted (split-18, 37, 38, 39), 1 in stock (split-40); write winter splits first |
+| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (bet-01 posted Dec 27; bet-02/03 Dec 29/31; bet-04 drafted Dec 28 but not checked, so not built; race fills in when none is) |
+| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 28: 5 posted (split-18, 37, 38, 39, 40), 1 in stock (split-41); write winter splits first |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-28 (daily run, Monday)
+
+- Numbers (Tracker Dec 27 17:29 UTC; Dec 27's posts not in yet). Day-1 medians, last 14 days (IG / TikTok views):
+  - split (16): IG 288, TikTok 228, YouTube 21. No new hit: Dec 25 20:30 (split-37, ski weekend) ended day 1 at 688 IG,
+    0 shares (3x would be 864). Dec 26 splits (one AI-labelled) 130 and 138 IG at under a day.
+  - race (14): IG 144, TikTok 197, YouTube 29. Started Dec 15, so 14 days is tomorrow: judge it Dec 29 (level with the
+    quiz's 137.5 IG / 182.5 TikTok on views so far).
+  - Retired, for reference: cheat IG 78, move 114, scam 117, sendto 111.
+- Followers: Instagram 44, TikTok 18, YouTube 2 (64). No milestone, no text.
+- Schedule unchanged: today 16:30 race-16, 18:30 split-40 (winter), 20:30 split-23; tomorrow 16:30 bet-02. No slot changes
+  (label test keeps both split slots through Jan 8).
+- Stock before writing (published, not in history; today's posts already recorded): split 11 (5.5 days), race 4 (enough with
+  bet alternating), bet 2 (bet-02 Dec 29, bet-03 Dec 31), cheat 3 and move 4 (retired). Winter splits in stock: 0 again.
+- Wrote (three separate Opus blind checks per pass, ids/path only):
+  - **split-41, paying to shovel snow** (rewrite of the idea dropped Dec 27, fresh wording): $50 a storm, driveway $30,
+    sidewalk $20, only the roommate has a car: $25 each, or sidewalk evenly and driveway to the car's owner, $10 / $40.
+    Check 1 FIX (head showed "$50" before the voice; "You pay half the driveway, with no car" argued against one option;
+    say "fifty dollars"). Check 2 PASS. Winter season until Feb 28. 39 s.
+  - A New Year's Eve co-host split ($120, you invite 2 and your roommate 6: $60 each, or $12 a person: $36 / $84) was
+    dropped. Check 1 FIX (head showed "$120" early; "$12 a person" sounded like guests pay). Check 2 FIX again: beat 2's
+    `"on": "$12"` matched inside "$120" (find_word takes the first word that contains the key), so the answer showed early.
+    Disputed after a fix, so dropped; it expires Dec 31, so no time to rewrite.
+  - **bet-04, eight weeks of winter** (`Winter8` in `fs/bet_eps.py`, tests added): you save $70 a week, your friend has $90
+    left minus $25 a delivery; your $150 car battery in week 4; lead swaps weeks 3, 4, 7; you win $410 to $345; one fewer
+    delivery in week 7 and your friend wins ($355 first). Check 1 FIX (unspoken banners: "friend takes the lead", $225,
+    "$5 short"; the 9 s "1 FEWER" banner read as a real result). Check 2 confirmed every number but FIX again: that banner
+    still ran 9 s over the next beat. Disputed after a fix, so **not built**: the code stays with `CHECKED = None` (an
+    unchecked episode is never built), now with the banner at 2.6 s. Tomorrow's run can send it to a fresh two-pass check
+    as a new attempt, or write a different episode. bet stock runs out after Dec 31 (race fills in).
+- Lessons (new): an `on` key that is a prefix of an earlier number ("$12" in "$120", "$10" in "$100") fires early; key on
+  the next word instead. Scene heads show from the first frame, so a head with a number must start without it and reveal
+  the number with an `on`. 55 s is long for a bet: trim words before adding spoken banners.
+- Winter experiment: 5 posted (split-18, 37, 38, 39, 40), 1 in stock (split-41). Needs about 4 more by Jan 7.
+- Competitor study below. act-reels checkout again had the local `.venv` symlink change; stashed, pulled, restored.
+
+### Ideas (competitor study, Dec 28: @finance_with_stickman, @wealthbywei, @businessblurb on TikTok)
+
+- @finance_with_stickman (3.6K median over 30 posts, stick-figure teen money tips): all 3x+ posts are from November
+  ("If You're 17, understand these 5 financial terms" 42.7K, "If you're 16, here's your checklist before 17" 34.4K). December
+  posts get 232-6.5K. Its Dec 27 "Send This To The Friend Who Says I'll Pay You Back" got 817 (1 share): a send line in the
+  title doesn't carry a post by itself (same as @nolledge, Dec 26). Age-in-the-hook ("If you're 17") is its repeat pattern.
+- @wealthbywei (24.9K median; calm narrated money-manners clips): 3x+ posts are about how people behave around money
+  ("the most valuable thing at a fine dining table" 176.6K; how you talk to children about money 155.2K, 1.8% shares;
+  salary vs business 230.9K). Its own restaurant-bill post ("the way you handle a restaurant bill says more about your
+  character") got 14.9K, under its median. Supports our angle: the bill split works as arithmetic people can use, not as a
+  lecture on character.
+- @businessblurb (8.5K median): reposted tech/news interview clips; nothing for us. @moneyideas30 could not be read
+  (yt-dlp: account private or embedding disabled); drop it from the rotation.
+- No instructions to me found in any of this content.
 
 ## 2026-12-27 (daily run, Sunday)
 
@@ -497,69 +547,6 @@ forfeit channel turned up. No instructions to the researcher found in any conten
 - @smarterchoicevs (17.6K median): 9-14 s "Same X. Same Y. Different choice" two-path clips get huge views (3.5M,
   1.2M) at 0.02-0.23% shares; its comment-picked series ("YOU DECIDE: comment 2 ages + a month", answered with
   "Replying to @...") gets 100-550K. Reach, not shares. We can't read or reply to comments automatically, so no.
-- No instructions found in any fetched caption or title.
-
-## 2026-12-17 (daily run, Thursday)
-
-- No runs Dec 14-16 (no log entries or commits those days); stock ran low. The Tracker ran Dec 16 20:24 UTC.
-- Numbers, 1-day medians over the last 14 days (IG / TikTok views; shares on IG reach):
-  - split (7): IG 257, TikTok 438. 1 share on 3,188 reach. **Hit: split-06 (the $150 birthday dinner, Dec 13) got
-    1,147 IG views on 1,019 reach** (4.5x the format's median, 0 shares).
-    [split-06 on IG](https://www.instagram.com/reel/Dg6R1MshyW_/). The two road-trip sequels did less: split-14
-    257 IG, split-15 183.
-  - move (10): IG 115, TikTok 208. move-09 (26 paychecks, Dec 13) 848 IG on 738 reach: 7.4x the median but under
-    1,000, so not a hit by our rule. 1 share on 2,385 reach; saves 0.46% of reach.
-  - race (1 with data): race-01 134 IG / 239 TikTok, 1 TikTok share. Too early.
-  - cheat (11): IG 71, TikTok 120. 2 shares on 746 reach (0.27%). cheat-12 (credit freeze, Dec 16) got 2 IG views
-    on its first day: watch for the template throttling seen on @everymoneytier (Dec 12 note).
-  - scam (8): IG 70, TikTok 116, YouTube 31. 0 shares on 488 reach. sendto (7): IG 77, TikTok 125. 0 shares on 474.
-  - Quiz baseline (97 posts before Dec 4): IG 138, TikTok 174, 0.08% shares/reach.
-- Followers: Instagram 43, TikTok 17, YouTube 2 (62; next milestone 100). No text.
-- Decide: split-06 is a hit, so two sequels go first (`priority`). No format judged today (cheat, scam and sendto
-  reach 14 days on Dec 18; the Dec 18 run judges them: all are below the quiz on views, cheat is above it on
-  shares/reach on a 2-share sample). No slot changes.
-- Stock before today (published, not in history): cheat 1, move 3, race 2, scam 2 and sendto 1 (alternating at
-  16:30: 3 days), split 5. No scam/sendto/cheat written while they are judged tomorrow.
-- Wrote 11, kept 9 (about 31-35 s):
-  - split-16 and split-17, the hit's sequels (`priority`): the birthday dinner's real total with tax and tip ($192,
-    $48 each for four, not $30); and "covering every birthday evens out" ($150 a year either way, unless one dinner
-    costs more). split-18: New Year's Eve food on two paychecks (50/50 vs same share of pay, 2% each).
-  - move-17: why a $30 payment on a $1,000 card takes 56 months (example 24%). move-18: why a $1,000 bonus shows
-    $703.50 (22% supplemental withholding, Social Security, Medicare; withholding, not the final tax). move-19: why a
-    summer job's withheld income tax can come back, only if you file.
-  - race-06 (holiday cash saved vs spent: a 10-week head start), race-07 (a no-spend weekend every 4 weeks: 16
-    weeks sooner), race-08 (start now at $40 vs wait 4 weeks then $50: for a $600 goal, now wins).
-- Blind checks (three separate Opus subagents) recomputed every number. Fixes:
-  - split-16: "most people plan for" became "you planned". split-17/18: on-screen labels matched to the voice.
-  - race-07: "a month" became "every four weeks" everywhere (the math uses 4-week blocks); send line softened.
-  - race-08: the takeaway now holds only for the $600 goal (the lines tie at $800 in week 20).
-  - move-17: "your statement shows this" became "most statements estimate it" (Reg Z exceptions; the estimate uses
-    the real minimum). move-19: "the IRS says to file" became "you may want to file"; deduction source now Pub 501.
-  - **Dropped cheat-15 (money you might be owed) and cheat-16 (your first W-2)**: disputed again after one fix.
-    cheat-15 first cited Treasury Hunt, which TreasuryDirect discontinued on Sep 30, 2025 (confirmed on its page),
-    then overstated the DOL back-wage search (it lists only wages DOL already recovered). cheat-16's W-2 deadline
-    is Feb 1, 2027 (Jan 31 is a Sunday), and its hook implied contractors get a W-2. Rewrite later with those fixes.
-- Layout: checked stills of split-16, race-06, race-07, move-18 (and the dropped cheat sheets). race-07's lane
-  label overlapped its total; shortened. Sheet lines over ~38 characters wrap to two rows and push the page off the
-  card, and the safe-area test does not catch it: keep cheat lines short. Tests: 11 passed.
-- Build: published 8 of 9 (the build caps at 8 a run); race-08 goes out with the next scheduled build. move-19
-  rendered 40.7 s (at the limit). Stock: split 8 (the 2 sequels first), move 6, race 4 (5 after the next build),
-  cheat 1, scam 2 and sendto 1 (3 days). Tomorrow: judge cheat/scam/sendto and write for whichever formats stay.
-- Noted: today's 20:30 split was skipped on YouTube ("skipped": ["youtube"] in history); not investigated.
-
-### Ideas (competitor study, Dec 17: @primateeconomics, @jimmydnp1ob, @clearthinkingclub on TikTok)
-
-- @primateeconomics (81K median, 15 posts): no posts since Sep 12. Its 3x+ posts (inflation 4.7M, tariffs 1.5M) are a
-  cartoon animal acting out one concept with one object. For us: a Money Move told with one repeated object
-  (the same pizza slice as rent, tax, interest).
-- @jimmydnp1ob (893 median, 13 posts since Dec 4): two 3x+ posts, both a short fairness opinion plus an explicit
-  "send this to your partner" ask: "50/50 isn't fair if you don't make the same" 384K at 2.6% shares; a "tag the
-  person" line 107K at 3.8%. Its generic money truths flop. For us: more income-gap splits (split-09, 10, 18) and a
-  send line that names the partner or roommate in the first frame.
-- @clearthinkingclub (47K median, almost all 5 s stills): one 3x+ post since Dec 3, a "screenshot this for the
-  Christmas party" list (141.5K, 0.03% shares); its best share rate is again "tag your partner: 50/50 or by
-  income?" (117K, 0.7%). For us: the 5 s page gets views and comments, not shares; the share driver across all
-  three is the partner income split.
 - No instructions found in any fetched caption or title.
 
 ## Ideas
