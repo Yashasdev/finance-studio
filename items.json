@@ -19870,5 +19870,229 @@
    "date": "2026-12-28",
    "notes": "PASS on the second check after fixes: heads no longer show $50 before the voice says it (head reveals on '$50'); beat 1's 'with no car' judgment line replaced by 'That includes half the driveway'; voice says 'fifty dollars a storm'. Math right; both options with both people's numbers; no outside facts."
   }
+ },
+ {
+  "id": "split-42",
+  "format": "split",
+  "series": "ROOMMATE MATH #42",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-01-31"
+  },
+  "for": "roommates when one of you was away for winter break",
+  "title": "You were away half the month. Same share of the bills?",
+  "hook": "This month's bills: internet, $60. Heat and electric: $90. You were away two of the four weeks; your roommate stayed all four.",
+  "send": "Send this to the roommate who stayed all break.",
+  "ask": "Split it evenly, or by who's here? 👇",
+  "caption": [
+   "Example: this month's bills are $60 for internet and $90 for heat and electric. You were away 2 of the 4 weeks; your roommate stayed all 4.",
+   "Split it all evenly: $150 ÷ 2 = $75 each.",
+   "Or split by who's here: the internet costs the same either way, so $60 ÷ 2 = $30 each. Heat and electric go by weeks each of you was here: you 2, your roommate 4, 6 total. $90 ÷ 6 = $15 per person per week: you $30, your roommate $60. Add $30 each for internet: you $60, your roommate $90.",
+   "To try the by-who's-here split with your own numbers: same-price bills divided evenly, the rest by weeks here. Or split it all evenly.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "This month's bills",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Roommate",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next break.",
+    "who": [
+     "Roommate",
+     "Housemate",
+     "Group chat"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "This month's bills: internet, sixty dollars. Heat and electric: ninety. You were away two of the four weeks; your roommate stayed all four.",
+    "cap": "This month's bills: internet, *$60.* Heat and electric: *$90.* You were away *2 of the 4 weeks;* your roommate stayed *all 4.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Internet *$60* · heat and electric *$90*",
+      "on": "$90."
+     },
+     {
+      "who": 0,
+      "sub": "away 2 weeks",
+      "on": "weeks"
+     },
+     {
+      "who": 1,
+      "sub": "here all 4 weeks",
+      "on": "4."
+     }
+    ]
+   },
+   {
+    "say": "Split it all evenly: a hundred fifty divided by two, seventy-five each.",
+    "cap": "Split it all evenly: *$150 ÷ 2,* *$75 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split? **$150 ÷ 2**",
+      "on": "2,"
+     },
+     {
+      "who": 0,
+      "num": "$75",
+      "on": "$75"
+     },
+     {
+      "who": 1,
+      "num": "$75",
+      "on": "$75"
+     }
+    ]
+   },
+   {
+    "say": "Or split by who's here. The internet costs the same either way: sixty divided by two, thirty each.",
+    "cap": "Or split by *who's here.* The internet costs the same either way: *$60 ÷ 2,* *$30 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or by who's here?",
+      "at": 0
+     },
+     {
+      "head": "Internet: **$60 ÷ 2 = $30 each**",
+      "on": "$30"
+     }
+    ]
+   },
+   {
+    "say": "Heat and electric go by weeks each of you was here: you two, your roommate four, six total. Ninety divided by six, fifteen per person per week: you thirty, your roommate sixty.",
+    "cap": "Heat and electric go by *weeks each of you was here:* you 2, your roommate 4, *6 total.* *$90 ÷ 6,* *$15 per person per week:* you *$30,* your roommate *$60.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Heat and electric: **$90 ÷ 6 = $15** per person per week",
+      "on": "$15"
+     },
+     {
+      "who": 0,
+      "sub": "heat and electric $30",
+      "on": "$30,"
+     },
+     {
+      "who": 1,
+      "sub": "heat and electric $60",
+      "on": "$60."
+     }
+    ]
+   },
+   {
+    "say": "Add thirty each for internet: you pay sixty, your roommate ninety.",
+    "cap": "Add *$30 each* for internet: you pay *$60,* your roommate *$90.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Plus internet: **$30 each**",
+      "on": "$30"
+     },
+     {
+      "who": 0,
+      "num": "$60",
+      "on": "$60,"
+     },
+     {
+      "who": 1,
+      "num": "$90",
+      "on": "$90."
+     }
+    ]
+   },
+   {
+    "say": "Evenly, seventy-five each. By who's here, sixty for you, ninety for your roommate.",
+    "cap": "Evenly: *$75 each.* By who's here: *$60* for you, *$90* for your roommate.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$75* each",
+      "on": "$75"
+     },
+     {
+      "step": "By who's here: *$60* you",
+      "on": "$60"
+     },
+     {
+      "step": "*$90* roommate",
+      "on": "$90"
+     }
+    ]
+   },
+   {
+    "say": "To try it with your own numbers: same-price bills divided evenly, the rest by weeks here.",
+    "cap": "To try it with your own numbers: *same-price bills* divided evenly, *the rest by weeks here.*",
+    "scene": "c",
+    "add": []
+   },
+   {
+    "say": "Send this to the roommate who stayed all break.",
+    "cap": "*Send this* to the roommate who stayed all break.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "60 + 90 == 150",
+   "150 / 2 == 75",
+   "60 / 2 == 30",
+   "2 + 4 == 6",
+   "90 / 6 == 15",
+   "2 * 15 == 30",
+   "4 * 15 == 60",
+   "30 + 30 == 60",
+   "60 + 30 == 90",
+   "60 + 90 == 150",
+   "75 - 60 == 15",
+   "90 - 75 == 15"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every price is a stated example, and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-29",
+   "notes": "FIX then PASS: check 1 asked to say 'this month's bills', reveal the ÷ 2 head on '2,', say whose $60/$90 in the recap, reword the own-numbers line so it isn't advice, and 'costs the same either way' for internet. Check 2 PASS, every number recomputed; its optional beat 3 wording (you 2, your roommate 4, 6 total) applied."
+  }
  }
 ]
