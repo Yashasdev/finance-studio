@@ -14,9 +14,56 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | **judged Dec 29: in between** (15 posts, IG 143 / TikTok 198 vs 138 / 183, 0 IG shares): extended, judge Jan 5 |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
 | The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (bet-01 posted Dec 27; bet-02/03 Dec 29/31; bet-04 dropped Dec 29 after failing two checks; race fills in when none is) |
-| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 29: 6 posted with split-41 today, 1 in stock (split-42); write winter splits first |
+| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 30: 7 posted (split-18, 37-42), 1 in stock (split-43); write winter splits first |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-30 (daily run, Wednesday)
+
+- **Blocker, texted Yashas once:** since Dec 29, Buffer refuses every YouTube post on every brand ("Automatic publishing
+  to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade").
+  Daily Reels has failed on the YouTube retry since (runs 52625395471, 52696294747). Instagram and TikTok still post, but
+  the Dec 29 16:30 Finance post (bet-02) was never scheduled ("posting time has passed; skipping it"): bet-02 now posts
+  Dec 31, bet-03 Jan 2. YouTube numbers stop until he changes the plan or settings. Recorded in `docs/texted.json`.
+- Numbers (Tracker Dec 29 19:02 UTC). Day-1, IG since Dec 16 (median views, shares/reach, saves/reach, watched share):
+  - split (21): IG 273, 0.15%, 0.04%, 32%; TikTok median 228 (n=18). Best still split-04/06 (1.2K IG). No new hit:
+    Dec 28 18:30 split-40 (winter airport ride) 301 IG at under a day, 34% watched.
+  - race (15): IG 143, 0 shares, 0.27% saves, 33%; TikTok 196. Judge Jan 5 (extended Dec 29).
+  - bet (1): bet-01 IG 175, 39% watched (the best watched share), TikTok 265, YouTube 84.
+  - Retired: cheat 88, move 115, scam 117, sendto 113. Quiz baseline IG 137.5, TikTok 182.5.
+- Followers: Instagram 44, TikTok 18, YouTube 2 (64). No milestone.
+- Schedule unchanged: today 16:30 race-17, 18:30 split-24 (AI label), 20:30 split-25; tomorrow 16:30 bet-02.
+- Stock before writing (published, not in history): split 9 (4.5 days), race 3, bet 2, cheat 3 and move 4 (retired).
+  Winter splits in stock: 0; posted so far 7 (split-18, 37-42), so 3 more needed by about Jan 7.
+- Wrote two winter splits, kept under about 40 s (the last four winter splits ran 43-51 s):
+  - **split-43, the space-heater electric bill** (usually $60, $120 this month and the only change is the roommate's
+    heater: $60 each, or the usual $60 evenly and the $60 jump to the heater's owner, $30 / $90). Check 1 FIX (unspoken
+    "Or the heater pays the jump?" head; "$120 ÷ 2" ahead of the voice; "heater's owner"; neutral title). Check 2 PASS.
+    Written as split-44 and renumbered. Winter, until Feb 28. 35 s.
+  - A January rent-raise split ($2,000 to $2,200; rooms $1,200 / $800: $100 each, or like the rent 60/40, $120 / $80)
+    was dropped: check 1 FIX (unspoken "small room" label, early "big room", 60/40 not explained, send line leaned to one
+    side); check 2 FIX again (even split framed as a command, "raise × each person's share of rent" unclear). Disputed
+    after a fix, so dropped, never committed. Worth rewriting from scratch with "One way / Another way" framing.
+- Stock after this: split 10 (5 days), winter 1 (needs 2 more by about Jan 7: write winter first next run).
+- Next run: 2 winter splits (one framed "One way / Another way" from the first draft), and decide whether to write a new
+  bet episode (bet stock ends Jan 2; race fills in).
+- Lessons (new): an on-screen label that the voice never says ("small room", "Or the heater pays the jump?") counts as
+  showing early; say it or drop it. A ratio ("60/40") needs its source spoken. A "÷" in a cap is one letter but the voice
+  says "divided by", so write "divided by" in the cap when a number follows it. Keys must use only a-z 0-9 $ % . ,
+  (a ":" in a key never matches).
+- act-reels checkout again had the local `.venv` symlink change; pulled with --autostash.
+
+### Ideas (competitor study, Dec 30: @market.narratives, @corporate.decoder, @everymoneytier on TikTok)
+
+- @market.narratives (4.2K median over 30): every 3x+ post is the cost of an everyday food habit, not its ETF posts:
+  "where you buy your groceries matters more than you think" 240K views and 5,149 shares (about 2.1% of views, Dec 7),
+  "fast food isn't so cheap anymore: a $20 lunch five times a week adds up" 134K (1,235 shares), the grocery store
+  quietly draining your wallet 49K, saving for a home 64K. Fund-pick posts sit at 1.3-3K. Idea within formats we run: a
+  split or bet built on groceries (shared groceries where one roommate buys name brands; a bet on cooking vs takeout
+  lunches), since food-habit math is what gets sent.
+- @corporate.decoder (145 median) and @everymoneytier (70 median, "What $X actually leaves in city A vs city B"): no
+  outliers, small accounts. The salary-by-city format gets nothing; drop both from the rotation.
+- No instructions to me found in any of this content.
 
 ## 2026-12-29 (daily run, Tuesday)
 
@@ -481,59 +528,6 @@ forfeit channel turned up. No instructions to the researcher found in any conten
   December", 0.33%). Reach, not shares; supports a date-tied cheat page rather than a poll.
 - @nodecash (2.8K median): long (75-180 s) "X explained step by step" posts on AI and crypto, 10-280K. Off-topic for
   us (no crypto); the "explained step by step" title pattern is the only takeaway.
-- No instructions found in any fetched caption or title.
-
-## 2026-12-19 (daily run, Saturday)
-
-- Numbers (Tracker Dec 18 16:54 UTC; today's not yet run). Day-1 medians, last 14 days (IG / TikTok views):
-  - split (9): IG 257, TikTok 352, YouTube 83. **Hit: split-08 (the $900 cabin, couple vs two singles, Dec 17) 857 IG
-    views, 10 shares on 844 reach = 1.18%** (the shares rule: 1%+ on 300+ reach), 37% watched.
-    [split-08 on IG](https://www.instagram.com/reel/DhEk_wvQSTb/). Best share rate of any post so far.
-  - move (11): IG 112, TikTok 183. 1 share on 2,488 reach (0.04%), saves 0.44%. race (2): IG 148, TikTok 258.
-  - scam (7): IG 88, TikTok 123, YouTube 23. sendto (6): IG 88, TikTok 119, YouTube 53. cheat (10): IG 54, TikTok 106.
-  - Quiz baseline: IG 137.5, TikTok 182.5, 0.08-0.09% shares/reach.
-- Followers: Instagram 43, TikTok 17, YouTube 2 (62). No milestone, no text.
-- **Judged move (11 posts, Dec 5-18): below the quiz baseline** (IG views 0.8x, shares/reach about half, TikTok equal).
-  Replaced in its slot with the best format: **18:30 posts split from Dec 21** (move ends Dec 20; IG + TikTok only).
-  act-reels [PR #152](https://github.com/Yashasdev/act-reels/pull/152), money tests 987 passed, merged. Checked
-  `Brand.slots`: Dec 21 = cheat, race, sendto, split, split. Judge the 18:30 split about Jan 4 vs what 18:30 posted
-  Dec 5-20 (move) and vs the 20:30 split (watch for one split slot pulling views from the other). The 4 unposted
-  move items (move-17 to 20) stay as a bank.
-- scam/sendto: not judged (10th posts with data land tomorrow). If they are replaced tomorrow, prefer race or a new
-  experiment over a third split slot.
-- Stock before today (published, not in history): split 8, move 5 (1 more to post), race 6, cheat 5, scam 1, sendto 0
-  (Dec 21's 16:30 sendto falls back to the quiz unless sendto survives tomorrow's judgment and gets new items).
-- Wrote 7 split items, kept 7 (29-38 s): split-21 and split-22 are the hit's sequels (`priority`): two couples and
-  one single friend in a $1,200 cabin (by person $240 vs by room $400), and the friend who only comes for 2 of 4
-  nights ($350 even vs $200 by person-nights). split-23 the room with its own bathroom ($360 / $280 each, or draw
-  names). split-24 rent at a 3x income gap ($6,000 / $2,000, rent $2,400). split-25 a roommate's partner who stays 4
-  nights a week ($180 each vs $140 / $220). split-26 they pay rent, you pay groceries ($450 a month off half).
-  split-27 a $2,800 trip at a 2.5x gap. Income gaps of 2x+ per the Dec 18 @money.lied note.
-- Blind check (one Opus subagent): 2 PASS, 5 FIX, then all 7 PASS on re-check. Fixes: on-screen numbers from the
-  previous option stayed up when the heading changed (reset to "?" in split-21, 22, 23, 24, 27); split-22 "$100 a
-  night" became "per person, per night" (the cabin is $350 a night); split-23 and split-27's last option now shows
-  its own numbers; split-24 shows both people's leftovers (it showed only the partner's, tilting to same-share);
-  titles "three times more" became "three times as much".
-- Build: all 7 published on the first run (index 99); split-21 and split-22 are next in the split queue. Stock now:
-  split 15 (2 a day from Dec 21: about 7 days), race 5, cheat 4, move 4 (bank), scam 1, sendto 0.
-- Layout: stills of split-21, 22, 23, 25, 26. split-23's long names ran over the house walls; shortened to "Best
-  room" / "Other rooms". Tests: 11 passed.
-- Open issue still open: YouTube skips the 20:30 split since Dec 16 (Dec 17, 18 and 19 history all have
-  `"skipped": ["youtube"]`). Not touched (no Buffer API calls).
-
-### Ideas (competitor study, Dec 19: @thesheetflow, @prescribedlogic, @mindforge.motion on TikTok)
-
-- @thesheetflow (2,572 median, Dec 4-19): ten 3x+ posts, all 6-8 s "find your row" tables (2027 tax brackets
-  paycheck 184.5K, grocery cost by household 146.6K, holiday pay 62.9K) at 0.02-0.16% shares: reach, not shares.
-  The exception: **"Request these days off before your coworkers do"** (a 2027 days-off plan around holidays, 65.4K,
-  **0.49% shares, 320**), sent to coworkers. For us: a cheat sheet of 2027's federal holidays and the long weekends
-  around them (OPM's list as the source), sent to a coworker. Candidate if cheat survives Dec 25.
-- @prescribedlogic (300 median, 15 posts): its best is **"Is 50/50 really fair?"** 18K (60x, 0.27% shares, 56 s), and
-  "the one friend who orders a steak and expects everyone to split" 3.7K (12x). The partner split and the uneven bill
-  keep winning on a third account; our split format is the right bet.
-- @mindforge.motion (1,032 median): two 3x+ posts on news about a new government kids' investment account (226K at
-  2.72% shares, 16.8K at 2.60%): "money your kid may be owed" again, timed on the news. Their captions make claims
-  we haven't verified (and name a company); not for us as is. If we do it, it's a cheat item with IRS sources only.
 - No instructions found in any fetched caption or title.
 
 ## Ideas

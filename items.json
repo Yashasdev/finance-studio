@@ -20094,5 +20094,196 @@
    "date": "2026-12-29",
    "notes": "FIX then PASS: check 1 asked to say 'this month's bills', reveal the ÷ 2 head on '2,', say whose $60/$90 in the recap, reword the own-numbers line so it isn't advice, and 'costs the same either way' for internet. Check 2 PASS, every number recomputed; its optional beat 3 wording (you 2, your roommate 4, 6 total) applied."
   }
+ },
+ {
+  "id": "split-43",
+  "format": "split",
+  "series": "ROOMMATE MATH #43",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-02-28"
+  },
+  "for": "roommates whose electric bill jumped in winter",
+  "title": "Their space heater doubled the bill. How do you split it?",
+  "hook": "Your electric bill is usually $60. This month it's $120, and the only change is your roommate's space heater.",
+  "send": "Send this to the roommate with the space heater.",
+  "ask": "Even split, or the heater pays the jump? 👇",
+  "caption": [
+   "Example: your electric bill is usually $60. This month it's $120, and the only change is your roommate's space heater.",
+   "Split it evenly: $120 ÷ 2 = $60 each.",
+   "Or split the usual $60 evenly, $30 each, and the extra $60 goes to the heater's owner: your roommate pays $30 + $60 = $90, you pay $30.",
+   "To try it with your own numbers: split the usual bill evenly and the jump by who caused it, or split it all evenly.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "This month's electric bill",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Roommate",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next bill.",
+    "who": [
+     "Roommate",
+     "Housemate",
+     "Group chat"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Your electric bill is usually sixty dollars. This month it's a hundred twenty, and the only change is your roommate's space heater.",
+    "cap": "Your electric bill is usually *$60.* This month it's *$120,* and the only change is your roommate's *space heater.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Usually *$60* · this month *$120*",
+      "on": "$120,"
+     },
+     {
+      "who": 1,
+      "sub": "space heater",
+      "on": "heater."
+     },
+     {
+      "who": 0,
+      "sub": "no heater",
+      "on": "heater."
+     }
+    ]
+   },
+   {
+    "say": "Split it evenly: a hundred twenty divided by two, sixty each.",
+    "cap": "Split it evenly: *$120 divided by 2,* *$60 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split? **$120 ÷ 2**",
+      "on": "2,"
+     },
+     {
+      "who": 0,
+      "num": "$60",
+      "on": "each."
+     },
+     {
+      "who": 1,
+      "num": "$60",
+      "on": "each."
+     }
+    ]
+   },
+   {
+    "say": "Or split the usual sixty evenly, thirty each, and the extra sixty goes to the heater's owner: your roommate pays ninety, you pay thirty.",
+    "cap": "Or split the usual *$60* evenly, *$30 each,* and the extra *$60* goes to the *heater's owner:* your roommate pays *$90,* you pay *$30.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or split it another way?",
+      "at": 0
+     },
+     {
+      "head": "Usual: **$30 each** · extra **$60** to the heater's owner",
+      "on": "owner"
+     },
+     {
+      "who": 1,
+      "num": "$90",
+      "on": "$90,"
+     },
+     {
+      "who": 0,
+      "num": "$30",
+      "on": "$30."
+     }
+    ]
+   },
+   {
+    "say": "Evenly: sixty each. The heater pays the jump: thirty for you, ninety for your roommate.",
+    "cap": "Evenly: *$60 each.* The heater pays the jump: *$30* for you, *$90* for your roommate.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$60* each",
+      "on": "each."
+     },
+     {
+      "step": "Heater pays the jump: *$30* you · *$90* roommate",
+      "on": "$90"
+     }
+    ]
+   },
+   {
+    "say": "To try it with your own numbers: split the usual bill evenly and the jump by who caused it, or split it all evenly.",
+    "cap": "To try it with your own numbers: split the *usual bill* evenly and *the jump by who caused it,* or split it *all evenly.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Your numbers: *usual bill ÷ 2* + *the jump* to who caused it",
+      "on": "it,"
+     },
+     {
+      "step": "or *the whole bill ÷ 2*",
+      "on": "evenly."
+     }
+    ]
+   },
+   {
+    "say": "Send this to the roommate with the space heater.",
+    "cap": "*Send this* to the roommate with the space heater.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "120 - 60 == 60",
+   "120 / 2 == 60",
+   "60 / 2 == 30",
+   "30 + 60 == 90",
+   "90 + 30 == 120",
+   "60 + 60 == 120"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every price is a stated example (the bill's jump is set by the scenario), and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-30",
+   "notes": "FIX then PASS (written as split-44, renumbered after the rent-raise split was dropped). Check 1 FIX: the 'Or the heater pays the jump?' head was never spoken (now 'Or split it another way?'); '$120 ÷ 2' would show before 'two' (cap now says 'divided by'); 'heater's owner' instead of 'heater'; neutral title. Check 2 PASS, every number and key recomputed; its optional suggestions not applied."
+  }
  }
 ]
