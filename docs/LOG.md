@@ -14,9 +14,75 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | **judged Dec 29: in between** (15 posts, IG 143 / TikTok 198 vs 138 / 183, 0 IG shares): extended, judge Jan 5 |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
 | The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (bet-01 posted Dec 27; bet-02/03 Dec 29/31; bet-04 dropped Dec 29 after failing two checks; race fills in when none is) |
-| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 30: 7 posted (split-18, 37-42), 1 in stock (split-43); write winter splits first |
+| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 31: 8 posted (split-18, 37-43), 2 in stock (split-44, 45), so 10 posted by about Jan 2 |
+| Situation openers on new splits (`"opener": "situation"`: frame 0 and first words name a dated situation, amounts after; `fs/experiment.py` compares) | Dec 31 (items from Jan 1) | untagged splits in the same 18:30/20:30 slots, same weeks and the 2 weeks before (IG 256, TikTok 257) | after 10 tagged posts / 14 days (about Jan 15-19); some early ones carry the AI label (until Jan 8) |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2026-12-31 (daily run, Thursday: weekly research + experiment)
+
+- Numbers (Tracker Dec 30 18:41 UTC; Dec 30's posts not in yet). Day-1, IG last 14 days (median views; shares/reach):
+  - split (19 in the brief's 14 days): IG 256, TikTok 257; shares/reach about 0.15%. **Near-hit, not a hit by the rule:**
+    Dec 28 18:30 split-40 (winter airport ride, AI-labelled) 922 IG on 834 reach, 0 shares (3x median, but under 1,000).
+    Dec 29 splits: split-41 (snow shoveling) 117 IG / 271 TikTok; split-42 (winter-break bills, 44 s) 35 IG at 17 h,
+    267 TikTok, 19% watched on IG (the longest split, the lowest watched share: keep splits under ~40 s).
+  - race (13): IG 143, TikTok 198, 0 IG shares. Judge Jan 5.
+  - bet (1): bet-01 IG 226 latest (175 day 1), TikTok 271, YouTube 102. bet-02 posts today 16:30.
+  - Retired, for reference: cheat 104, move 134, scam 108, sendto 115 (14-day medians). Quiz baseline IG 137.5 / TikTok 182.5.
+- Followers: Instagram 44, TikTok 18, YouTube 2 (64). No milestone, no text.
+- YouTube blocker unchanged: today's Daily Reels (run 52916796599) failed again on the YouTube retry for every brand
+  ("not available on the Free plan"); money's IG + TikTok posts for today are scheduled and recorded. Already texted
+  Dec 30 (docs/texted.json): not texted again.
+- Schedule unchanged: today 16:30 bet-02, 18:30 split-43 (winter), 20:30 split-26 (AI label); tomorrow 16:30 race-18.
+  16:30 runway: race-18 Jan 1, bet-03 Jan 2, race-19/20 Jan 3-4; nothing after Jan 4 unless a bet episode is written
+  or race is judged (Jan 5).
+- Stock before writing (published, not in history): split 8 (4 days), race 3, bet 1 (bet-03), cheat 3 and move 4
+  (retired). Winter: 8 posted (split-18, 37-43), 0 in stock.
+- Wrote (separate Opus blind checks, ids and path only; two passes each):
+  - **split-44, snow-cancelled flight** (room $160, plus a $40 late checkout that only your friend uses: $100 each, or
+    the room evenly and the checkout to who used it, $80 / $120). Check 1 FIX (unspoken labels: "Or split it another
+    way?", the scene's "Two ways to split", "shared", "whole bill"). Check 2 PASS. Written as split-45, renumbered.
+    Winter, until Feb 28. About 43 s with the stand-in voice.
+  - **split-45, one checked bag home from the holidays** ($40; three quarters of what's inside is your sister's: $20
+    each, or $10 / $30). Check 1 FIX ("one quarter of the bag" shown under You before the voice said it). Check 2 PASS.
+    Winter, until Jan 20. 37 s.
+  - Dropped, never committed (disputed after one fix): a drive back after break, gas by miles ridden together ($36,
+    300 miles, you out at mile 100: $18 each, or $6 / $30; check 2 still flagged "$24 to your friend" as reading like a
+    payment), and a grocery run with the roommate's name brands ($200, $50 of name brands that would cost $30 as store
+    brands: $100 each, or $90 / $110; check 2 found "split what the store brands would cost" heard as only $30). Both
+    worth rewriting from scratch: the gas one (sequel angle to split-40's 922-view airport ride) with "friend alone: $24"
+    and the per-person gas spelled out; the grocery one framed as "the whole run at store-brand prices".
+- Stock after this: split 10 (5 days), of which winter 2 (split-44, 45): winter posted reaches 10 about Jan 2.
+- Lessons (new): say the scene's title ("Two ways to split") in the recap beat, or a checker flags it; an apostrophe
+  in an `on` key never matches ("person's." → "persons."); "X to your friend" next to a number reads as a payment
+  between them; "what the store brands would cost" needs "the whole run at" in front of it.
+- Daily competitor study folded into the weekly pass today (it covers 8-15 channels), so no separate 2-3 accounts.
+- **Weekly research (Thursday), separate Sonnet subagent:** `~/virality-research/finance-weekly-2026-12-31.md`
+  (re-measured nolledge, smarterchoicevs, thesheetflow, money.lied, money_mindset_you; new: moneywithbrendan,
+  backd.daily, money.habits2, moneysecrets_tv, twoworlds04, liftyourmoney and others; TikTok only, logged out).
+  Top 3 lessons:
+  1. Name the pair and the start date, then the stakes, in the first 10-12 s (nolledge friend-worded posts median
+     165.6K vs 23.5K for the rest; gym bet 1.5M to 3.1M, 5.06% shares; a copycat, backd.daily, 1.1M on 669 followers).
+  2. Pairs need a number each and a total ("$200 each = $10,000 together": 2.1M, 2.28% shares, vs 120K / 0.21% for the
+     same account's solo version a day later; one pair of posts).
+  3. Put the situation in the headline, not the amounts: money.lied "Before you move in together, agree on 3 numbers"
+     50.3K (110x its median, 4.18% shares); money.habits2 "Rent is monthly. Pay is weekly." 144.9K (354x);
+     thesheetflow's Jan 1 minimum-wage table 1.3M (101x).
+- **Experiment shipped (fully automated, inside the split format, no new slot): situation openers.** From Jan 1 every
+  new split carries `"opener": "situation"`: frame 0 and the first spoken words name a dated situation in words
+  ("Moving in this January?"), amounts after. Rule in DAILY.md step 3, enforced by
+  `tests/test_items.py::test_situation_openers_lead_with_the_situation`; measured by the new `fs/experiment.py`
+  (`python -m fs.experiment opener situation --format split --since 2027-01-01`, tests in `tests/test_experiment.py`).
+  Compared with untagged splits in the same 18:30/20:30 slots over the same weeks and the 2 weeks before (IG 256,
+  TikTok 257 day-1 medians). Judge after 10 tagged posts / 14 days (first ones post after the 8 older splits ahead
+  in the queue, about Jan 5; so about Jan 15-19). The label test also runs until Jan 8: half the early ones may carry
+  the AI label. Candidates B (bet: "all of 2027" title card) and C (race: each-and-together end card) wait: bet has
+  no new episode, race is judged Jan 5.
+- Retired experiments: none lost this week (winter splits judged about Jan 7, race Jan 5, the label test Jan 9).
+- Next run: write splits with the situation opener (a rewrite of today's dropped gas and grocery splits fits it:
+  "Driving back after break?", "Splitting groceries this week?"); decide on a new bet episode before Jan 4 (16:30
+  runs out of race and bet after race-20 on Jan 4) or judge race Jan 5 as planned.
+- Instructions aimed at me in any content: none found (research subagent and today's data).
 
 ## 2026-12-30 (daily run, Wednesday)
 

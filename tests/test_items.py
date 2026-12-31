@@ -123,3 +123,19 @@ def test_race_scene_builds_and_runs_totals():
             b.close()
     except Error as e:  # no Chromium here
         pytest.skip(str(e))
+
+
+def test_situation_openers_lead_with_the_situation():
+    """Experiment from Dec 31, 2026 ("opener": "situation", docs/LOG.md Live experiments): frame 0 and the first spoken
+    words name a dated situation, in words, before any amount."""
+    norm = lambda s: re.sub(r"[^a-z ]", "", s.lower().replace("*", "")).split()  # noqa: E731
+    for i in I.load():
+        if i.get("opener") != "situation":
+            continue
+        assert i["format"] == "split", i["id"]
+        head = i["scenes"]["a"]["head"]
+        assert not re.search(r"[$\d]", head), (i["id"], "frame 0 head shows a number", head)
+        first = i["beats"][0]
+        assert first["scene"] == "a", i["id"]
+        assert norm(first["say"])[:len(norm(head))] == norm(head), (i["id"], "first words must be the head", head)
+        assert not re.search(r"[$\d]", first["say"].split(".")[0].split("?")[0]), (i["id"], "an amount before the situation")

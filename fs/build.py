@@ -26,7 +26,7 @@ OUT = ROOT / "out"
 RELEASE = "videos"
 REPO = "Yashasdev/finance-studio"
 BUILD = 2  # raise to rebuild every published video
-CAPTION_ONLY = ("send", "ask", "caption", "hook", "title", "checked", "facts", "season")
+CAPTION_ONLY = ("send", "ask", "caption", "hook", "title", "checked", "facts", "season", "opener")
 
 
 def item_hash(it: dict) -> str:

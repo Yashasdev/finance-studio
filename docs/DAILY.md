@@ -89,6 +89,13 @@ Local dry run of what a day will post (renders only, posts nothing):
   next, and leaves them out after `until`, so a holiday split never posts late. Until 10 winter splits have posted (about
   Jan 7), make at least 1 in 3 new splits a winter one (the heater bill, the New Year's party settle-up, holiday travel, a snow
   day). Their recap and "with your own numbers" beats must show BOTH options on screen; that was why the Dec 24 drafts were dropped.
+- **Situation openers (experiment from Dec 31, 2026; LOG "Live experiments"):** every new split from Jan 1, 2027 carries
+  `"opener": "situation"`: frame 0 (scene a's default `head`) names the situation in words with no number ("Moving in
+  this January?", "Snow cancels your flight"), and the first spoken words are that same head; amounts come after
+  (`tests/test_items.py` enforces it). Winter splits count too. Compare tagged against untagged splits with
+  `~/.venvs/finstudio/bin/python -m fs.experiment opener situation --format split --since 2027-01-01` (day-1 views and
+  shares/saves per reach, IG and TikTok). Judge after 10 tagged posts / 14 days; half of them may carry the AI label
+  until Jan 8, so say so.
 - Write new items in `items.json` (append only; ids `<format>-NN` numbered in order; copy the shape of the
   existing ones). Rules for every item:
   - who it's for (`for`), who they'd send it to (`send`, starts "Send this to", names a specific person), and why
