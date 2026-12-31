@@ -20285,5 +20285,207 @@
    "date": "2026-12-30",
    "notes": "FIX then PASS (written as split-44, renumbered after the rent-raise split was dropped). Check 1 FIX: the 'Or the heater pays the jump?' head was never spoken (now 'Or split it another way?'); '$120 ÷ 2' would show before 'two' (cap now says 'divided by'); 'heater's owner' instead of 'heater'; neutral title. Check 2 PASS, every number and key recomputed; its optional suggestions not applied."
   }
+ },
+ {
+  "id": "split-44",
+  "format": "split",
+  "series": "ROOMMATE MATH #44",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-02-28"
+  },
+  "for": "friends stuck at the airport when snow cancels a flight",
+  "title": "Snow cancels your flight. One hotel room, and only your friend checks out late.",
+  "hook": "Snow cancels your flight. You and a friend share a $160 hotel room, and your friend adds a $40 late checkout.",
+  "send": "Send this to the friend you're stuck at the airport with.",
+  "ask": "Split it evenly, or the late checkout goes to who used it? 👇",
+  "caption": [
+   "Example: snow cancels your flight. You and a friend share a $160 hotel room. You fly out at dawn; your friend flies later, so they add a $40 late checkout. Total: $200.",
+   "Split it evenly: $200 ÷ 2 = $100 each.",
+   "Or split the room evenly, $80 each, and the late checkout goes to who used it: you pay $80, your friend pays $80 + $40 = $120.",
+   "To try it with your own numbers: split what you both used evenly and the extras to whoever used them, or split it all evenly.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Flight cancelled: one hotel room",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Friend",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you book the room.",
+    "who": [
+     "Best friend",
+     "Travel buddy",
+     "Group chat"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Snow cancels your flight. You and a friend share a hundred sixty dollar hotel room.",
+    "cap": "Snow cancels your flight. You and a friend share a *$160* hotel room.",
+    "scene": "a",
+    "add": [
+     {
+      "head": "One hotel room: *$160*",
+      "on": "$160"
+     }
+    ]
+   },
+   {
+    "say": "You fly out at dawn. Your friend flies later, so they add a forty dollar late checkout. Total: two hundred.",
+    "cap": "You fly out at dawn. Your friend flies later, so they add a *$40 late checkout.* Total: *$200.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "sub": "flies at dawn",
+      "on": "dawn."
+     },
+     {
+      "who": 1,
+      "sub": "late checkout: $40",
+      "on": "checkout."
+     },
+     {
+      "head": "Room *$160* + late checkout *$40* = *$200*",
+      "on": "$200."
+     }
+    ]
+   },
+   {
+    "say": "Split it evenly: two hundred divided by two, a hundred each.",
+    "cap": "Split it evenly: *$200 divided by 2,* *$100 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Even split? **$200 ÷ 2**",
+      "on": "2,"
+     },
+     {
+      "who": 0,
+      "num": "$100",
+      "on": "each."
+     },
+     {
+      "who": 1,
+      "num": "$100",
+      "on": "each."
+     }
+    ]
+   },
+   {
+    "say": "Or split the room evenly, eighty each, and the late checkout goes to who used it: eighty for you, a hundred twenty for your friend.",
+    "cap": "Or split the room evenly, *$80 each,* and the late checkout goes to *who used it:* *$80* for you, *$120* for your friend.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or split the room evenly?",
+      "at": 0
+     },
+     {
+      "head": "Room: **$80 each** · late checkout to who used it",
+      "on": "used"
+     },
+     {
+      "who": 0,
+      "num": "$80",
+      "on": "you,"
+     },
+     {
+      "who": 1,
+      "num": "$120",
+      "on": "$120"
+     }
+    ]
+   },
+   {
+    "say": "Two ways to split. Evenly: a hundred each. Room evenly, checkout to who used it: eighty for you, a hundred twenty for your friend.",
+    "cap": "Two ways to split. Evenly: *$100 each.* Room evenly, checkout to who used it: *$80* for you, *$120* for your friend.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Even split: *$100* each",
+      "on": "each."
+     },
+     {
+      "step": "Room evenly, checkout to who used it: *$80* you · *$120* friend",
+      "on": "$120"
+     }
+    ]
+   },
+   {
+    "say": "To try it with your own numbers: split what you both used evenly, and the extras to whoever used them. Or split it all evenly.",
+    "cap": "To try it with your own numbers: split *what you both used* evenly, and *the extras* to whoever used them. Or split it *all evenly.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Your numbers: *what you both used ÷ 2* + *extras* to who used them",
+      "on": "them."
+     },
+     {
+      "step": "or split it *all evenly*",
+      "on": "evenly."
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend you're stuck at the airport with.",
+    "cap": "*Send this* to the friend you're stuck at the airport with.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "160 + 40 == 200",
+   "200 / 2 == 100",
+   "160 / 2 == 80",
+   "80 + 40 == 120",
+   "80 + 120 == 200",
+   "100 - 80 == 20"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: the room price and late-checkout fee are stated examples, and each split is presented as one option, not a rule. Nothing is said about airline rules for weather cancellations.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-31",
+   "notes": "FIX then PASS (written as split-45, renumbered): check 1 found unspoken labels ('Or split it another way?', 'Two ways to split', 'shared', 'whole bill'); now 'Or split the room evenly?', beat 4 opens 'Two ways to split.', steps use the spoken words. Check 2 PASS: every number recomputed, keys after the voice, both options with both people's numbers, no outside facts."
+  }
  }
 ]
