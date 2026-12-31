@@ -20487,5 +20487,196 @@
    "date": "2026-12-31",
    "notes": "FIX then PASS (written as split-45, renumbered): check 1 found unspoken labels ('Or split it another way?', 'Two ways to split', 'shared', 'whole bill'); now 'Or split the room evenly?', beat 4 opens 'Two ways to split.', steps use the spoken words. Check 2 PASS: every number recomputed, keys after the voice, both options with both people's numbers, no outside facts."
   }
+ },
+ {
+  "id": "split-45",
+  "format": "split",
+  "series": "ROOMMATE MATH #45",
+  "speed": 0.92,
+  "season": {
+   "name": "winter",
+   "until": "2027-01-20"
+  },
+  "for": "siblings flying back after the holidays",
+  "title": "One $40 checked bag. Three quarters of what's inside is your sister's.",
+  "hook": "You and your sister share one $40 checked bag home from the holidays. Three quarters of what's inside is hers, one quarter is yours.",
+  "send": "Send this to the sibling you're sharing a bag with.",
+  "ask": "Half each, or by how much of the bag is yours? 👇",
+  "caption": [
+   "Example: you and your sister share one $40 checked bag home from the holidays. Three quarters of what's inside is hers; one quarter is yours.",
+   "Split it evenly: $40 ÷ 2 = $20 each.",
+   "Or split it by how much of the bag is yours: one quarter of $40 is $10 for you, three quarters is $30 for your sister.",
+   "To try it with your own numbers: split it evenly, or split it by how much of the bag is each person's.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "One checked bag home",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Sister",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you check the bag.",
+    "who": [
+     "Sister",
+     "Brother",
+     "Family chat"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "You and your sister share one forty dollar checked bag home from the holidays. Three quarters of what's inside is hers, one quarter is yours.",
+    "cap": "You and your sister share one *$40* checked bag home from the holidays. *Three quarters* of what's inside is *hers,* *one quarter* is *yours.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "One checked bag: *$40*",
+      "on": "$40"
+     },
+     {
+      "who": 1,
+      "sub": "three quarters of the bag",
+      "on": "hers,"
+     },
+     {
+      "who": 0,
+      "sub": "one quarter of the bag",
+      "on": "yours."
+     }
+    ]
+   },
+   {
+    "say": "Split the forty dollars evenly: forty divided by two, twenty each.",
+    "cap": "Split the *$40* evenly: *$40 divided by 2,* *$20 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Split it evenly? **$40 ÷ 2**",
+      "on": "2,"
+     },
+     {
+      "who": 0,
+      "num": "$20",
+      "on": "each."
+     },
+     {
+      "who": 1,
+      "num": "$20",
+      "on": "each."
+     }
+    ]
+   },
+   {
+    "say": "Or split it by how much of the bag is yours. One quarter of forty is ten for you. Three quarters is thirty for your sister.",
+    "cap": "Or split it by how much of the bag is yours. *One quarter* of *$40* is *$10* for you. *Three quarters* is *$30* for your sister.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or by how much of the bag is yours?",
+      "at": 0
+     },
+     {
+      "who": 0,
+      "num": "$10",
+      "on": "$10"
+     },
+     {
+      "who": 1,
+      "num": "$30",
+      "on": "$30"
+     },
+     {
+      "head": "By how much is yours: **1/4 of $40 = $10** · **3/4 = $30**",
+      "on": "sister."
+     }
+    ]
+   },
+   {
+    "say": "Two ways to split. Evenly: twenty each. By how much of the bag is yours: ten for you, thirty for your sister.",
+    "cap": "Two ways to split. Evenly: *$20 each.* By how much of the bag is yours: *$10* for you, *$30* for your sister.",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Evenly: *$20* each",
+      "on": "each."
+     },
+     {
+      "step": "By how much of the bag is yours: *$10* you · *$30* sister",
+      "on": "$30"
+     }
+    ]
+   },
+   {
+    "say": "To try it with your own numbers: split it evenly, or split it by how much of the bag is each person's.",
+    "cap": "To try it with your own numbers: split it *evenly,* or split it by *how much of the bag is each person's.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Your numbers: *evenly*",
+      "on": "evenly,"
+     },
+     {
+      "step": "or by *how much of the bag is each person's*",
+      "on": "persons."
+     }
+    ]
+   },
+   {
+    "say": "Send this to the sibling you're sharing a bag with.",
+    "cap": "*Send this* to the sibling you're sharing a bag with.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "40 / 2 == 20",
+   "40 * 0.25 == 10",
+   "40 * 0.75 == 30",
+   "10 + 30 == 40",
+   "0.25 + 0.75 == 1",
+   "20 - 10 == 10"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: the bag fee is a stated example (no airline is named), and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2026-12-31",
+   "notes": "FIX then PASS: check 1 found 'one quarter of the bag' under You before the voice said it; beat 1 now ends 'one quarter is yours' (keys hers, / yours.), 'Split the $40 evenly', head 'By how much is yours'. Check 2 PASS: every number recomputed, keys after the voice, both options with both people's numbers, no airline named."
+  }
  }
 ]
