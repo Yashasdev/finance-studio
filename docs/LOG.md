@@ -51,6 +51,9 @@ Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.
       lease." was never spoken.
     All three are worth rewriting from scratch with today's lessons. The deposit one needs its general rule spoken:
     "each pays their rent ÷ total rent × the deposit".
+- Build fix: run 53161117132 failed in the whisper check (PyAV 19.2.0, released since Dec 31, dropped the
+  `metadata_errors` argument faster-whisper 1.2.1 passes). Pinned `av<19` in requirements.txt (the Mac runs 18.1.1);
+  the next build (53161969189) passed and published split-46.
 - Stock after this: split 9 (4.5 days, under the 5-day target; write splits first next run), race 2, bet 1.
 - Lessons (new): say "you pay $X, your friend pays $Y" in the recap, never "$Y for your friend" (it reads as a
   payment); key a head to the word where the voice says it, not `"at": 0`; a general "your own numbers" rule must
