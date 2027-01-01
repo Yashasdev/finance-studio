@@ -20678,5 +20678,200 @@
    "date": "2026-12-31",
    "notes": "FIX then PASS: check 1 found 'one quarter of the bag' under You before the voice said it; beat 1 now ends 'one quarter is yours' (keys hers, / yours.), 'Split the $40 evenly', head 'By how much is yours'. Check 2 PASS: every number recomputed, keys after the voice, both options with both people's numbers, no airline named."
   }
+ },
+ {
+  "id": "split-46",
+  "format": "split",
+  "series": "ROOMMATE MATH #46",
+  "speed": 0.92,
+  "opener": "situation",
+  "for": "friends sharing a pizza",
+  "title": "One $24 pizza. You ate 2 slices, your friend ate 6. Split it evenly?",
+  "hook": "Ordering pizza tonight? One $24 pizza, 8 slices. You eat 2. Your friend eats 6.",
+  "send": "Send this to the friend who always eats six slices.",
+  "ask": "Half each, or by slices? 👇",
+  "caption": [
+   "Example: you and a friend order one $24 pizza with 8 slices. You eat 2; your friend eats 6.",
+   "Split it evenly: $24 ÷ 2 = $12 each.",
+   "Or split it by slices: $24 for 8 slices is $3 a slice. You pay for 2 slices, $6. Your friend pays for 6 slices, $18. $6 + $18 = $24.",
+   "With your own numbers: split it evenly, or find the price per slice and each of you pays for the slices you ate.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "table",
+    "head": "Ordering pizza tonight?",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Friend",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the next pizza night.",
+    "who": [
+     "Pizza friend",
+     "Group chat",
+     "Roommate"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Ordering pizza tonight? One twenty-four dollar pizza, eight slices. You eat two. Your friend eats six.",
+    "cap": "*Ordering pizza tonight?* One *$24* pizza, *8 slices.* You eat *2.* Your friend eats *6.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "One pizza: *$24*, 8 slices",
+      "on": "slices."
+     },
+     {
+      "who": 0,
+      "sub": "ate 2 slices",
+      "on": "2."
+     },
+     {
+      "who": 1,
+      "sub": "ate 6 slices",
+      "on": "6."
+     }
+    ]
+   },
+   {
+    "say": "Split it evenly: twenty-four divided by two, twelve each.",
+    "cap": "Split it evenly: *$24 divided by 2,* *$12 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Split it evenly? **$24 ÷ 2**",
+      "on": "2,"
+     },
+     {
+      "who": 0,
+      "num": "$12",
+      "on": "each."
+     },
+     {
+      "who": 1,
+      "num": "$12",
+      "on": "each."
+     }
+    ]
+   },
+   {
+    "say": "Or split it by slices. Twenty-four dollars for eight slices is three dollars a slice.",
+    "cap": "Or split it by slices. *$24* for *8 slices* is *$3 a slice.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or split it by slices?",
+      "on": "slices."
+     },
+     {
+      "head": "By slices: **$24 for 8 slices = $3** a slice",
+      "on": "slice."
+     }
+    ]
+   },
+   {
+    "say": "You pay for two slices, six dollars. Your friend pays for six slices, eighteen dollars.",
+    "cap": "You pay for *2 slices,* *$6.* Your friend pays for *6 slices,* *$18.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$6",
+      "on": "$6."
+     },
+     {
+      "who": 1,
+      "num": "$18",
+      "on": "$18."
+     }
+    ]
+   },
+   {
+    "say": "Two ways to split. Evenly: you each pay twelve. By slices: you pay six, your friend pays eighteen.",
+    "cap": "Two ways to split. Evenly: you each pay *$12.* By slices: you pay *$6,* your friend pays *$18.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Evenly: you each pay *$12*",
+      "on": "$12."
+     },
+     {
+      "step": "By slices: you pay *$6* · friend pays *$18*",
+      "on": "$18."
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: split it evenly, or find the price per slice and each of you pays for the slices you ate.",
+    "cap": "With your own numbers: split it *evenly,* or find *the price per slice* and each of you pays for *the slices you ate.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Your numbers: *evenly*",
+      "on": "evenly,"
+     },
+     {
+      "step": "or *price per slice × the slices you ate*",
+      "on": "ate."
+     }
+    ]
+   },
+   {
+    "say": "Send this to the friend who always eats six slices.",
+    "cap": "*Send this* to the friend who always eats six slices.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "24 / 2 == 12",
+   "24 / 8 == 3",
+   "3 * 2 == 6",
+   "3 * 6 == 18",
+   "6 + 18 == 24",
+   "2 + 6 == 8"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: the pizza price and slices are stated examples (no restaurant is named), and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2027-01-01",
+   "notes": "PASS on the first check: every number recomputed (24/2, 24/8, 3x2, 3x6, 6+18), every on key lands on or after the spoken word ('2.' does not match '$24'; 'slice.' skips 'slices.'), both options with both people's numbers in the recap and your-numbers beat, no restaurant named, 'you pay / friend pays' reads as shares. Written as split-47 and renumbered after the deposit split ahead of it was dropped."
+  }
  }
 ]
