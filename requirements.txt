@@ -5,3 +5,4 @@ soundfile
 numpy
 imageio-ffmpeg
 pytest
+av<19  # av 19 dropped open(metadata_errors=...), which faster-whisper 1.2.1 passes (build failure Jan 1, 2027)
