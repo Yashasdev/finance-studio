@@ -15,9 +15,69 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
 | The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (bet-01 posted Dec 27; bet-02/03 Dec 29/31; bet-04 dropped Dec 29 after failing two checks; race fills in when none is) |
 | Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 31: 8 posted (split-18, 37-43), 2 in stock (split-44, 45), so 10 posted by about Jan 2 |
-| Situation openers on new splits (`"opener": "situation"`: frame 0 and first words name a dated situation, amounts after; `fs/experiment.py` compares) | Dec 31 (items from Jan 1) | untagged splits in the same 18:30/20:30 slots, same weeks and the 2 weeks before (IG 256, TikTok 257) | after 10 tagged posts / 14 days (about Jan 15-19); some early ones carry the AI label (until Jan 8) |
+| Situation openers on new splits (`"opener": "situation"`: frame 0 and first words name a dated situation, amounts after; `fs/experiment.py` compares) | Dec 31 (items from Jan 1) | untagged splits in the same 18:30/20:30 slots, same weeks and the 2 weeks before (IG 256, TikTok 257) | after 10 tagged posts / 14 days (about Jan 15-19); some early ones carry the AI label (until Jan 8). Jan 1: 1 tagged item (split-46), 0 posted |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2027-01-01 (daily run, Friday)
+
+- Numbers (Tracker Dec 31 18:58 UTC; Dec 31's posts not in yet). Day-1, last 14 days (IG / TikTok median views):
+  - split (20): IG 226, TikTok 262. No new hit by the rule: Dec 30 splits 114 and 109 IG at under a day (30-31%
+    watched). Best still split-04/06 (1.2K), split-40 922 (near-hit, under 1,000).
+  - race (12 in the window): IG 138, TikTok 198; Dec 30 race-17 IG 7 / TikTok 135 at under a day, 13-16% watched
+    (the lowest watched share this week). Judge Jan 5.
+  - bet (1 measured): bet-01 IG 175, TikTok 265, YouTube 84. bet-02 (Dec 31) not in yet.
+  - Quiz baseline IG 137.5 / TikTok 182.5.
+- Followers: Instagram 44 (+0 since Dec 23), TikTok 18, YouTube 2 (64). No milestone, no text.
+- YouTube blocker unchanged: today's Daily Reels (run 53141203041) failed again only on the YouTube retry ("not
+  available on the Free plan"); money's IG + TikTok posts are scheduled and recorded. Texted Dec 30: not again. The
+  02:54 UTC Health check also failed (not money-specific; not ours to fix).
+- Schedule unchanged: today 16:30 race-18, 18:30 and 20:30 split-44/45 (winter, so winter posted reaches 10 today:
+  split-18, 37-45; judge the winter tag about Jan 7 as planned); tomorrow 16:30 bet-03.
+  16:30 runway: bet-03 Jan 2, race-19 Jan 3, race-20 Jan 4, then nothing.
+- Stock before writing (published, not in history): split 8 (4 days), race 2, bet 1, cheat 3 and move 4 (retired).
+- Wrote 6 drafts, kept 1 (separate Opus blind checks, ids and path only; a fresh checker for each pass):
+  - **split-46, one pizza** ($24, 8 slices; you eat 2, your friend 6: $12 each, or $3 a slice, $6 / $18). PASS on
+    check 1. Situation opener ("Ordering pizza tonight?"). Written as split-47 and renumbered. 36 s.
+  - Dropped, never committed (disputed after one fix):
+    - the drive back after break, gas by who's in the car ($36, 300 miles, you out at mile 100: $18 each, or $6 / $30).
+      Check 1 flagged mile-marker labels the voice never said. Check 2 flagged "$30 for your friend" as reading like a
+      payment, and a head shown at the beat's start before it was spoken.
+    - groceries at store-brand prices ($200, $20 of name-brand extra: $100 each, or $90 / $110). Check 1 flagged the
+      flipped "$20 more" label and an unspoken "÷ 2". Check 2 flagged the same two things as the drive.
+    - the January security deposit ($1,500, rents $600 / $900: $750 each, or $600 / $900 like the rent). Check 1 found
+      "one month of your own rent" only works when the deposit equals a month's total rent. Check 2 flagged that the
+      your-numbers beat gave no formula, "total" was dropped from the voice, and the send card's "Before you sign the
+      lease." was never spoken.
+    All three are worth rewriting from scratch with today's lessons. The deposit one needs its general rule spoken:
+    "each pays their rent ÷ total rent × the deposit".
+- Stock after this: split 9 (4.5 days, under the 5-day target; write splits first next run), race 2, bet 1.
+- Lessons (new): say "you pay $X, your friend pays $Y" in the recap, never "$Y for your friend" (it reads as a
+  payment); key a head to the word where the voice says it, not `"at": 0`; a general "your own numbers" rule must
+  work for any numbers and be spoken; the send card's `text` counts as unspoken on-screen text to some checkers;
+  a banner over ~32 characters fails the safe-area test ("college students getting a ride back to
+  campus after break" → "anyone riding back after break"); a sub under "You" needs no verb ("gets out" read "You gets
+  out"); mile markers ("Miles 1 to 100") count as unspoken labels when the voice says "the first hundred miles".
+- Next run: the 16:30 slot runs dry after Jan 4. Write a bet episode (ideas: a month without delivery apps, a
+  rematch) or race items before then, depending on the Jan 5 race verdict (race has 0 IG shares in 15+ posts, so a
+  bet episode is the better bet). Keep splits at 5+ days with situation openers; a paid-weekly rent split fits
+  today's competitor lesson.
+- Instructions aimed at me in any content: none found.
+
+### Ideas (competitor study, Jan 1: @null.monolith, @money.habits2, @money.lied on TikTok; @moneyideas30 failed in yt-dlp, "account private or embedding disabled": drop it from the rotation)
+
+- @null.monolith (median 476K over its newest 30): a recurring named character carries its biggest posts: "Tom's
+  Charity" 4.7M and 62.1K reposts (about 1.3% of views, Dec 26), with "Tom's Ferry" 257K and "Tom's Car PARK
+  Business" 601K the same week; "Why the Rich Look Broke on Paper" 1.2M. Idea within formats we run: The Bet already
+  uses the same two friends; give them names in the title and keep them across episodes ("Sam and Jo's $500 bet").
+- @money.habits2 (median 413 over 14): "Rent is monthly. Your paycheck is weekly." 147.1K (356x its median, Dec 27);
+  its follow-ups on the same weekly-pay theme 1.8-2.0K (4-5x). Idea: a split where one roommate is paid weekly and
+  the other monthly ("Paid weekly, rent due monthly?"), with a situation opener.
+- @money.lied (median 457 over 30): situation and goal headlines win, amount-first posts don't. "Before you move in
+  together, agree on these 3 numbers" 50.7K (2,118 reposts), "$27,560 saved as a couple in 2027" 29.7K, "Save $10,000
+  together in 2027" 3.1K; the "You take home $X. Your partner takes home $Y." openers sit at 197-471. Supports the
+  situation-opener experiment that starts with split-46/47.
+- No instructions to me found in any of this content.
 
 ## 2026-12-31 (daily run, Thursday: weekly research + experiment)
 
