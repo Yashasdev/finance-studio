@@ -21263,5 +21263,202 @@
    "date": "2027-01-02",
    "notes": "PASS on the first check: every number recomputed (120/2, 9+3, 120/12, 10x9, 10x3, 90+30), every on key lands on or after the spoken word, both options with both people's numbers in the recap and your-numbers beat, no business named. Written as split-49 and renumbered after the cabin split ahead of it was dropped."
   }
+ },
+ {
+  "id": "split-49",
+  "format": "split",
+  "series": "ROOMMATE MATH #49",
+  "speed": 0.92,
+  "opener": "situation",
+  "for": "couples moving in together",
+  "title": "Rent is $1,800. You take home $2,000, your partner $4,000. Split it evenly?",
+  "hook": "Moving in together this January? Rent is $1,800. You take home $2,000 a month. Your partner takes home $4,000.",
+  "send": "Send this to your partner before you sign the lease.",
+  "ask": "Half each, or by pay? 👇",
+  "caption": [
+   "Example: rent is $1,800. You take home $2,000 a month; your partner takes home $4,000.",
+   "Split it evenly: $1,800 ÷ 2 = $900 each.",
+   "Or split it by pay: you two take home $6,000, and $1,800 is 30% of that. Each of you pays 30% of your own pay: you pay $600, your partner pays $1,200. $600 + $1,200 = $1,800.",
+   "With your own numbers: split it evenly, or each pays rent ÷ your total pay × their own pay.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Moving in together this January?",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Partner",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you sign the lease.",
+    "who": [
+     "Partner",
+     "Best friend",
+     "Group chat"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Moving in together this January? Rent is eighteen hundred. You take home two thousand a month. Your partner takes home four thousand.",
+    "cap": "*Moving in together this January?* Rent is *$1,800.* You take home *$2,000 a month.* Your partner takes home *$4,000.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Rent: *$1,800*",
+      "on": "$1,800."
+     },
+     {
+      "who": 0,
+      "sub": "$2,000 a month",
+      "on": "month."
+     },
+     {
+      "who": 1,
+      "sub": "$4,000 a month",
+      "on": "$4,000."
+     }
+    ]
+   },
+   {
+    "say": "Split it evenly: eighteen hundred divided by two, nine hundred each.",
+    "cap": "Split it evenly: *$1,800 divided by 2,* *$900 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Split it evenly? **$1,800 ÷ 2**",
+      "on": "2,"
+     },
+     {
+      "who": 0,
+      "num": "$900",
+      "on": "each."
+     },
+     {
+      "who": 1,
+      "num": "$900",
+      "on": "each."
+     }
+    ]
+   },
+   {
+    "say": "Or split it by pay. You two take home six thousand, and rent is thirty percent of that.",
+    "cap": "Or split it by pay. You two take home *$6,000,* and rent is *30%* of that.",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or split it by pay?",
+      "on": "pay."
+     },
+     {
+      "head": "**$1,800** of **$6,000** is **30%**",
+      "on": "that."
+     }
+    ]
+   },
+   {
+    "say": "So you each pay thirty percent of your own pay. You pay six hundred. Your partner pays twelve hundred.",
+    "cap": "So you each pay *30% of your own pay.* You pay *$600.* Your partner pays *$1,200.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$600",
+      "on": "$600."
+     },
+     {
+      "who": 1,
+      "num": "$1,200",
+      "on": "$1,200."
+     }
+    ]
+   },
+   {
+    "say": "Two ways to split. Evenly: you each pay nine hundred. By pay: you pay six hundred, your partner pays twelve hundred.",
+    "cap": "Two ways to split. Evenly: you each pay *$900.* By pay: you pay *$600,* your partner pays *$1,200.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Evenly: you each pay *$900*",
+      "on": "$900."
+     },
+     {
+      "step": "By pay: you pay *$600* · partner pays *$1,200*",
+      "on": "$1,200."
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: split it evenly, or each pays rent divided by your total pay, times their own pay.",
+    "cap": "With your own numbers: split it *evenly,* or each pays *rent divided by your total pay, times their own pay.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Your numbers: *evenly*",
+      "on": "evenly,"
+     },
+     {
+      "step": "or *rent ÷ total pay × their own pay*",
+      "on": "pay."
+     }
+    ]
+   },
+   {
+    "say": "Send this to your partner before you sign the lease.",
+    "cap": "*Send this* to your partner before you sign the lease.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "1800 / 2 == 900",
+   "2000 + 4000 == 6000",
+   "1800 * 10 == 6000 * 3",
+   "2000 * 3 // 10 == 600",
+   "4000 * 3 // 10 == 1200",
+   "1800 * 2000 / 6000 == 600",
+   "1800 * 4000 / 6000 == 1200",
+   "600 + 1200 == 1800"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example, and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2027-01-02",
+   "notes": "PASS on the first check: 1800/2, 2000+4000, 1800 is 30% of 6000, 30% of 2000 and 4000, 600+1200 recomputed; the general rule gives the same numbers; on keys land on or after the spoken words; 'you pay / your partner pays' reads as shares. Optional note (not applied): 30% is this example's math, not the rule-of-thumb share of income for rent; the script never calls it a rule."
+  }
  }
 ]
