@@ -20873,5 +20873,395 @@
    "date": "2027-01-01",
    "notes": "PASS on the first check: every number recomputed (24/2, 24/8, 3x2, 3x6, 6+18), every on key lands on or after the spoken word ('2.' does not match '$24'; 'slice.' skips 'slices.'), both options with both people's numbers in the recap and your-numbers beat, no restaurant named, 'you pay / friend pays' reads as shares. Written as split-47 and renumbered after the deposit split ahead of it was dropped."
   }
+ },
+ {
+  "id": "split-47",
+  "format": "split",
+  "series": "ROOMMATE MATH #47",
+  "speed": 0.92,
+  "opener": "situation",
+  "for": "roommates signing a lease",
+  "title": "A $1,200 deposit. Your rent is $500, your roommate's is $1,000. Split it evenly?",
+  "hook": "Signing a lease this January? The security deposit is $1,200. Your rent is $500. Your roommate's is $1,000.",
+  "send": "Send this to your roommate before you sign the lease.",
+  "ask": "Half each, or like the rent? 👇",
+  "caption": [
+   "Example: the security deposit is $1,200. Your rent is $500 a month; your roommate's is $1,000.",
+   "Split it evenly: $1,200 ÷ 2 = $600 each.",
+   "Or split it like the rent: the rent is $1,500 in all, and your $500 is a third of it. You pay a third of the deposit, $400. Your roommate pays two thirds, $800. $400 + $800 = $1,200.",
+   "With your own numbers: split it evenly, or each pays their rent ÷ the total rent × the deposit.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Signing a lease this January?",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Roommate",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before you sign the lease.",
+    "who": [
+     "Roommate",
+     "Group chat",
+     "Best friend"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Signing a lease this January? The security deposit is twelve hundred dollars. Your rent is five hundred. Your roommate's, one thousand.",
+    "cap": "*Signing a lease this January?* The security deposit is *$1,200.* Your rent is *$500.* Your roommate's, *$1,000.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Security deposit: *$1,200*",
+      "on": "$1,200."
+     },
+     {
+      "who": 0,
+      "sub": "rent $500",
+      "on": "$500."
+     },
+     {
+      "who": 1,
+      "sub": "rent $1,000",
+      "on": "$1,000."
+     }
+    ]
+   },
+   {
+    "say": "Split it evenly: twelve hundred divided by two, six hundred each.",
+    "cap": "Split it evenly: *$1,200 divided by 2,* *$600 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Split it evenly? **$1,200 ÷ 2**",
+      "on": "2,"
+     },
+     {
+      "who": 0,
+      "num": "$600",
+      "on": "each."
+     },
+     {
+      "who": 1,
+      "num": "$600",
+      "on": "each."
+     }
+    ]
+   },
+   {
+    "say": "Or split it like the rent. Your five hundred is a third of the fifteen hundred total.",
+    "cap": "Or split it like the rent. Your *$500* is *a third* of the *$1,500 total.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or split it like the rent?",
+      "on": "rent."
+     },
+     {
+      "head": "**$500** of **$1,500** is **a third**",
+      "on": "total."
+     }
+    ]
+   },
+   {
+    "say": "So you pay a third of the deposit, four hundred dollars. Your roommate pays two thirds, eight hundred dollars.",
+    "cap": "So you pay *a third of the deposit,* *$400.* Your roommate pays *two thirds,* *$800.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$400",
+      "on": "$400."
+     },
+     {
+      "who": 1,
+      "num": "$800",
+      "on": "$800."
+     }
+    ]
+   },
+   {
+    "say": "Two ways to split. Evenly: you each pay six hundred. Like the rent: you pay four hundred, your roommate pays eight hundred.",
+    "cap": "Two ways to split. Evenly: you each pay *$600.* Like the rent: you pay *$400,* your roommate pays *$800.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Evenly: you each pay *$600*",
+      "on": "$600."
+     },
+     {
+      "step": "Like the rent: you pay *$400* · roommate pays *$800*",
+      "on": "$800."
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: split it evenly, or each pays their rent divided by the total rent, times the deposit.",
+    "cap": "With your own numbers: split it *evenly,* or each pays *their rent divided by the total rent, times the deposit.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Your numbers: *evenly*",
+      "on": "evenly,"
+     },
+     {
+      "step": "or *their rent ÷ total rent × the deposit*",
+      "on": "deposit."
+     }
+    ]
+   },
+   {
+    "say": "Send this to your roommate before you sign the lease.",
+    "cap": "*Send this* to your roommate before you sign the lease.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "1200 / 2 == 600",
+   "500 + 1000 == 1500",
+   "500 * 3 == 1500",
+   "1200 * 500 / 1500 == 400",
+   "1200 * 1000 / 1500 == 800",
+   "400 + 800 == 1200"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example (no business is named), and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2027-01-02",
+   "notes": "PASS on the first check: 1200/2, 500+1000, 500 is a third of 1500, a third and two thirds of 1200, 400+800 all recomputed; on keys land on or after the spoken words; the $600/$400/$800 sit under heads that explain them, so none reads as one roommate paying the other. Send-card text is spoken in the send line."
+  }
+ },
+ {
+  "id": "split-48",
+  "format": "split",
+  "series": "ROOMMATE MATH #48",
+  "speed": 0.92,
+  "opener": "situation",
+  "for": "roommates throwing a party",
+  "title": "A $120 cleaner after the party. You invited 9 guests, your roommate invited 3. Split it evenly?",
+  "hook": "Throwing a party this weekend? The cleaner afterward costs $120. You invited 9 guests. Your roommate invited 3.",
+  "send": "Send this to your roommate before the party.",
+  "ask": "Half each, or by guests? 👇",
+  "caption": [
+   "Example: the cleaner after your party costs $120. You invited 9 guests; your roommate invited 3.",
+   "Split it evenly: $120 ÷ 2 = $60 each.",
+   "Or split it by guests: 12 guests in all, so $120 ÷ 12 = $10 a guest. You pay for 9 guests, $90. Your roommate pays for 3, $30. $90 + $30 = $120.",
+   "With your own numbers: split it evenly, or find the cost per guest and each of you pays for the guests you invited.",
+   "",
+   "Example numbers. Not advice."
+  ],
+  "scenes": {
+   "a": {
+    "type": "split",
+    "frame": "house",
+    "head": "Throwing a party this weekend?",
+    "people": [
+     {
+      "name": "You",
+      "sub": "",
+      "num": "?"
+     },
+     {
+      "name": "Roommate",
+      "sub": "",
+      "num": "?"
+     }
+    ]
+   },
+   "b": {
+    "type": "send",
+    "button": "Send this to them",
+    "text": "Before the party.",
+    "who": [
+     "Roommate",
+     "Group chat",
+     "Party friend"
+    ]
+   },
+   "c": {
+    "type": "steps",
+    "title": "Two ways to split"
+   }
+  },
+  "beats": [
+   {
+    "say": "Throwing a party this weekend? The cleaner afterward costs a hundred twenty dollars. You invited nine guests. Your roommate invited three.",
+    "cap": "*Throwing a party this weekend?* The cleaner afterward costs *$120.* You invited *9 guests.* Your roommate invited *3.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "The cleaner: *$120*",
+      "on": "$120."
+     },
+     {
+      "who": 0,
+      "sub": "invited 9 guests",
+      "on": "guests."
+     },
+     {
+      "who": 1,
+      "sub": "invited 3 guests",
+      "on": "3."
+     }
+    ]
+   },
+   {
+    "say": "Split it evenly: a hundred twenty divided by two, sixty each.",
+    "cap": "Split it evenly: *$120 divided by 2,* *$60 each.*",
+    "scene": "a",
+    "add": [
+     {
+      "head": "Split it evenly? **$120 ÷ 2**",
+      "on": "2,"
+     },
+     {
+      "who": 0,
+      "num": "$60",
+      "on": "each."
+     },
+     {
+      "who": 1,
+      "num": "$60",
+      "on": "each."
+     }
+    ]
+   },
+   {
+    "say": "Or split it by guests. Twelve guests in all, so the cleaner is ten dollars a guest.",
+    "cap": "Or split it by guests. *12 guests in all,* so the cleaner is *$10 a guest.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "who": 1,
+      "num": "?",
+      "at": 0
+     },
+     {
+      "head": "Or split it by guests?",
+      "on": "guests."
+     },
+     {
+      "head": "By guests: **$120 ÷ 12 = $10** a guest",
+      "on": "guest."
+     }
+    ]
+   },
+   {
+    "say": "You pay for nine guests, ninety dollars. Your roommate pays for three, thirty dollars.",
+    "cap": "You pay for *9 guests,* *$90.* Your roommate pays for *3,* *$30.*",
+    "scene": "a",
+    "add": [
+     {
+      "who": 0,
+      "num": "$90",
+      "on": "$90."
+     },
+     {
+      "who": 1,
+      "num": "$30",
+      "on": "$30."
+     }
+    ]
+   },
+   {
+    "say": "Two ways to split. Evenly: you each pay sixty. By guests: you pay ninety, your roommate pays thirty.",
+    "cap": "Two ways to split. Evenly: you each pay *$60.* By guests: you pay *$90,* your roommate pays *$30.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Evenly: you each pay *$60*",
+      "on": "$60."
+     },
+     {
+      "step": "By guests: you pay *$90* · roommate pays *$30*",
+      "on": "$30."
+     }
+    ]
+   },
+   {
+    "say": "With your own numbers: split it evenly, or find the cost per guest, and each of you pays for the guests you invited.",
+    "cap": "With your own numbers: split it *evenly,* or find *the cost per guest,* and each of you pays for *the guests you invited.*",
+    "scene": "c",
+    "add": [
+     {
+      "step": "Your numbers: *evenly*",
+      "on": "evenly,"
+     },
+     {
+      "step": "or *cost per guest × the guests you invited*",
+      "on": "invited."
+     }
+    ]
+   },
+   {
+    "say": "Send this to your roommate before the party.",
+    "cap": "*Send this* to your roommate before the party.",
+    "scene": "b",
+    "add": []
+   }
+  ],
+  "checks": [
+   "120 / 2 == 60",
+   "9 + 3 == 12",
+   "120 / 12 == 10",
+   "10 * 9 == 90",
+   "10 * 3 == 30",
+   "90 + 30 == 120"
+  ],
+  "facts": [
+   {
+    "claim": "No outside facts: every amount is a stated example (no business is named), and each split is presented as one option, not a rule.",
+    "source": "arithmetic in checks"
+   }
+  ],
+  "cover_beat": 0,
+  "checked": {
+   "by": "blind subagent",
+   "date": "2027-01-02",
+   "notes": "PASS on the first check: every number recomputed (120/2, 9+3, 120/12, 10x9, 10x3, 90+30), every on key lands on or after the spoken word, both options with both people's numbers in the recap and your-numbers beat, no business named. Written as split-49 and renumbered after the cabin split ahead of it was dropped."
+  }
  }
 ]
