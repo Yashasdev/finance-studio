@@ -166,3 +166,26 @@ def test_winter8_one_fewer_delivery_in_week_seven_flips_it(monkeypatch):
     wk7 = W.ledger()[6]["totals"]
     assert wk7[bet.FRIEND] >= W.GOAL > wk7[bet.YOU]          # your friend gets there in week 7, before you
     assert all(max(w["totals"]) < W.GOAL for w in W.ledger()[:6])
+
+
+def test_takeout5_ledger_re_added_by_hand():
+    you = friend = 0
+    seen = []
+    for week, orders in enumerate([0, 1, 2, 3, 4], 1):
+        you += 60 - (100 if week == 3 else 0)
+        friend += 65 - 15 * orders
+        seen.append([you, friend])
+    assert [w["totals"] for w in bet_eps.Takeout5.ledger()] == seen
+    assert seen == [[60, 65], [120, 115], [80, 150], [140, 170], [200, 175]]
+    assert bet.swaps(bet_eps.Takeout5.ledger()) == [2, 3, 5]
+    assert bet_eps.Takeout5.ledger()[-1]["orders_total"] * 15 == 150
+
+
+def test_takeout5_one_fewer_takeout_in_week_four_flips_it(monkeypatch):
+    W = bet_eps.Takeout5
+    fewer = list(W.ORDERS)
+    fewer[3] -= 1
+    monkeypatch.setattr(W, "ORDERS", fewer)
+    wk4 = W.ledger()[3]["totals"]
+    assert wk4[bet.FRIEND] >= W.GOAL > wk4[bet.YOU]          # your friend gets there in week 4, before you
+    assert all(max(w["totals"]) < W.GOAL for w in W.ledger()[:3])

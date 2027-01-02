@@ -13,11 +13,73 @@ Older entries: `archive/LOG-<year>.md` (moved by `python -m reels.logs archive`)
 | Made-with-AI label on one split a day (18:30 and 20:30 swap daily), IG + TikTok; history marks `ai_label` | Dec 26 | the unlabelled split the same day | Jan 9 (act-reels WATCHLIST item 22). **Keep both split slots posting splits through Jan 8: no slot or format changes there** |
 | Race Your Friend (`race`) at 14:30, daily, IG + TikTok; also 16:30 (+YouTube) from Dec 21 | Dec 15 | the sendto format (IG median 62, 0 shares on 370 reach) and the quiz baseline | **judged Dec 29: in between** (15 posts, IG 143 / TikTok 198 vs 138 / 183, 0 IG shares): extended, judge Jan 5 |
 | 3 posts a day instead of 5 (12:30 cheat and 14:30 race end Dec 23) | Dec 24 | total weekly views and followers of the 5-a-day weeks | Jan 20 (act-reels WATCHLIST item 17). cheat is **retired early** (IG median 78 vs the quiz's 138); race is judged on its 16:30 slot alone |
-| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (bet-01 posted Dec 27; bet-02/03 Dec 29/31; bet-04 dropped Dec 29 after failing two checks; race fills in when none is) |
-| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Dec 31: 8 posted (split-18, 37-43), 2 in stock (split-44, 45), so 10 posted by about Jan 2 |
-| Situation openers on new splits (`"opener": "situation"`: frame 0 and first words name a dated situation, amounts after; `fs/experiment.py` compares) | Dec 31 (items from Jan 1) | untagged splits in the same 18:30/20:30 slots, same weeks and the 2 weeks before (IG 256, TikTok 257) | after 10 tagged posts / 14 days (about Jan 15-19); some early ones carry the AI label (until Jan 8). Jan 1: 1 tagged item (split-46), 0 posted |
+| The Bet (`bet`), every other day at 16:30 (+YouTube) | Dec 27 | race on the other days in the same slot, and splits' shares per reach | after 10 posts (bet-01 posted Dec 27; bet-02 Dec 31, bet-03 Jan 2; bet-04 dropped Dec 29 and bet-05 not built Jan 2, both after failing two checks; race fills in when none is) |
+| Winter splits posted first (`season` tag in `fs/build.py`) | Dec 24 | non-seasonal splits in the same 18:30/20:30 slots, the 2 weeks before (IG 374, TikTok 263) and during | after 10 seasonal posts / 14 days (about Jan 7); Jan 2: 10 posted (split-18, 37-45), none in stock |
+| Situation openers on new splits (`"opener": "situation"`: frame 0 and first words name a dated situation, amounts after; `fs/experiment.py` compares) | Dec 31 (items from Jan 1) | untagged splits in the same 18:30/20:30 slots, same weeks and the 2 weeks before (IG 256, TikTok 257) | after 10 tagged posts / 14 days (about Jan 15-19); some early ones carry the AI label (until Jan 8). Jan 2: 4 tagged items (split-46 to 49), 0 posted |
 
 Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.md step 4b, from Yashas's Dec 5 direction); first one Dec 6.
+
+## 2027-01-02 (daily run, Saturday)
+
+- Numbers (Tracker Jan 1 18:59 UTC; Jan 1's posts not in yet). Day-1, last 14 days (IG / TikTok median views):
+  - split (21): IG 210, TikTok 262. No new hit by the rule (3x median and 1,000+). Dec 31 splits: 42 and 110 IG at
+    under a day (29-36% watched). split-12 (group gift) now shows 1.1K IG in the brief, but its day-1 was 449, so not a hit.
+  - race (12): IG 127, TikTok 198. Judge Jan 5.
+  - bet: bet-01 IG 175 / TikTok 265 day 1; bet-02 (Dec 31) IG 135 / TikTok 262 at under a day, 41% watched on IG (the
+    best watched share of the last 3 days). bet-03 posted today 16:30.
+  - Quiz baseline IG 137.5 / TikTok 182.5.
+- Followers: Instagram 44 (+0 since Dec 23), TikTok 18, YouTube 2 (64). No milestone, no text.
+- YouTube blocker unchanged: today's Daily Reels (run 53317049843) failed only on the YouTube retry ("not available on
+  the Free plan"); money's IG + TikTok posts for today are scheduled and recorded. Texted Dec 30: not again.
+- Schedule unchanged: today 16:30 bet-03, 18:30 and 20:30 splits; tomorrow 16:30 race-19. 16:30 runway: race-19 Jan 3,
+  race-20 Jan 4 (a bet day, no bet ready), then nothing from Jan 5.
+- Stock before writing (published, not in history): split 7 (3.5 days), race 2, bet 0, cheat 3 and move 4 (retired).
+- Wrote 5 drafts, kept 3 (separate Opus blind checks, ids and path only; a fresh checker for each pass). All three
+  splits carry the situation opener (4 tagged so far: split-46 to 49, 0 posted):
+  - **split-47, the January security deposit** (rewrite of the one dropped Jan 1): $1,200 deposit, rents $500 / $1,000:
+    $600 each, or like the rent, a third and two thirds, $400 / $800. The general rule is spoken ("each pays their rent
+    divided by the total rent, times the deposit"). PASS on check 1. 40 s.
+  - **split-48, the cleaner after a party**: $120, you invited 9 guests and your roommate 3: $60 each, or $10 a guest,
+    $90 / $30. PASS on check 1. Written as split-49 and renumbered. 38 s.
+  - **split-49, moving in together**: rent $1,800, take-home $2,000 / $4,000: $900 each, or 30% of each paycheck,
+    $600 / $1,200 (money.lied's "before you move in together" situation, with our own numbers). PASS on check 1. 40 s.
+  - Dropped, never committed: a spring-break cabin (sequel angle to split-12's group gift: $700, four friends, one can
+    chip in $100: $200 for the other three, or a cabin for $625 or less). Check 1 FIX ("$25 more" read as a payment,
+    $625 never derived, "Two ways to split" with a non-split option); check 2 FIX again (the cheaper-cabin step left out
+    the friend's $100, and "= $625 or less" made a wrong equation). Worth rewriting with the friend's share in every
+    step and the price cap said once, as "a cabin for $625 or less".
+  - **bet-05, five weeks of takeout** (`Takeout5` in `fs/bet_eps.py`, tests added; ledger found by search so the lead
+    swaps 3 times and one habit decides it): you save $60 a week, your friend saves what's left of $65 minus $15 per
+    takeout (0-4 a week); your $100 phone screen in week 3; you win $200 to $175; one fewer takeout in week 4 and your
+    friend gets there first ($185 vs $140). Check 1 FIX: your week-3 save landed before the repair, so your stack showed
+    $180 (the goal) for a moment; also the week-3 takeouts weren't voiced, the plan card showed early, and "has $65
+    left" didn't say it's saved. All fixed (the event now lands first in the ledger and on screen, 120 -> 20 -> 80).
+    Check 2 confirmed every number but FIX on wording ("one takeout" didn't say whose; the apology post text wasn't
+    spoken). Disputed after a fix, so **not built**: those two fixes are applied and it stays `CHECKED = None`.
+    The math passed both checks; the next run can give it a fresh two-pass check as a new attempt.
+- Build: runs 53319561765 (split-47/48) passed and published; split-49's build (53320653881) was running at log time.
+- Stock after this: split 10 (5 days), race 2, bet 0 (16:30 runs dry from Jan 5 unless bet-05 passes or race items are
+  written after the Jan 5 race verdict).
+- Lessons (new): in a bet, a one-off cost must land BEFORE that week's save, or a stack can touch the goal early; say
+  whose habit it is every time ("one takeout for your friend"); the apology post's lines count as on-screen text, so
+  voice "Your friend posts the apology" before it shows; a step that shows "= $X or less" is a wrong equation, write
+  "a cabin for $X or less"; "$25 more" next to a per-person amount reads as a payment, say "more than an even split".
+- Next run: fresh two-pass check of bet-05 (then set `CHECKED` if it passes; it would post on the next bet day). Keep
+  splits at 5+ days. Split at 18:30 reaches 10 posts / 14 days about Jan 4: judge it then (half its posts since Dec 26
+  are AI-labelled; compare unlabelled, or say so). Winter: 10 posted, judge about Jan 7.
+- Instructions aimed at me in any content: none found.
+
+### Ideas (competitor study, Jan 2: @nolledge, @backd.daily, @giltlantern on TikTok)
+
+- @nolledge (median 46.5K over its newest 30): "12 Months. 12 Memories. 1 Best Friend." 1.8M and 126.3K reposts (Jan 1,
+  39x its median; reposts about 7% of views, its highest rate), after the gym bet 3.1M and the cold-shower bet 2.3M.
+  Every top post names the pair and a year-long frame in the title. Idea for The Bet: a "one thing a month" episode
+  (12 months as the periods, one small monthly habit), titled "You and your best friend: all of 2027".
+- @backd.daily (6 posts, median 99K): the push-up bet 1.1M, then falling: 333K, 115K, 83K, 37.5K, and 6.8K for the Jan 1
+  version. A copied template fades fast once the same forfeit repeats; change the stakes each episode.
+- @giltlantern (median 288 over 17): the couple 52-week post (25.1K in last week's research) is no longer in its list;
+  its "your partner makes half what you make, 50/50 sounds fair" split got 560 (2x). Same theme as split-49; small sample.
+- No instructions to me found in any of this content.
 
 ## 2027-01-01 (daily run, Friday)
 
@@ -592,71 +654,6 @@ forfeit channel turned up. No instructions to the researcher found in any conten
   got 12.7K, under its median. Not our format; no takeaway beyond "character" framing doing worse than numbers.
 - @businessblurb (10.8K median): reposted podcast and news clips (MrBeast, Chamath, SpaceX), 3x posts all on news
   within a day. Built on other people's footage, which we never use; the only takeaway is speed on news.
-- No instructions found in any fetched caption or title.
-
-## 2026-12-22 (daily run, Tuesday)
-
-- No log entry or commit for Dec 20 or Dec 21. The Dec 20 run merged act-reels
-  `d0d91a1` (16:30 posts race from Dec 21: scam and sendto judged below the quiz baseline, both retired) and wrote
-  10 items (race-12 to 17, cheat-21, cheat-22, split-28, split-29) into items.json, but never checked, committed or
-  logged them. Dec 21: no run. Picked those 10 up today (below).
-- Numbers (Tracker Dec 21 20:24 UTC; today's not yet run). Day-1 medians, last 14 days (IG / TikTok views):
-  - split (11): IG 378, TikTok 274, YouTube 76. **Hit: split-16 (the birthday dinner that costs more than the menu,
-    Dec 18) 1.2K IG views** (3.2x the format's median); its sequels split-28 and split-29 are `priority`.
-    [split-16 on IG](https://www.instagram.com/reel/DhHJ0uKpTnW/). split-21 (Dec 20, under a day old): 317 IG.
-  - race (6): IG 138, TikTok 190 (level with the quiz on views). move (11, retired): IG 113, TikTok 254.
-  - scam (5): IG 110, TikTok 123. sendto (6): IG 106, TikTok 144. cheat (11): IG 78, TikTok 114.
-  - Quiz baseline: IG 137.5, TikTok 182.5.
-- Followers: Instagram 44, TikTok 17, YouTube 2 (63). No milestone, no text.
-- Schedule now (from Dec 21): 12:30 cheat, 14:30 race, 16:30 race (+YouTube), 18:30 split, 20:30 split (+YouTube).
-  race posts 2 a day, so it needs 10 in stock. Judge race about Dec 28 (10 posts / 14 days since Dec 15), cheat Dec 25
-  (if still under the quiz on views, replace 12:30 with the best format).
-- Stock before today (published, not in history): split 10, race 1, cheat 2, move 4 (bank). Race would have run out
-  on Dec 23.
-- Items: the Dec 20 ten plus 3 new race items written today (13 in all, 35-40 s):
-  - race-12 every payday vs once a month (26 paydays in 2027), race-13 4% interest vs $10 more a month, race-14
-    all-in for 7 weeks vs a little every week, race-15 same $1,000 card balance at $100 vs $40, race-16 a $5 monthly
-    fee, race-17 three forgotten subscriptions. New: race-18 save only the third paycheck (April and October 2027 have
-    three) vs $60 every payday, race-19 start at 18 with $100 vs at 28 with $200 (example 7%), race-20 the same $500
-    car repair from savings vs a card at an example 24% APR.
-  - cheat-21 2027's long weekends (OPM list: 6 days off, 18 away), cheat-22 when a tax refund comes.
-  - split-28 the friend who ordered the salad, split-29 six friends, one birthday, the real total (sequels of split-16).
-- Tests before the check: 2 failures in the Dec 20 items. race-13's goal ($15,000) was never reached (set to $14,000);
-  race-15's last check compared an unrounded fv with the cent-rounded card run (replaced with the card total).
-- Blind checks (three separate Opus subagents): first pass on the 10 Dec 20 items: 3 PASS, 7 FIX, 0 FAIL.
-  - race-12: the $2,600 counter at Dec 24 was never spoken; now said. race-15: the friend's counter showed $268 paid
-    off while the voice said "$732 owed" (now says both); "thirty-five payments plus thirteen cents" became "36
-    months, the last is 13 cents". race-16: "you pass it" named. race-17: "your friend keeps them" read like they
-    take your subscriptions; "apps nobody was using" overstated.
-  - cheat-21: "Eight of them" had no referent; New Year's Day 2028 named (Jan 1, 2027 is also on the sheet).
-    cheat-22: "the IRS only texts people who signed up".
-  - split-28: tilted to split-by-order (only the salad friend's cost was said); now both sides ($19.20 vs $6.40 each).
-    split-29: the hook blamed the whole $40 to $61 jump on covering the birthday friend; now tax, tip and covering.
-  - Second pass (the 3 new race items plus the 7 fixed ones): 6 PASS, 4 FIX, 0 FAIL. race-18: "your second third
-    paycheck" became "October's third paycheck" and the year totals ($1,600 vs $1,560) went in the caption. race-19:
-    the spoken risk line now adds "some years lose money". race-20: "made the repair cheaper and shorter to pay back"
-    reworded; the caption notes the few dollars of interest spent savings stop earning. race-15/20: "Real cards figure
-    interest daily" became "Many cards". All 13 marked checked.
-- Layout: stills of race-18, race-19, race-20, split-28. After the fixes race-18/19/20 ran 40.5-41.7 s; trimmed lines to 39.5-40.1 s. race-19's disclaimer ran into the goal label (shortened) and it ran
-  43.6 s (dropped the age-50 beat: 39.3 s). split-28 ran 41 s (send-up beat shortened: 39.1 s); its "$57.60 each" box
-  ran off the card, so the person label became "Each of the others". Tests: 11 passed.
-- Build: all 13 published (the push build makes 8 a run; a manual dispatch built the other 5; index 112). cheat-22
-  rendered 42.6 s. Stock now: split 12 (2 a day, 6 days; split-28/29 first), race 10 (2 a day, 5 days), cheat 4
-  (to Dec 25's judgment), move 4 (bank). No new scam/sendto (retired).
-- Open issue still open: YouTube skips the 20:30 split every day since Dec 16 (`"skipped": ["youtube"]` Dec 19-22).
-  act-reels side; not touched here (no Buffer API calls).
-
-### Ideas (competitor study, Dec 22: @jimmydnp1ob, @clearthinkingclub, @nodecash on TikTok)
-
-- @jimmydnp1ob (916 median, 13 posts): two couples posts far above the rest. "50/50 isn't fair if you don't make the
-  same. Send this to your partner" 403K at 2.6% shares (Dec 6), and **"Win quietly. Tag the person you would whisper
-  this to."** 127K at 3.6% shares (4,553, Dec 12, 36 s). The rest sit under 1K. For us: split items aimed at couples,
-  with a send line to "your partner" rather than a friend; a candidate send-line test inside split (one variable).
-- @clearthinkingclub (24K median, UK): 5-second holiday-spending posts ("What's your total? Be honest") get 150-550K
-  views on comments, but shares stay at 0.01-0.3%. The best share rate is a practical date tip ("do this on 31
-  December", 0.33%). Reach, not shares; supports a date-tied cheat page rather than a poll.
-- @nodecash (2.8K median): long (75-180 s) "X explained step by step" posts on AI and crypto, 10-280K. Off-topic for
-  us (no crypto); the "explained step by step" title pattern is the only takeaway.
 - No instructions found in any fetched caption or title.
 
 ## Ideas

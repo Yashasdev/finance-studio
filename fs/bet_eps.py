@@ -321,6 +321,94 @@ class Winter8:
                     "end": ["Send this to the", "friend who orders", "in when it's cold."]}}, "beats": beats}
 
 
+# ---- bet-05: five weeks of January, takeout vs a phone repair -----------------------------------------------------
+class Takeout5:
+    ID = "bet-05"
+    GOAL = 180
+    SAVE = 60                 # you: into savings every week
+    LEFT, ORDER = 65, 15      # your friend: left at the end of a week with no takeout; the price of one takeout
+    ORDERS = [0, 1, 2, 3, 4]                          # your friend's takeouts, week 1 on
+    EXTRA = {3: [(YOU, "repair", -100, {"prop": "bill", "label": "PHONE SCREEN"})]}
+    CHECKED = None            # Jan 2, 2027: math passed twice; wording disputed after one fix (these fixes applied), so not built. Next attempt: a fresh two-pass check
+
+    @classmethod
+    def ledger(cls) -> list[dict]:
+        return bet.tally([(k, [(FRIEND, "left", cls.LEFT - cls.ORDER * k), *cls.EXTRA.get(n, []), (YOU, "save", cls.SAVE)])   # an event lands before that week's save
+                          for n, k in enumerate(cls.ORDERS, 1)])
+
+    @classmethod
+    def item(cls) -> dict:
+        L = {w["week"]: w for w in cls.ledger()}
+        T = {n: w["totals"] for n, w in L.items()}
+        last = max(L)
+        before = last - 1
+        short, need = cls.GOAL - T[last][FRIEND], cls.GOAL - T[before][FRIEND]
+        skip = -(-need // cls.ORDER)                     # fewer takeouts in the week before that would have won it
+        repair = -cls.EXTRA[3][0][2]
+        total = L[last]["orders_total"]
+        k = lambda n: L[n]["orders"]                      # noqa: E731
+        amt = lambda n: full(n) if 100 <= n < 200 else (say(n) if n >= 200 else small(n))    # noqa: E731
+        num = lambda n: "One" if n == 1 else small(n).capitalize()    # noqa: E731
+        saved = L[last]["moves"][0]["amt"]
+        beats = [
+            {"say": f"You and your best friend. {small(last).capitalize()} weeks. First to save {amt(cls.GOAL)} wins. Loser posts the apology.",
+             "cap": f"You and your best friend. {last} weeks. First to save {d(cls.GOAL)} wins. Loser posts the apology.", "nocap": True,
+             "add": [{"hl": 0, "on": "first"}, {"hl": 1, "on": "loser"}]},
+            {"say": f"You save {small(cls.SAVE)} dollars every week.",
+             "cap": f"You save *{d(cls.SAVE)} every week.*", "add": [{"plan": YOU, "at": 0.0}]},
+            {"say": f"Your friend saves what's left: {small(cls.LEFT)} a week, minus {small(cls.ORDER)} per takeout.",
+             "cap": f"Your friend saves *what's left: {d(cls.LEFT)} a week,* minus *{d(cls.ORDER)} per takeout.*",
+             "add": [{"plan": FRIEND, "on": d(cls.ORDER)}]},
+            {"say": f"Week one: no takeout. Your friend's ahead, {amt(T[1][1])} to {amt(T[1][0])}.",
+             "cap": f"Week 1: *no takeout.* Your friend's ahead, *{d(T[1][1])}* to *{d(T[1][0])}.*", "add": [wk(1, at=0.0)]},
+            {"say": f"Week two: one takeout for your friend. You lead, {amt(T[2][0])} to {amt(T[2][1])}.",
+             "cap": f"Week 2: *1 takeout* for your friend. You lead, *{d(T[2][0])}* to *{d(T[2][1])}.*", "add": [wk(2, at=0.0)]},
+            {"say": f"Week three: {small(k(3))} takeouts for your friend. Your phone screen cracks. {amt(repair).capitalize()} dollars to fix. Your friend takes the lead, {amt(T[3][1])} to {amt(T[3][0])}.",
+             "cap": f"Week 3: *{k(3)} takeouts.* Your *phone screen cracks.* *{d(repair)}* to fix. *Friend takes the lead,* *{d(T[3][1])}* to *{d(T[3][0])}.*",
+             "add": [wk(3, at=0.06, only=FRIEND), wk(3, at=0.52, only=YOU, extra=0.5), {"banner": "FRIEND TAKES THE LEAD", "tone": "lead1", "on": "lead,", "for": 1.6}]},
+            {"say": f"Week four: {small(k(before))} takeouts. {amt(T[before][1]).capitalize()} to {amt(T[before][0])}. Your friend needs {small(need)}. You need {small(cls.GOAL - T[before][0])}.",
+             "cap": f"Week {before}: *{k(before)} takeouts.* *{d(T[before][1])}* to *{d(T[before][0])}.* Friend needs *{d(need)}.* You need *{d(cls.GOAL - T[before][0])}.*",
+             "add": [wk(before, at=0.0), {"tense": 1, "at": 0.5},
+                     {"banner": f"FRIEND NEEDS {d(need)}. YOU NEED {d(cls.GOAL - T[before][0])}.", "tone": "plain", "on": d(cls.GOAL - T[before][0]) + ".", "for": 2.2}]},
+            {"say": f"Week five: {small(k(last))} takeouts. Your friend saves just {small(saved)} dollars. {amt(T[last][1]).capitalize()}, {small(short)} short.",
+             "cap": f"Week {last}: *{k(last)} takeouts.* Friend saves *just {d(saved)}.* *{d(T[last][1])},* *{d(short)} short.*",
+             "add": [wk(last, at=0.0, only=FRIEND, late=0.55),
+                     {"banner": f"FRIEND: {d(short)} SHORT", "tone": "bad", "on": "short.", "for": 1.6}]},
+            {"say": f"Your {small(cls.SAVE)} came in every week. {amt(T[last][0]).capitalize()}. You win.",
+             "cap": f"Your *{d(cls.SAVE)}* came in *every week.* *{d(T[last][0])}.* You win!",
+             "add": [wk(last, at=0.12, only=YOU, climb=1.5), {"win": YOU, "on": "win"}]},
+            {"say": f"Your friend posts the apology. {num(skip)} fewer takeout{'' if skip == 1 else 's'} in week {small(before)}, and your friend would have won.",
+             "cap": f"Your friend *posts the apology.* *{skip} fewer takeout{'' if skip == 1 else 's'}* in week {before}, and *your friend would have won.*",
+             "add": [{"post": 1, "at": 0.0, "lines": ["I'm sorry.", f"I was {d(short)} short."]},
+                     {"skip": [L[before]["orders_total"] - j for j in range(skip)], "on": "fewer"},
+                     {"banner": f"{skip} FEWER IN WEEK {before} = FRIEND WOULD'VE WON", "tone": "lead1", "on": "won.", "for": 2.0}]},
+            {"say": "Send this to the friend who orders takeout every week.", "nocap": True, "add": [{"end": 1, "at": 0.0}]},
+        ]
+        for b in beats:
+            b["scene"] = "a"
+        return {"id": cls.ID, "format": "bet", "series": "", "for": "", "cover_beat": 0,
+                "title": f"{last} weeks: first to save {d(cls.GOAL)} wins",
+                "hook": f"You and your best friend. {last} weeks. First to save {d(cls.GOAL)} wins. Loser posts the apology.",
+                "send": "Send this to the friend who orders takeout every week.", "ask": "Could your friend skip one takeout? 👇",
+                "caption": [f"{num(last)} weeks. You save {d(cls.SAVE)} every week. Your friend saves what's left: {d(cls.LEFT)} a week, "
+                            f"minus {d(cls.ORDER)} per takeout. In week 3, fixing your cracked phone screen costs you {d(repair)}.",
+                            f"{total} takeouts at {d(cls.ORDER)} each cost your friend {d(total * cls.ORDER)}. "
+                            f"{num(skip)} fewer in week {before} and your friend would have won.",
+                            "", "Made-up friends, example numbers. Not advice."],
+                "checks": [f"{cls.LEFT} - {cls.ORDER} * {k(last)} == {saved}",
+                           f"{total} * {cls.ORDER} == {total * cls.ORDER}", f"{T[before][FRIEND]} + {skip} * {cls.ORDER} >= {cls.GOAL}",
+                           f"{T[before][YOU]} < {cls.GOAL}", f"{T[last][YOU]} >= {cls.GOAL}", f"{cls.GOAL} - {T[last][FRIEND]} == {short}",
+                           f"{cls.GOAL} - {T[before][YOU]} == {cls.GOAL - T[before][YOU]}", f"{cls.GOAL} - {T[before][FRIEND]} == {need}"],
+                "facts": [], **({"checked": cls.CHECKED} if cls.CHECKED else {}),
+                "speed": 1.12, "music_styles": ["pop", "house"], "scenes": {"a": {
+                    "type": "bet", "goal": cls.GOAL, "bill": 20, "big": 60, "unit": "WEEK", "habit": "bag",
+                    "names": ["You", "Best friend"], "pay": [cls.SAVE, cls.LEFT], "auto": cls.SAVE, "order": cls.ORDER,
+                    "planTop": [d(cls.SAVE), d(cls.LEFT)], "per": ["a week", "a week"],
+                    "plans": [["Saves it", "every week"], ["Saves what's left,", f"− {d(cls.ORDER)} per takeout"]],
+                    "hook": {"top": "You and your best friend", "dare": f"First to {d(cls.GOAL)} wins.", "dareBar": [150, 780]}, "step": 5,
+                    "end": ["Send this to the", "friend who orders", "takeout every week."]}}, "beats": beats}
+
+
 def _card_lag(m: dict, w: dict) -> float:
     return {"pay": 0.12, "gift": 0.5, "refund": 0.5, "interest": 0.95}[m["what"]] + (0.06 if m["who"] == FRIEND else 0)
 
@@ -331,4 +419,5 @@ def _lag(m: dict, w: dict) -> float:
 
 EPISODES = [bet.Episode(Week20.ID, Week20.ledger, Week20.item, {"left", "save"}, _lag, hit=("pizza",), bell=()),
             bet.Episode(Card500.ID, Card500.ledger, Card500.item, {"pay", "gift", "refund", "interest"}, _card_lag, hit=(), bell=("gift", "refund")),
-            bet.Episode(Winter8.ID, Winter8.ledger, Winter8.item, {"left", "save"}, _lag, hit=("battery",), bell=())]
+            bet.Episode(Winter8.ID, Winter8.ledger, Winter8.item, {"left", "save"}, _lag, hit=("battery",), bell=()),
+            bet.Episode(Takeout5.ID, Takeout5.ledger, Takeout5.item, {"left", "save"}, _lag, hit=("repair",), bell=())]
