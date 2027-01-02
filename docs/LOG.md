@@ -57,7 +57,7 @@ Weekly deep research runs on Thursdays from Dec 24, 2026 (Sundays before; DAILY.
     Check 2 confirmed every number but FIX on wording ("one takeout" didn't say whose; the apology post text wasn't
     spoken). Disputed after a fix, so **not built**: those two fixes are applied and it stays `CHECKED = None`.
     The math passed both checks; the next run can give it a fresh two-pass check as a new attempt.
-- Build: runs 53319561765 (split-47/48) passed and published; split-49's build (53320653881) was running at log time.
+- Build: runs 53319561765 (split-47/48) passed and published; split-49's (53320653881) passed and published too.
 - Stock after this: split 10 (5 days), race 2, bet 0 (16:30 runs dry from Jan 5 unless bet-05 passes or race items are
   written after the Jan 5 race verdict).
 - Lessons (new): in a bet, a one-off cost must land BEFORE that week's save, or a stack can touch the goal early; say
